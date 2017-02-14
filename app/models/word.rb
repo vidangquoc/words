@@ -17,7 +17,7 @@ class << Word
   
   def insert_words_from_url(url)
     content = get_main_content_from_url(url)
-    insert_words_from_text(content, url)
+    insert_words_from_text(content)
   end
   
   def get_main_content_from_url(url)
@@ -53,14 +53,11 @@ class << Word
     
   end
   
-  def insert_words_from_text(text, url)
+  def insert_words_from_text(text)
     words = count_words_in_text(text)
     words.each_pair do |word, count|
       word_obj = Word.find_by content: word
       if(word_obj.nil?)
-        if(word=='font-size')
-          Log.debug(url)
-        end
         Word.create content: word, frequency: count
       else
         word_obj.frequency = word_obj.frequency + count
