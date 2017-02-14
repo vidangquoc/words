@@ -17,7 +17,7 @@ class << Word
   
   def insert_words_from_url(url)
     content = get_main_content_from_url(url)
-    insert_words_from_text(content)
+    insert_words_from_text(content, url)
   end
   
   def get_main_content_from_url(url)
@@ -33,7 +33,7 @@ class << Word
     elsif(url.include?('wikihow.com'))
       css_selector = '.section.steps'
     elsif(url.include?('quora.com'))
-      css_selector = 'div.layout_2col_main'
+      css_selector = 'span.rendered_qtext'
     end
     
     return '' if css_selector == ''
@@ -42,19 +42,25 @@ class << Word
     
     text = ''
     
-    doc.css(css_selector).each do |elem|
-      text += elem.inner_text
+    doc.search(css_selector).each do |elem|
+      text += elem.inner_text + '\n\n'
     end
+    
+    text = ActionController::Base.helpers.strip_tags(text)
+    text = ActionController::Base.helpers.strip_links(text)
     
     text
     
   end
   
-  def insert_words_from_text(text)
+  def insert_words_from_text(text, url)
     words = count_words_in_text(text)
     words.each_pair do |word, count|
       word_obj = Word.find_by content: word
       if(word_obj.nil?)
+        if(word=='font-size')
+          Log.debug(url)
+        end
         Word.create content: word, frequency: count
       else
         word_obj.frequency = word_obj.frequency + count
@@ -76,7 +82,8 @@ class << Word
   end
   
   def parse_words_in_text(text)
-    text.split(/[^A-Za-z\-]+/).map(&:strip).map(&:downcase).select{|w| w != ''};
+    excluded = ['', '-']
+    text.split(/[^A-Za-z\-]+/).map(&:strip).map(&:downcase).select{|w| !excluded.include?(w) }
   end
   
 end
