@@ -1,16 +1,12 @@
 class Url < ApplicationRecord
-  
+  ALLOWED_DOMAINS = ['washingtonpost.com', 'bbc.com', 'nationalgeographic.com', 'wikihow.com', 'quora.com']
 end
 
 class << Url
   
   def scrawl_urls()
     loop do
-      url = where(is_url_scrawled: false).order('processed_order asc').first
-      if(! url.nil?)
-        get_and_save_urls_from(url.url)
-        url.update_attributes is_url_scrawled: true
-      end
+      scraw_next_url()
     end
   end
   
@@ -18,7 +14,47 @@ class << Url
     open(url, allow_redirections: :safe).read rescue ''
   end
   
-  private  
+  private
+  
+  def scraw_next_url()
+    
+    url = nil
+    min_count = 0
+    
+    Url::ALLOWED_DOMAINS.each do |domain|
+      
+      query = Url.where(is_url_scrawled: false).where(['url like ?', "%#{domain}%"])
+      
+      count = query.count
+      
+      min_count = count if min_count == 0
+      
+      if count > 0 && count <= min_count
+        min_count = count
+        url = query.order('processed_order asc').first
+      end
+      
+    end  
+    
+    if(! url.nil?)
+      get_and_save_urls_from_url(url.url)
+      url.update_attributes is_url_scrawled: true
+    end
+    
+  end
+  
+  
+  def get_and_save_urls_from_url(url)
+    
+    parse_urls_from_url(url).each do |url|
+      
+      if( ! Url.find_by(url: url) )
+        Url.create!(url: url, processed_order: rand(1..10)) rescue nil
+      end
+      
+    end
+    
+  end
   
   def parse_urls_from_url(url)
     parse_urls_from_text( self.get_url_content(url) )
@@ -53,13 +89,6 @@ class << Url
   
   end
   
-  def get_and_save_urls_from(url)
-    parse_urls_from_url(url).each do |url|
-      if( ! Url.find_by(url: url) )
-        Url.create!(url: url, processed_order: rand(1..10)) rescue nil
-      end
-    end
-  end
   
   def valid_url?(url)
     
@@ -67,9 +96,8 @@ class << Url
     valid = false
     
     included_extensions = ['.html', '.htm', '']
-    allowed_domains = ['washingtonpost.com', 'bbc.com', 'nationalgeographic.com', 'wikihow.com', 'quora.com']
     
-    allowed_domains.each do |domain|
+    Url::ALLOWED_DOMAINS.each do |domain|
       if(url.include?(domain))
         domain_valid = true
       end
