@@ -1,0 +1,89 @@
+class Url < ApplicationRecord
+  
+end
+
+class << Url
+  
+  def scrawl_urls()
+    loop do
+      url = find_by(is_url_scrawled: false)
+      if(! url.nil?)
+        get_and_save_urls_from(url.url)
+        url.update_attributes is_url_scrawled: true
+      end
+    end
+  end
+  
+  def get_url_content(url)
+    open(url, allow_redirections: :safe).read rescue ''
+  end
+  
+  
+  private  
+  
+  def parse_urls_from_url(url)
+    parse_urls_from_text( self.get_url_content(url) )
+  end
+  
+  def parse_urls_from_text(text)
+    
+    if ! text.valid_encoding?
+      return []
+      #text = text.encode("UTF-16be", :invalid=>:replace, :replace=>"?").encode('UTF-8')
+    end
+    
+    
+    text.scan(URI.regexp).map do |url_parts|
+      
+      protocal = url_parts.shift
+      url = nil
+      
+      if(protocal =~ /^http/)
+        
+        url = protocal + "://" + url_parts.join('')
+        
+        if( !valid_url?( url) )
+          url = nil
+        end
+      
+      end
+      
+      url
+      
+    end.compact
+  
+  end
+  
+  def get_and_save_urls_from(url)
+    parse_urls_from_url(url).each do |url|
+      if( ! Url.find_by(url: url) )
+        Url.create url: url rescue nil
+      end
+    end
+  end
+  
+  def valid_url?(url)
+    
+    valid = false
+    included_extensions = ['.com', '.org', '.us', '.edu', '.info', '.html', '.htm', '']
+    
+    if( url =~ URI::regexp && included_extensions.include?( File.extname(url) ) )
+      valid = true
+    end
+    
+    valid
+  
+  end
+
+end
+
+#text = Url.get_content('https://www.washingtonpost.com/')
+#Url.parse_urls(text).each{|url| puts url}
+#['https://www.washingtonpost.com/',
+# 'https://www.washingtonpost.org/',
+# 'https://img.washingtonpost.com/rf/image_1248x701/2010-2019/WashingtonPost/2017/02/13/National-Politics/Images/Trump_Veterans_Affairs_25679.jpg-ca254.jpg',
+# 'https://'
+# ].each do |url|
+#  puts url
+#  puts Url.valid_url?(url).to_s
+#end

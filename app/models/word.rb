@@ -33,5 +33,3 @@ class << Word
   end
   
 end
-
-print Word.insert_words_from_text("I love her more than my step-mom. I hate him")
