@@ -6,7 +6,7 @@ class << Url
   
   def scrawl_urls()
     loop do
-      url = find_by(is_url_scrawled: false)
+      url = where(is_url_scrawled: false).order('processed_order asc').first
       if(! url.nil?)
         get_and_save_urls_from(url.url)
         url.update_attributes is_url_scrawled: true
@@ -17,7 +17,6 @@ class << Url
   def get_url_content(url)
     open(url, allow_redirections: :safe).read rescue ''
   end
-  
   
   private  
   
@@ -57,17 +56,26 @@ class << Url
   def get_and_save_urls_from(url)
     parse_urls_from_url(url).each do |url|
       if( ! Url.find_by(url: url) )
-        Url.create url: url rescue nil
+        Url.create!(url: url, processed_order: rand(1..10)) rescue nil
       end
     end
   end
   
   def valid_url?(url)
     
+    domain_valid = false
     valid = false
-    included_extensions = ['.com', '.org', '.us', '.edu', '.info', '.html', '.htm', '']
     
-    if( url =~ URI::regexp && included_extensions.include?( File.extname(url) ) )
+    included_extensions = ['.html', '.htm', '']
+    allowed_domains = ['washingtonpost.com', 'bbc.com', 'nationalgeographic.com', 'wikihow.com', 'quora.com']
+    
+    allowed_domains.each do |domain|
+      if(url.include?(domain))
+        domain_valid = true
+      end
+    end  
+    
+    if( domain_valid && included_extensions.include?( File.extname(url) ) )
       valid = true
     end
     

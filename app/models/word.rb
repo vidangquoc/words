@@ -3,8 +3,55 @@ end
 
 class << Word
   
+  def insert_words_from_urls
+    loop do
+      url = Url.where(is_word_parsed: false).order('processed_order asc').first
+      if(! url.nil?)
+        insert_words_from_url(url.url)
+        url.update_attributes is_word_parsed: true
+      end
+    end
+  end
+  
+  private
+  
+  def insert_words_from_url(url)
+    content = get_main_content_from_url(url)
+    insert_words_from_text(content)
+  end
+  
+  def get_main_content_from_url(url)
+    
+    css_selector = ''
+    
+    if(url.include?('washingtonpost.com'))
+      css_selector = 'article[itemprop="articleBody"]'
+    elsif(url.include?('bbc.com'))
+      css_selector = '.story-body__inner[property="articleBody"]'
+    elsif(url.include?('nationalgeographic.com'))
+      css_selector = '#article__body span[itemprop="articleBody"]'
+    elsif(url.include?('wikihow.com'))
+      css_selector = '.section.steps'
+    elsif(url.include?('quora.com'))
+      css_selector = 'div.layout_2col_main'
+    end
+    
+    return '' if css_selector == ''
+    
+    doc = Nokogiri::HTML( Url.get_url_content(url) )
+    
+    text = ''
+    
+    doc.css(css_selector).each do |elem|
+      text += elem.inner_text
+    end
+    
+    text
+    
+  end
+  
   def insert_words_from_text(text)
-    words = self.parse_and_count(text)
+    words = count_words_in_text(text)
     words.each_pair do |word, count|
       word_obj = Word.find_by content: word
       if(word_obj.nil?)
@@ -16,9 +63,9 @@ class << Word
     end
   end
   
-  def parse_and_count(text)
+  def count_words_in_text(text)
     count_words = {}
-    self.parse(text).each do |word|
+    parse_words_in_text(text).each do |word|
       if(count_words[word].nil?)
         count_words[word] = 1
       else
@@ -28,7 +75,7 @@ class << Word
     count_words
   end
   
-  def parse(text)
+  def parse_words_in_text(text)
     text.split(/[^A-Za-z\-]+/).map(&:strip).map(&:downcase).select{|w| w != ''};
   end
   

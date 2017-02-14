@@ -14,8 +14,9 @@ ActiveRecord::Schema.define(version: 20170214023109) do
 
   create_table "urls", force: :cascade, options: "ENGINE=InnoDB DEFAULT CHARSET=utf8" do |t|
     t.string  "url"
-    t.boolean "is_word_parsed", default: false
-    t.boolean "is_url_scrawed", default: false
+    t.boolean "is_word_parsed",  default: false
+    t.boolean "is_url_scrawled", default: false
+    t.integer "processed_order", default: 0
   end
 
   create_table "words", force: :cascade, options: "ENGINE=InnoDB DEFAULT CHARSET=utf8" do |t|
