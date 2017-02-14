@@ -3,6 +3,16 @@ end
 
 class << Word
   
+  def fetch_pronunciation_for_words
+    word = Word.find_by(pronunciation_fetched: false)
+    while !word.nil?
+      pros = WordPronunciation.fetch_for(word.content)
+      word.update_attributes(pronunciation: pros[:valid_pronunciation],pronunciation_fetched: true)
+      word = Word.find_by(pronunciation_fetched: false)
+    end
+    sleep rand(1..3)
+  end
+  
   def insert_words_from_urls
     loop do
       url = Url.where(is_word_parsed: false).order('processed_order asc').first
