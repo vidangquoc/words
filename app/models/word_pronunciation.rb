@@ -6,15 +6,15 @@ class WordPronunciation
             
       possible_pronunciations = fetch_from_thefreedictionary(word)
       
-      valid_pronunciations = possible_pronunciations.select{|pron| (pron.split('') - valid_pronunciation_characters).length == 0}
+      valid_pronunciations = possible_pronunciations.select{|pron| is_valid_pronunciation(pron) }
       
-      if valid_pronunciations.length != 1
+      if valid_pronunciations.length != 0
         valid_pronunciations = fetch_from_vdict(word)          
       end
             
       {
         possible_pronunciations: possible_pronunciations,
-        valid_pronunciation: valid_pronunciations.length == 1 ? valid_pronunciations.first : nil
+        valid_pronunciation: valid_pronunciations.first
       }      
       
     end
@@ -29,7 +29,7 @@ class WordPronunciation
       web_content = open(url, allow_redirections: :safe).read rescue nil
          
       if !web_content.nil? 
-        pronunciations = Nokogiri::HTML.parse(web_content).css(".pron").map{|node| node.content.strip.sub('(', '').sub(')', '').gsub(/\s/,'').strip}.uniq
+        pronunciations = Nokogiri::HTML.parse(web_content).css("#Definition .pron").map{|node| node.content.strip.sub('(', '').sub(')', '').gsub(/\s/,'').strip}.uniq
       end
       
       pronunciations
@@ -39,8 +39,12 @@ class WordPronunciation
     def fetch_from_vdict(word)
       
       url = "https://vdict.com/word?word=#{CGI.escape(word)}"
-      web_content = open(url, allow_redirections: :safe).read rescue nil
-      pronunciations = Nokogiri::HTML.parse(web_content).css(".pronounce").map{|node| node.content.strip.gsub('/', '').gsub(/\s/,'').strip}.uniq
+      web_content = open(url, allow_redirections: :safe).read rescue ''
+      
+      pronunciations = Nokogiri::HTML.parse(web_content).css(".pronounce").map { |node| node.content.split(/[,\s\/]+/)}
+      .flatten
+      .uniq
+      .select{|pron| is_valid_pronunciation(pron) }
       
       pronunciations
       
@@ -48,6 +52,10 @@ class WordPronunciation
     
     def valid_pronunciation_characters
       %w{ˈ ˌ ʌ ɑ ː æ e ə ɜ ʳ ɪ i ɒ ɔ ʊ u a o b d f g h j k l m n ŋ p r s ʃ t θ ð v w z ʒ}
+    end
+    
+    def is_valid_pronunciation(pron)
+      pron.length >= 2 && (pron.split('') - valid_pronunciation_characters).length == 0
     end
     
   end

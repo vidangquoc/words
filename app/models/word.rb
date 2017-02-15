@@ -10,7 +10,7 @@ class << Word
       word.update_attributes(pronunciation: pros[:valid_pronunciation],pronunciation_fetched: true)
       word = Word.find_by(pronunciation_fetched: false)
     end
-    sleep rand(1..3)
+    sleep [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 1, 1, 1, 1, 2, 2, 3].sample
   end
   
   def insert_words_from_urls
