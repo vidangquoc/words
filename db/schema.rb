@@ -10,7 +10,12 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20170214130316) do
+ActiveRecord::Schema.define(version: 20170215061018) do
+
+  create_table "syllables", force: :cascade, options: "ENGINE=InnoDB DEFAULT CHARSET=utf8" do |t|
+    t.string  "syllable"
+    t.integer "word_id"
+  end
 
   create_table "urls", force: :cascade, options: "ENGINE=InnoDB DEFAULT CHARSET=utf8" do |t|
     t.string  "url"
@@ -25,6 +30,7 @@ ActiveRecord::Schema.define(version: 20170214130316) do
     t.integer "pronunciation_fetched_times", default: 0
     t.integer "frequency",                   default: 0
     t.string  "pronunciation"
+    t.boolean "is_pronunciation_parsed",     default: false
   end
 
 end
