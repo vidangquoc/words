@@ -2,30 +2,38 @@
 
 class Syllable < ApplicationRecord
   DIPTHONGS_MAP = {
-    'ɑː' => 'á',
     'aɪ' => 'à',
     'ai' => 'ã',
     'aʊ' => 'ạ',
-    'au' => 'ả',
+    'ɑːɪ' => 'ả',
+    'ɑː' => 'á',
+    'au' => 'ấ',
     'ɔː' => 'ó',
     'ou' => 'ò',
+    'ɔi' => 'ỏ',
+    'oi' => 'õ',
+    'oʊ' => 'ọ',
     'iː' => 'í',
     'ɪə' => 'ì',
+    'iə' => 'ỉ',
+    'jʊ' => 'ũ',
     'ʊə' => 'ù',
     'juː' => 'ụ',
-    'jʊ' => 'ũ',
     'uː' => 'ú',
     'eɪ' => 'ê',
     'ei' => 'ế',
     'eə' => 'ề',
     'əʊ' => 'ơ',
     'ɜː' => 'ớ',
-    'kw' => 'ố',
-    'tʃ' => 'ồ',
-    'dʒ' => 'ổ',
+    'kw' => 'A',
+    'tʃ' => 'Á',
+    'dʒ' => 'À',
+    'bl' => 'Ả',
+    'tr' => 'Ạ',
+    'fr' => 'E'
   }
-  VOWELS = %w{a ɑ æ e i ɪ o ɒ ɔ u ʊ ə ɜ ʌ á à ã ạ ả ó ò í ì ú ù ụ ũ ê ế ề ơ ớ}
-  CONSONANTS = %w{b d f g h j k l m n p r s t v w z ð ŋ ʃ ʒ θ ố ồ ổ}
+  VOWELS = %w{a ɑ æ e i ɪ o ɒ ɔ u ʊ ə ɜ ʌ á à ã ạ ả ấ ó ò ỏ õ ọ í ì ỉ ú ù ụ ũ ê ế ề ơ ớ}
+  CONSONANTS = %w{b d f g h j k l m n p r s t v w z ð ŋ ʃ ʒ θ A Á À Ả Ạ E}
   END_SYLLABLE_CONSONANTS = %w{l m n p ŋ}
 end
 
@@ -126,13 +134,13 @@ class << Syllable
   
   public
   
-  def extract_syllables(pron)
+  def extract_syllables(pron, put_match = false)
   
     syllables = []
     left = pron
     
     while left != ''
-      result = extract_first_syllable(left)
+      result = extract_first_syllable(left, put_match)
       syllables.push( result[:first_syllable] )
       left = result[:left]
     end
@@ -141,20 +149,25 @@ class << Syllable
   
   end
   
-  def extract_first_syllable(pron)
+  def extract_first_syllable(pron, put_match = false)
     
     pron = strip_stress_symbols(pron)
     pron = convert_dipthongs(pron)
     
+    v = vowels_regex
+    c = consonants_regex
+    ec = end_syllable_consonants_regex
+    
     matches = [
-      '^' + consonants_regex + '*' + vowels_regex + consonants_regex +  '+' + '$',
-      '^' + consonants_regex + '+' + vowels_regex + end_syllable_consonants_regex + '(?=' + consonants_regex + ')',
-      '^' + consonants_regex + '+' + vowels_regex + consonants_regex + '(?=' + consonants_regex + ')' ,
-      '^' + consonants_regex + '+' + vowels_regex,
-      '^' + vowels_regex + end_syllable_consonants_regex + '(?=' + consonants_regex + ')',
-      '^' + vowels_regex + consonants_regex + '(?=' + consonants_regex + ')',
-      '^' + vowels_regex,
-      '.*'
+      "^#{c}*#{v}#{c}+$",
+      "^#{c}+#{v}#{ec}(?=#{c})",
+      "^#{c}+#{v}ŋ",
+      "^#{c}+#{v}#{c}(?=#{c})",
+      "^#{c}+#{v}",
+      "^#{v}#{ec}(?=#{c})",
+      "^#{v}#{c}(?=#{c})",
+      "^#{v}",
+      ".*",
     ]
     
     syllable = nil
@@ -162,10 +175,7 @@ class << Syllable
     matches.each do |match|
       regex = Regexp.new(match)
       syllable = pron.scan(regex).first
-      
-      #if !syllable.nil?
-      #  puts pron + ' matches ' + match
-      #end
+      puts "  " + pron + ' =~ ' + match.gsub(v, '[v]').gsub(c, '[c]').gsub(ec, '[ec]') if !syllable.nil? && put_match
       break if !syllable.nil?
     end
     
@@ -175,58 +185,41 @@ class << Syllable
   
 end
 
-tests = {
-  "ˌriːɪnˈfɔːst" => "riː ɪn fɔːst",
-  "əʊnlɪ" => "əʊn lɪ",
-  "ˈɔːlsəʊ" => "ɔːl səʊ",
-  "ˈɑːnsə" => "ɑːn sə",
-  "ˈɑːtɪst" => "ɑː tɪst",
-  "rɪˈfjuːt" => "rɪ fjuːt",
-  "wɪˈðaʊt" => "wɪ ðaʊt",
-  "əˈveɪləbəl" => "ə veɪ lə bəl",
-  "ˈdjʊərɪŋ" => "djʊə rɪŋ",
-  "məʊmənt" => "məʊ mənt",
-  "ˈmɪnɪt" => "mɪ nɪt",
-  "ˈmʊərɪŋz" => "mʊə rɪŋz",
-  'ˈɪnəsənt' => 'ɪ nə sənt',
-  'dɪˌskrɪmɪˈneɪʃən' => 'dɪ skrɪ mɪ neɪ ʃən',
-  'ˌkɒntrəˈdɪktərɪ' => 'kɒn trə dɪk tə rɪ',
-  'ədvɑːntɪdʒ' => 'əd vɑːn tɪdʒ',
-  'ˈnætʃrəlɪ' => 'nætʃ rə lɪ',
-  "ˈprɒbəblɪ" => "prɒ bə blɪ",
-  "ˈpɜːtʃɪsɪŋ" => "pɜː tʃɪ sɪŋ",
-  "ˈspɪrɪtjʊəl" => "spɪ rɪ tjʊ əl",
-  "ˈtiːnˌeɪdʒə" => "tiːn eɪ dʒə", #?
-  "ˌsɪtjʊˈeɪʃən" => "sɪ tjʊ eɪ ʃən",
-  "ˌsɪŋəˈpɔː" => "sɪŋ ə pɔː", #?
-  "ðei" => "ðei",
-  "meik" => "meik",
-  "aut" => "aut",
-  "bai" => "bai",
-  "məˈtɪərɪəlz" => "mə tɪə rɪəlz",
-  "ɔv" => "ɔv",
-  "sʌm" => "sʌm",
-  "ˌdɪsədˈvɑːntɪdʒ" => "dɪs əd vɑːn tɪdʒ",
-  "rɪˈkwaɪə" => "rɪ kwaɪ ə",
-  "ðeə" => "ðeə",
-  "bouθ" => "bouθ",
-  
-}
 
-tests.each_pair do |input, expected|
-  result = Syllable.extract_syllables(input).join(' ')
-  if result != expected
-    puts result + " | (#{input})"
+
+def run_it(number = 1, put_for_pron = '')
+  
+  case number
+  when 1
+    
+    tests = YAML.load(File.read(Rails.root.join('test/files/syllable_extraction_tests.yml')))
+    
+    tests.each_pair do |input, expected|
+      output = input == put_for_pron
+      puts "---" if output
+      result = Syllable.extract_syllables(input, output).join(' ')
+      if result != expected
+        puts result + " | (#{input})"
+      end
+      puts "---" if output
+    end
+    
+    nil
+  
+  when 2
+    
+    tests = {}
+    Word.offset(14*100).limit(100).each do |word|
+      tests[word.pronunciation] = Syllable.extract_syllables(word.pronunciation).join(' ') if !word.pronunciation.nil?
+    end
+    
+    File.write( Rails.root.join('test/files/syllable_extraction_dump.yml'), YAML.dump(tests) )
+    
   end
+
 end
 
-#one = Syllable.find_pronunciations(1, 100)
-#two = Syllable.find_pronunciations(2, 100)
-#three = Syllable.find_pronunciations(3, 100)
-#four = Syllable.find_pronunciations(4, 100)
-#five = Syllable.find_pronunciations(5, 100)
+#run_it(1, 'ˈsɑːɪd')
+run_it(2)
 
-
-#Word.offset(2*50).limit(50).each do |word|
-#  puts Syllable.extract_syllables(word.pronunciation).join(' ') + " (#{word.pronunciation})" if !word.pronunciation.nil?
-#end
+#propose, hous, gai, ðou, our, poust, gud, lai, koin, lai
