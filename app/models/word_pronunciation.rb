@@ -1,3 +1,5 @@
+# encoding=utf-8
+
 class WordPronunciation
   
   class << self        
@@ -8,9 +10,9 @@ class WordPronunciation
       
       valid_pronunciations = possible_pronunciations.select{|pron| is_valid_pronunciation(pron) }
       
-      if valid_pronunciations.length == 0
-        valid_pronunciations = fetch_from_vdict(word)          
-      end
+      #if valid_pronunciations.length == 0
+      #  valid_pronunciations = fetch_from_vdict(word)          
+      #end
             
       {
         possible_pronunciations: possible_pronunciations,
@@ -32,6 +34,7 @@ class WordPronunciation
         pronunciations = Nokogiri::HTML.parse(web_content).css("#Definition .pron").map{|node| node.content.sub('(', '').sub(')', '').split(';').first }
         .uniq
         .map(&:strip)
+        .map{|pron| pron.gsub(/\s/, '')}
       end
       
       pronunciations
@@ -47,6 +50,7 @@ class WordPronunciation
       .flatten
       .uniq
       .map(&:strip)
+      .map{|pron| pron.gsub(/\s/, '')}
       .select{|pron| is_valid_pronunciation(pron) }
       
       pronunciations
@@ -54,7 +58,7 @@ class WordPronunciation
     end
     
     def valid_pronunciation_characters
-      %w{ˈ ˌ ʌ ɑ ː æ e ə ɜ ʳ ɪ i ɒ ɔ ʊ u a o b d f g h j k l m n ŋ p r s ʃ t θ ð v w z ʒ}
+      %w{ˈ ˌ ʌ ɑ ː æ e ɛ ə ɜ ʳ ɪ i ɒ ɔ ʊ u a o b d f g h j k l m n ŋ p r s ʃ t θ ð v w z ʒ}
     end
     
     def is_valid_pronunciation(pron)

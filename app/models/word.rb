@@ -1,3 +1,5 @@
+# encoding=utf-8
+
 class Word < ApplicationRecord
 end
 
@@ -91,6 +93,40 @@ class << Word
   def parse_words_in_text(text)
     excluded = ['', '-']
     text.split(/[^A-Za-z\-]+/).map(&:strip).map(&:downcase).select{|w| !excluded.include?(w) }
+  end
+  
+  public 
+    
+  def correct_pronunciation(pronunciation)
+    corrected = pronunciation
+    
+    #corrected = corrected.gsub('dou', 'dʌz')
+    corrected = corrected.gsub('mouth', 'maʊθ')
+    corrected = corrected.gsub('dzei', 'dʒeɪ')
+    corrected = corrected.gsub('doun', 'daʊn')
+    corrected = corrected.gsub('hous', 'haʊs')
+    corrected = corrected.gsub('floating', 'fləʊtɪŋ')
+    corrected = corrected.gsub('propose', 'prəˈpəʊz')
+    corrected = corrected.gsub('prior', 'ˈpraɪə')
+    corrected = corrected.gsub('found', 'faɪnd')
+    corrected = corrected.gsub('found', 'our')
+    corrected = corrected.gsub('ou', 'əʊ')
+    corrected = corrected.gsub('oʊ', 'əʊ')
+    corrected = corrected.gsub('ai', 'aɪ')
+    corrected = corrected.gsub('oi', 'ɔɪ')
+    corrected = corrected.gsub('ei', 'eɪ')
+    corrected = corrected.gsub('au', 'aʊ')
+    corrected = corrected.gsub('o', 'ɒ')
+    corrected = corrected.gsub(/u(?!ː)/, 'ʊ')
+    corrected
+  end
+  
+  def detect_wrong_pronunciations(os= 0, num=1000)
+    offset(os).limit(num).each do |word|
+      if(!word.pronunciation.nil? && word.pronunciation != correct_pronunciation(word.pronunciation))
+        puts "#{word.content}: #{word.pronunciation} -> #{correct_pronunciation(word.pronunciation)}"
+      end
+    end
   end
   
 end
