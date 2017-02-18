@@ -8,7 +8,7 @@ class WordPronunciation
             
       possible_pronunciations = fetch_from_thefreedictionary(word)
       
-      valid_pronunciations = possible_pronunciations.select{|pron| is_valid_pronunciation(pron) }
+      valid_pronunciations = possible_pronunciations.select{|pron| validity(pron) > 0 }.sort{|pron| validity(pron) }
       
       #if valid_pronunciations.length == 0
       #  valid_pronunciations = fetch_from_vdict(word)          
@@ -16,7 +16,7 @@ class WordPronunciation
             
       {
         possible_pronunciations: possible_pronunciations,
-        valid_pronunciation: valid_pronunciations.first
+        valid_pronunciations: valid_pronunciations
       }      
       
     end
@@ -58,11 +58,42 @@ class WordPronunciation
     end
     
     def valid_pronunciation_characters
-      %w{ˈ ˌ ʌ ɑ ː æ e ɛ ə ɜ ʳ ɪ i ɒ ɔ ʊ u a o b d f g h j k l m n ŋ p r s ʃ t θ ð v w z ʒ}
+      %w{ˈ ˌ ʌ ɑ ː æ e ə ʳ ɪ ɒ ɔ ʊ u b d f g h j k l m n ŋ p r s ʃ t θ ð v w z ʒ ɜ ɡ a o i ɛ}
     end
     
-    def is_valid_pronunciation(pron)
-      pron.length >= 2 && (pron.split('') - valid_pronunciation_characters).length == 0
+    def validity(pron)
+      
+      contain_invalid_group = false
+      contain_semi_invalid_symbol = false
+      
+      ['ou', 'oʊ', 'ai', 'oi', 'ei', 'au'].each do |gr|
+        if pron.include?(gr)
+          contain_invalid_group = true
+          break;
+        end
+      end
+      
+      ['ɜ', 'ɡ', 'a', 'o', 'i', 'ɛ'].each do |s|
+        if pron.include?(s)
+          contain_semi_invalid_symbol= true
+          break;
+        end
+      end
+      
+      if( pron.length >= 2 && (pron.split('') - valid_pronunciation_characters).length == 0 )
+        
+        if contain_invalid_group
+          return 3
+        elsif contain_semi_invalid_symbol
+          return 2
+        else
+          return 1
+        end
+      
+      end
+      
+      -1
+    
     end
     
   end

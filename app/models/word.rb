@@ -6,13 +6,21 @@ end
 class << Word
   
   def fetch_pronunciation_for_words
+    
     word = Word.find_by(pronunciation_fetched: false)
+    
     while !word.nil?
       pros = WordPronunciation.fetch_for(word.content)
-      word.update_attributes(pronunciation: pros[:valid_pronunciation],pronunciation_fetched: true)
+      word.update_attributes(pronunciation: pros[:valid_pronunciations].first, possible_pronunciations: pros[:possible_pronunciations].join(', ') ,pronunciation_fetched: true)
       word = Word.find_by(pronunciation_fetched: false)
     end
+    
     sleep [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 1, 1, 1, 1, 2, 2, 3].sample
+    
+    if(rand(1..100) < 5)
+      sleep(10)
+    end
+    
   end
   
   def insert_words_from_urls
@@ -117,7 +125,12 @@ class << Word
     corrected = corrected.gsub('ei', 'eɪ')
     corrected = corrected.gsub('au', 'aʊ')
     corrected = corrected.gsub('o', 'ɒ')
-    corrected = corrected.gsub(/u(?!ː)/, 'ʊ')
+    corrected = corrected.gsub(/ɜr/, 'ɜː')
+    corrected = corrected.gsub(/ɜ(?!ː)/, 'ɜː')
+    corrected = corrected.gsub('ɡ', 'g')
+    corrected = corrected.gsub(/u(?!ː)/, 'uː')
+    corrected = corrected.gsub('ɛ', 'e')
+    
     corrected
   end
   
