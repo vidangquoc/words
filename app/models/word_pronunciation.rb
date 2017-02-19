@@ -6,16 +6,19 @@ class WordPronunciation
   
     def fetch_for(word)
       
-      valid_pronunciations = fetch_from_showmeword(word)
+      source = 'macmillandictionary'
+      valid_pronunciations = fetch_from_macmillandictionary(word)
       possible_pronunciations = valid_pronunciations
+      
       
       if(!valid_pronunciations.any?)
         
-        valid_pronunciations = fetch_from_macmillandictionary(word)
-        possible_pronunciations = valid_pronunciations
-        
+        source = 'showmeword'
+        valid_pronunciations = fetch_from_showmeword(word)
+        possible_pronunciations = valid_pronunciations  
         
         if( !valid_pronunciations.any? )
+          source = 'thefreedictionary'
           possible_pronunciations = fetch_from_thefreedictionary(word)
           valid_pronunciations = possible_pronunciations.select{|pron| validity(pron) > 0 }.sort{|pron| validity(pron) }
         end
@@ -23,6 +26,7 @@ class WordPronunciation
       end
       
       {
+        source: source,
         possible_pronunciations: possible_pronunciations,
         valid_pronunciations: valid_pronunciations
       }      
@@ -81,7 +85,7 @@ class WordPronunciation
         .map{|pron| pron.gsub('|', '').gsub(/\s/, '') }
       end
       
-      pronunciations
+      pronunciations.reverse
       
     end
     

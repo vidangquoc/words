@@ -14,6 +14,7 @@ class << Word
       word.update_attributes({
                                pronunciation: pros[:valid_pronunciations].first,
                                possible_pronunciations: pros[:possible_pronunciations].join(', ') ,
+                               pronunciation_source: pros[:source],
                                pronunciation_fetched: true,
                                pronunciation_fetched_times: word.pronunciation_fetched_times + 1
                             })
@@ -140,7 +141,7 @@ class << Word
   end
   
   def detect_wrong_pronunciations(os= 0, num=1000)
-    offset(os).limit(num).each do |word|
+    where(is_pronunciation_corrected: false).offset(os).limit(num).each do |word|
       if(!word.pronunciation.nil? && word.pronunciation != correct_pronunciation(word.pronunciation))
         puts "#{word.content}: #{word.pronunciation} -> #{correct_pronunciation(word.pronunciation)}"
       end
