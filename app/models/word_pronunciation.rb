@@ -44,6 +44,7 @@ class WordPronunciation
          
       if !web_content.nil? 
         pronunciations = Nokogiri::HTML.parse(web_content).css("#Definition .pron").map{|node| node.content.sub('(', '').sub(')', '').split(/[;,]/).first }
+        .compact
         .map(&:strip)
         .uniq
         .map{|pron| pron.gsub(/\s/, '').gsub(/[nv]\./, '') }
@@ -61,10 +62,11 @@ class WordPronunciation
       web_content = open(url, allow_redirections: :safe).read rescue nil
          
       if !web_content.nil? 
-        pronunciations = Nokogiri::HTML.parse(web_content).css(".headbar .ipared").map{|node| node.text}
+        pronunciations = Nokogiri::HTML.parse(web_content).css(".headbar .ipared").map{|node| node.text.scan(/\/.*\//).first}
+        .compact
         .map(&:strip)
         .uniq
-        .map{|pron| pron.gsub('/', '').gsub(/\s/, '').gsub(' ', '') }
+        .map{|pron| pron.gsub('/', '').gsub(/\s/, '') }
       end
       
       pronunciations
@@ -80,6 +82,7 @@ class WordPronunciation
          
       if !web_content.nil? 
         pronunciations = Nokogiri::HTML.parse(web_content).css(".trans_sound .transcription").map{|node| node.text}
+        .compact
         .map(&:strip)
         .uniq
         .map{|pron| pron.gsub('|', '').gsub(/\s/, '') }

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20170218090342) do
+ActiveRecord::Schema.define(version: 20170219054107) do
 
   create_table "syllables", force: :cascade, options: "ENGINE=InnoDB DEFAULT CHARSET=utf8" do |t|
     t.string  "syllable"
@@ -34,6 +34,7 @@ ActiveRecord::Schema.define(version: 20170218090342) do
     t.string  "corrected_pronunciation"
     t.boolean "is_pronunciation_corrected",  default: false
     t.string  "possible_pronunciations"
+    t.string  "pronunciation_source"
   end
 
 end
