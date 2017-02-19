@@ -43,7 +43,9 @@ class << Word
   
   def insert_words_from_url(url)
     content = get_main_content_from_url(url)
-    insert_words_from_text(content)
+    if(WhatLanguage.new(:all).language(content) == :english)
+      insert_words_from_text(content)
+    end
   end
   
   def get_main_content_from_url(url)
@@ -115,27 +117,30 @@ class << Word
     corrected = pronunciation
     
     #corrected = corrected.gsub('dou', 'dʌz')
-    corrected = corrected.gsub('mouth', 'maʊθ')
-    corrected = corrected.gsub('dzei', 'dʒeɪ')
-    corrected = corrected.gsub('doun', 'daʊn')
-    corrected = corrected.gsub('hous', 'haʊs')
-    corrected = corrected.gsub('floating', 'fləʊtɪŋ')
-    corrected = corrected.gsub('propose', 'prəˈpəʊz')
-    corrected = corrected.gsub('prior', 'ˈpraɪə')
-    corrected = corrected.gsub('found', 'faɪnd')
-    corrected = corrected.gsub('found', 'our')
-    corrected = corrected.gsub('ou', 'əʊ')
-    corrected = corrected.gsub('oʊ', 'əʊ')
+    #corrected = corrected.gsub('mouth', 'maʊθ')
+    #corrected = corrected.gsub('dzei', 'dʒeɪ')
+    #corrected = corrected.gsub('doun', 'daʊn')
+    #corrected = corrected.gsub('hous', 'haʊs')
+    #corrected = corrected.gsub('floating', 'fləʊtɪŋ')
+    #corrected = corrected.gsub('propose', 'prəˈpəʊz')
+    #corrected = corrected.gsub('prior', 'ˈpraɪə')
+    #corrected = corrected.gsub('found', 'faɪnd')
+    #corrected = corrected.gsub('found', 'our')
+    #corrected = corrected.gsub('ou', 'əʊ')
     corrected = corrected.gsub('ai', 'aɪ')
     corrected = corrected.gsub('oi', 'ɔɪ')
     corrected = corrected.gsub('ei', 'eɪ')
     corrected = corrected.gsub('au', 'aʊ')
-    corrected = corrected.gsub('o', 'ɒ')
-    corrected = corrected.gsub(/ɜr/, 'ɜː')
-    corrected = corrected.gsub(/ɜ(?!ː)/, 'ɜː')
-    corrected = corrected.gsub('ɡ', 'g')
-    corrected = corrected.gsub(/u(?!ː)/, 'uː')
-    corrected = corrected.gsub('ɛ', 'e')
+    corrected = corrected.gsub('oɪ', 'ɔɪ')
+    #corrected = corrected.gsub('oʊ', 'əʊ')
+    #corrected = corrected.gsub('ɑr', 'ɑː')
+    #corrected = corrected.gsub(/ɜr/, 'ɜː')
+    corrected = corrected.gsub(/o(?!ʊ)/, 'ɒ')
+    #corrected = corrected.gsub('ɡ', 'g')
+    #corrected = corrected.gsub(/ɜ(?!ː)/, 'ɜː')
+    #corrected = corrected.gsub(/i(?!ː)/, 'ɪ')
+    #corrected = corrected.gsub(/u(?!ː)/, 'uː')
+    #corrected = corrected.gsub('ɛ', 'e')
     
     corrected
   end

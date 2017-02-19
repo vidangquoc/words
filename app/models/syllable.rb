@@ -198,7 +198,7 @@ def run_it(number = 1, put_for_pron = '')
   when 2
     
     tests = {}
-    Word.offset(14*100).limit(100).each do |word|
+    Word.offset(0*100).limit(100).each do |word|
       tests[word.corrected_pronunciation] = Syllable.extract_syllables(word.corrected_pronunciation).join(' ') if !word.corrected_pronunciation.nil?
     end
     
@@ -208,7 +208,7 @@ def run_it(number = 1, put_for_pron = '')
 
 end
 
-run_it(1, 'fjuəl')
+#run_it(1, 'fjuəl')
 #run_it(2)
 
 #propose, hous, gai, ðou, our, poust, gud, lai, koin, lai

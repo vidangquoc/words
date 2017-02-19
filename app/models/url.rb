@@ -57,7 +57,10 @@ class << Url
   end
   
   def parse_urls_from_url(url)
-    parse_urls_from_text( self.get_url_content(url) )
+    content = self.get_url_content(url)
+    if(WhatLanguage.new(:all).language(content) == :english)
+      parse_urls_from_text( content )
+    end
   end
   
   def parse_urls_from_text(text)
