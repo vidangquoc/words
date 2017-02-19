@@ -11,7 +11,12 @@ class << Word
     
     while !word.nil?
       pros = WordPronunciation.fetch_for(word.content)
-      word.update_attributes(pronunciation: pros[:valid_pronunciations].first, possible_pronunciations: pros[:possible_pronunciations].join(', ') ,pronunciation_fetched: true)
+      word.update_attributes({
+                               pronunciation: pros[:valid_pronunciations].first,
+                               possible_pronunciations: pros[:possible_pronunciations].join(', ') ,
+                               pronunciation_fetched: true,
+                               pronunciation_fetched_times: word.pronunciation_fetched_times + 1
+                            })
       word = Word.find_by(pronunciation_fetched: false)
     end
     
@@ -139,6 +144,12 @@ class << Word
       if(!word.pronunciation.nil? && word.pronunciation != correct_pronunciation(word.pronunciation))
         puts "#{word.content}: #{word.pronunciation} -> #{correct_pronunciation(word.pronunciation)}"
       end
+    end
+  end
+  
+  def correct_pronunciations
+    Word.where(["pronunciation IS NOT ?", nil]).where(is_pronunciation_corrected: false).each do |word|
+      word.update_attributes corrected_pronunciation: correct_pronunciation(word.pronunciation), is_pronunciation_corrected: true
     end
   end
   

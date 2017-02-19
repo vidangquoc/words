@@ -11,14 +11,17 @@ class Syllable < ApplicationRecord
     'ɔː' => 'ó',
     'ou' => 'ò',
     'ɔi' => 'ỏ',
+    'ɔɪ' => 'ô',
     'oi' => 'õ',
     'oʊ' => 'ọ',
     'iː' => 'í',
     'ɪə' => 'ì',
     'iə' => 'ỉ',
     'jʊ' => 'ũ',
+    'juː' => 'ứ',
+    'ju' => 'ư',
     'ʊə' => 'ù',
-    'juː' => 'ụ',
+    'uə' => 'ụ',
     'uː' => 'ú',
     'eɪ' => 'ê',
     'ei' => 'ế',
@@ -30,10 +33,11 @@ class Syllable < ApplicationRecord
     'dʒ' => 'À',
     'bl' => 'Ả',
     'tr' => 'Ạ',
-    'fr' => 'E'
+    'fr' => 'E',
+    'tw' => 'É',
   }
-  VOWELS = %w{a ɑ æ e i ɪ o ɒ ɔ u ʊ ə ɜ ʌ á à ã ạ ả ấ ó ò ỏ õ ọ í ì ỉ ú ù ụ ũ ê ế ề ơ ớ}
-  CONSONANTS = %w{b d f g h j k l m n p r s t v w z ð ŋ ʃ ʒ θ A Á À Ả Ạ E}
+  VOWELS = %w{a ɑ æ e i ɪ o ɒ ɔ u ʊ ə ɜ ʌ á à ã ạ ả ấ ó ò ỏ õ ọ í ì ỉ ú ù ụ ũ ê ế ề ơ ớ ô ư ứ}
+  CONSONANTS = %w{b d f g h j k l m n p r s t v w z ð ŋ ʃ ʒ θ A Á À Ả Ạ E É}
   END_SYLLABLE_CONSONANTS = %w{l m n p ŋ}
 end
 
@@ -80,21 +84,6 @@ class << Syllable
     
   end
 
-  def find_pronunciations(number_of_syllables, number_of_pronunciations = 50)
-    found = 0
-    prons = []
-    Word.find_each do |word|
-      if(Syllable.scan_consonant_first_syllabels(word.pronunciation.to_s).length == number_of_syllables)
-        prons.push(word.pronunciation)
-        found += 1
-      end
-      if found >= number_of_pronunciations
-        break;
-      end
-    end
-    prons.sort
-  end
-  
   def convert_dipthongs(pron)
     Syllable::DIPTHONGS_MAP.each_pair do |original_dipthong, converted_dipthong|
       pron = pron.gsub(original_dipthong, converted_dipthong)
@@ -210,7 +199,7 @@ def run_it(number = 1, put_for_pron = '')
     
     tests = {}
     Word.offset(14*100).limit(100).each do |word|
-      tests[word.pronunciation] = Syllable.extract_syllables(word.pronunciation).join(' ') if !word.pronunciation.nil?
+      tests[word.corrected_pronunciation] = Syllable.extract_syllables(word.corrected_pronunciation).join(' ') if !word.corrected_pronunciation.nil?
     end
     
     File.write( Rails.root.join('test/files/syllable_extraction_dump.yml'), YAML.dump(tests) )
@@ -219,7 +208,7 @@ def run_it(number = 1, put_for_pron = '')
 
 end
 
-#run_it(1, 'ˈsɑːɪd')
-run_it(2)
+run_it(1, 'fjuəl')
+#run_it(2)
 
 #propose, hous, gai, ðou, our, poust, gud, lai, koin, lai

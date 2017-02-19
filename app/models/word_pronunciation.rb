@@ -5,15 +5,23 @@ class WordPronunciation
   class << self        
   
     def fetch_for(word)
-            
-      possible_pronunciations = fetch_from_thefreedictionary(word)
       
-      valid_pronunciations = possible_pronunciations.select{|pron| validity(pron) > 0 }.sort{|pron| validity(pron) }
+      valid_pronunciations = fetch_from_showmeword(word)
+      possible_pronunciations = valid_pronunciations
       
-      #if valid_pronunciations.length == 0
-      #  valid_pronunciations = fetch_from_vdict(word)          
-      #end
-            
+      if(!valid_pronunciations.any?)
+        
+        valid_pronunciations = fetch_from_macmillandictionary(word)
+        possible_pronunciations = valid_pronunciations
+        
+        
+        if( !valid_pronunciations.any? )
+          possible_pronunciations = fetch_from_thefreedictionary(word)
+          valid_pronunciations = possible_pronunciations.select{|pron| validity(pron) > 0 }.sort{|pron| validity(pron) }
+        end
+      
+      end
+      
       {
         possible_pronunciations: possible_pronunciations,
         valid_pronunciations: valid_pronunciations
@@ -31,10 +39,46 @@ class WordPronunciation
       web_content = open(url, allow_redirections: :safe).read rescue nil
          
       if !web_content.nil? 
-        pronunciations = Nokogiri::HTML.parse(web_content).css("#Definition .pron").map{|node| node.content.sub('(', '').sub(')', '').split(';').first }
-        .uniq
+        pronunciations = Nokogiri::HTML.parse(web_content).css("#Definition .pron").map{|node| node.content.sub('(', '').sub(')', '').split(/[;,]/).first }
         .map(&:strip)
-        .map{|pron| pron.gsub(/\s/, '')}
+        .uniq
+        .map{|pron| pron.gsub(/\s/, '').gsub(/[nv]\./, '') }
+      end
+      
+      pronunciations
+      
+    end
+    
+    def fetch_from_macmillandictionary(word)
+      
+      pronunciations = []
+      
+      url = "http://www.macmillandictionary.com/pronunciation/british/#{CGI.escape(word)}" 
+      web_content = open(url, allow_redirections: :safe).read rescue nil
+         
+      if !web_content.nil? 
+        pronunciations = Nokogiri::HTML.parse(web_content).css(".headbar .ipared").map{|node| node.text}
+        .map(&:strip)
+        .uniq
+        .map{|pron| pron.gsub('/', '').gsub(/\s/, '').gsub(' ', '') }
+      end
+      
+      pronunciations
+      
+    end
+    
+    def fetch_from_showmeword(word)
+      
+      pronunciations = []
+      
+      url = "http://showmeword.com/definition/english_word/#{CGI.escape(word)}" 
+      web_content = open(url, allow_redirections: :safe).read rescue nil
+         
+      if !web_content.nil? 
+        pronunciations = Nokogiri::HTML.parse(web_content).css(".trans_sound .transcription").map{|node| node.text}
+        .map(&:strip)
+        .uniq
+        .map{|pron| pron.gsub('|', '').gsub(/\s/, '') }
       end
       
       pronunciations
