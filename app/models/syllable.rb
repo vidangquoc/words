@@ -26,6 +26,7 @@ class Syllable < ApplicationRecord
     'eɪ' => 'ê',
     'ei' => 'ế',
     'eə' => 'ề',
+    '(ə)' => 'ờ',
     'əʊ' => 'ơ',
     'ɜː' => 'ớ',
     'kw' => 'A',
@@ -36,8 +37,8 @@ class Syllable < ApplicationRecord
     'fr' => 'E',
     'tw' => 'É',
   }
-  VOWELS = %w{a ɑ æ e i ɪ o ɒ ɔ u ʊ ə ɜ ʌ á à ã ạ ả ấ ó ò ỏ õ ọ í ì ỉ ú ù ụ ũ ê ế ề ơ ớ ô ư ứ}
-  CONSONANTS = %w{b d f g h j k l m n p r s t v w z ð ŋ ʃ ʒ θ A Á À Ả Ạ E É}
+  VOWELS = %w{a ɑ æ e i ɪ o ɒ ɔ u ʊ ə ɜ ʌ á à ã ạ ả ấ ó ò ỏ õ ọ í ì ỉ ú ù ụ ũ ê ế ề ơ ớ ờ ô ư ứ}
+  CONSONANTS = %w{b d f g ɡ h j k l m n p r s t v w z ð ŋ ʃ ʒ θ A Á À Ả Ạ E É}
   END_SYLLABLE_CONSONANTS = %w{l m n p ŋ}
 end
 
@@ -148,14 +149,14 @@ class << Syllable
     ec = end_syllable_consonants_regex
     
     matches = [
-      "^#{c}*#{v}#{c}+$",
-      "^#{c}+#{v}#{ec}(?=#{c})",
-      "^#{c}+#{v}ŋ",
-      "^#{c}+#{v}#{c}(?=#{c})",
-      "^#{c}+#{v}",
-      "^#{v}#{ec}(?=#{c})",
-      "^#{v}#{c}(?=#{c})",
-      "^#{v}",
+      "^#{c}*#{v}ʳ?#{c}+$",
+      "^#{c}+#{v}ʳ?#{ec}(?=#{c})",
+      "^#{c}+#{v}ʳ?ŋ",
+      "^#{c}+#{v}ʳ?#{c}(?=#{c})",
+      "^#{c}+#{v}ʳ?",
+      "^#{v}ʳ?#{ec}(?=#{c})",
+      "^#{v}ʳ?#{c}(?=#{c})",
+      "^#{v}ʳ?",
       ".*",
     ]
     
@@ -198,7 +199,7 @@ def run_it(number = 1, put_for_pron = '')
   when 2
     
     tests = {}
-    Word.offset(0*100).limit(100).each do |word|
+    Word.order('frequency desc').offset(8*100).limit(100).each do |word|
       tests[word.corrected_pronunciation] = Syllable.extract_syllables(word.corrected_pronunciation).join(' ') if !word.corrected_pronunciation.nil?
     end
     
@@ -209,6 +210,6 @@ def run_it(number = 1, put_for_pron = '')
 end
 
 #run_it(1, 'fjuəl')
-#run_it(2)
+run_it(2)
 
 #propose, hous, gai, ðou, our, poust, gud, lai, koin, lai

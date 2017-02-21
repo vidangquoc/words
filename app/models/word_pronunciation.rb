@@ -62,7 +62,8 @@ class WordPronunciation
       web_content = open(url, allow_redirections: :safe).read rescue nil
          
       if !web_content.nil? 
-        pronunciations = Nokogiri::HTML.parse(web_content).css(".headbar .ipared").map{|node| node.text.scan(/\/.*\//).first}
+        pronunciations = Nokogiri::HTML.parse(web_content).css(".headbar .ipared").map{|node| node.text.scan(/\/.*\//).first.split('/ /') rescue nil}
+        .flatten
         .compact
         .map(&:strip)
         .uniq
