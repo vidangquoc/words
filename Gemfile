@@ -29,6 +29,7 @@ gem 'jbuilder', '~> 2.5'
 gem 'open_uri_redirections'
 gem 'nokogiri'
 gem 'whatlanguage'
+gem 'text-hyphen'
 
 # Use Capistrano for deployment
 # gem 'capistrano-rails', group: :development

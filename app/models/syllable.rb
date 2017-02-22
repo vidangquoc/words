@@ -14,6 +14,8 @@ class Syllable < ApplicationRecord
     'ɔɪ' => 'ô',
     'oi' => 'õ',
     'oʊ' => 'ọ',
+    'əʊ' => 'ơ',
+    'ɜː' => 'ớ',
     'iː' => 'í',
     'ɪə' => 'ì',
     'iə' => 'ỉ',
@@ -27,18 +29,19 @@ class Syllable < ApplicationRecord
     'ei' => 'ế',
     'eə' => 'ề',
     '(ə)' => 'ờ',
-    'əʊ' => 'ơ',
-    'ɜː' => 'ớ',
     'kw' => 'A',
     'tʃ' => 'Á',
     'dʒ' => 'À',
-    'bl' => 'Ả',
+    #'bl' => 'Ả',
     'tr' => 'Ạ',
     'fr' => 'E',
     'tw' => 'É',
+    'ɡr' => 'È',
+    'kr' => 'Ẻ',
+    '(t)' => 'Ẽ'
   }
-  VOWELS = %w{a ɑ æ e i ɪ o ɒ ɔ u ʊ ə ɜ ʌ á à ã ạ ả ấ ó ò ỏ õ ọ í ì ỉ ú ù ụ ũ ê ế ề ơ ớ ờ ô ư ứ}
-  CONSONANTS = %w{b d f g ɡ h j k l m n p r s t v w z ð ŋ ʃ ʒ θ A Á À Ả Ạ E É}
+  VOWELS = %w{a ɑ æ e ɛ i ɪ o ɒ ɔ u ʊ ə ɜ ʌ á à ã ạ ả ấ ó ò ỏ õ ọ í ì ỉ ú ù ụ ũ ê ế ề ơ ớ ờ ô ư ứ}
+  CONSONANTS = %w{b d f g ɡ h j k l m n p r s t v w z ð ŋ ʃ ʒ θ A Á À Ả Ạ E É È Ẻ Ẽ}
   END_SYLLABLE_CONSONANTS = %w{l m n p ŋ}
 end
 
@@ -53,7 +56,7 @@ class << Syllable
   
   def scan_consonant_first_syllabels(pron)
     
-    pron = strip_stress_symbols(pron)
+    #pron = strip_stress_symbols(pron)
     pron = convert_dipthongs(pron)
     
     match1 = not_end_syllable_consonants_regex + '+' + vowels_regex
@@ -70,7 +73,7 @@ class << Syllable
   
   def scan_vowel_first_syllables(pron)
     
-    pron = strip_stress_symbols(pron)
+    #pron = strip_stress_symbols(pron)
     pron = convert_dipthongs(pron)
     
     match1 = vowels_regex +  end_syllable_consonants_regex
@@ -123,8 +126,13 @@ class << Syllable
   end
   
   public
-  
+
   def extract_syllables(pron, put_match = false)
+    trunks = pron.split(/[ˈˌ]/)
+    trunks.map{|trunk| extract_syllable_trunk(trunk, put_match = false) }.flatten
+  end
+  
+  def extract_syllable_trunk(pron, put_match = false)
   
     syllables = []
     left = pron
@@ -141,7 +149,7 @@ class << Syllable
   
   def extract_first_syllable(pron, put_match = false)
     
-    pron = strip_stress_symbols(pron)
+    #pron = strip_stress_symbols(pron)
     pron = convert_dipthongs(pron)
     
     v = vowels_regex
@@ -183,6 +191,7 @@ def run_it(number = 1, put_for_pron = '')
   when 1
     
     tests = YAML.load(File.read(Rails.root.join('test/files/syllable_extraction_tests.yml')))
+    errors = 0
     
     tests.each_pair do |input, expected|
       output = input == put_for_pron
@@ -190,16 +199,20 @@ def run_it(number = 1, put_for_pron = '')
       result = Syllable.extract_syllables(input, output).join(' ')
       if result != expected
         puts result + " | (#{input})"
+        errors += 1;
       end
+      
       puts "---" if output
     end
+    
+    puts "ERRORS: #{errors}"
     
     nil
   
   when 2
     
     tests = {}
-    Word.order('frequency desc').offset(8*100).limit(100).each do |word|
+    Word.order('frequency desc').offset(9*100).limit(100).each do |word|
       tests[word.corrected_pronunciation] = Syllable.extract_syllables(word.corrected_pronunciation).join(' ') if !word.corrected_pronunciation.nil?
     end
     
@@ -209,7 +222,7 @@ def run_it(number = 1, put_for_pron = '')
 
 end
 
-#run_it(1, 'fjuəl')
+#run_it(1, 'ˈkwɪkli')
 run_it(2)
 
 #propose, hous, gai, ðou, our, poust, gud, lai, koin, lai
