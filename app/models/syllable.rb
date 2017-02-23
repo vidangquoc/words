@@ -17,6 +17,10 @@ class Syllable < ApplicationRecord
     'əʊ' => 'ơ',
     'ɜː' => 'ớ',
     'iː' => 'í',
+    'eɪ' => 'ê',
+    'ei' => 'ế',
+    'eə' => 'ề',
+    'ɛə' => 'ể',
     'ɪə' => 'ì',
     'iə' => 'ỉ',
     'jʊ' => 'ũ',
@@ -25,9 +29,6 @@ class Syllable < ApplicationRecord
     'ʊə' => 'ù',
     'uə' => 'ụ',
     'uː' => 'ú',
-    'eɪ' => 'ê',
-    'ei' => 'ế',
-    'eə' => 'ề',
     '(ə)' => 'ờ',
     'kw' => 'A',
     'tʃ' => 'Á',
@@ -38,10 +39,11 @@ class Syllable < ApplicationRecord
     'tw' => 'É',
     'ɡr' => 'È',
     'kr' => 'Ẻ',
-    '(t)' => 'Ẽ'
+    '(t)' => 'Ẽ',
+    #'kl' => 'Ẹ',
   }
-  VOWELS = %w{a ɑ æ e ɛ i ɪ o ɒ ɔ u ʊ ə ɜ ʌ á à ã ạ ả ấ ó ò ỏ õ ọ í ì ỉ ú ù ụ ũ ê ế ề ơ ớ ờ ô ư ứ}
-  CONSONANTS = %w{b d f g ɡ h j k l m n p r s t v w z ð ŋ ʃ ʒ θ A Á À Ả Ạ E É È Ẻ Ẽ}
+  VOWELS = %w{a ɑ æ e ɛ i ɪ o ɒ ɔ u ʊ ə ɜ ʌ á à ã ạ ả ấ ó ò ỏ õ ọ í ì ỉ ú ù ụ ũ ê ế ề ể ơ ớ ờ ô ư ứ}
+  CONSONANTS = %w{b d f g ɡ h j k l m n p r s t v w z ð ŋ ʃ ʒ θ A Á À Ả Ạ E É È Ẻ Ẽ Ẹ}
   END_SYLLABLE_CONSONANTS = %w{l m n p ŋ}
 end
 
@@ -212,7 +214,7 @@ def run_it(number = 1, put_for_pron = '')
   when 2
     
     tests = {}
-    Word.order('frequency desc').offset(18*100).limit(100).each do |word|
+    Word.order('frequency desc').offset(21*100).limit(100).each do |word|
       tests[word.corrected_pronunciation] = Syllable.extract_syllables(word.corrected_pronunciation).join(' ') if !word.corrected_pronunciation.nil?
     end
     
@@ -222,7 +224,7 @@ def run_it(number = 1, put_for_pron = '')
 
 end
 
-#run_it(1, 'ˈkwɪkli')
+#run_it(1, '')
 run_it(2)
 
 #propose, hous, gai, ðou, our, poust, gud, lai, koin, lai
