@@ -1,6 +1,11 @@
 # encoding=utf-8
 
 class Word < ApplicationRecord
+  def correct_pron(new_pron = nil)
+    new_pron = self.pronunciation if new_pron.nil?
+    corrected_pron = Word.correct_pronunciation(new_pron)
+    self.update_attributes pronunciation: new_pron, corrected_pronunciation: corrected_pron, is_pronunciation_corrected: true
+  end
 end
 
 class << Word
