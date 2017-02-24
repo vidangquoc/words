@@ -41,9 +41,11 @@ class Syllable < ApplicationRecord
     'kr' => 'Ẻ',
     '(t)' => 'Ẽ',
     #'kl' => 'Ẹ',
+    'pr' => 'Ẹ',
+    '(d)' => 'đ',
   }
   VOWELS = %w{a ɑ æ e ɛ i ɪ o ɒ ɔ u ʊ ə ɜ ʌ á à ã ạ ả ấ ó ò ỏ õ ọ í ì ỉ ú ù ụ ũ ê ế ề ể ơ ớ ờ ô ư ứ}
-  CONSONANTS = %w{b d f g ɡ h j k l m n p r s t v w z ð ŋ ʃ ʒ θ A Á À Ả Ạ E É È Ẻ Ẽ Ẹ}
+  CONSONANTS = %w{b d f g ɡ h j k l m n p r s t v w z ð ŋ ʃ ʒ θ A Á À Ả Ạ E É È Ẻ Ẽ Ẹ đ}
   END_SYLLABLE_CONSONANTS = %w{l m n p ŋ}
 end
 
@@ -131,7 +133,7 @@ class << Syllable
 
   def extract_syllables(pron, put_match = false)
     trunks = pron.split(/[ˈˌ]/)
-    trunks.map{|trunk| extract_syllable_trunk(trunk, put_match = false) }.flatten
+    trunks.map{|trunk| extract_syllable_trunk(trunk, put_match) }.flatten
   end
   
   def extract_syllable_trunk(pron, put_match = false)
@@ -157,10 +159,11 @@ class << Syllable
     v = vowels_regex
     c = consonants_regex
     ec = end_syllable_consonants_regex
+    nec = not_end_syllable_consonants_regex
     
     matches = [
       "^#{c}*#{v}ʳ?#{c}+$",
-      "^#{c}+#{v}ʳ?#{ec}(?=#{c})",
+      #"^#{c}+#{v}ʳ?#{ec}(?=#{nec})",
       "^#{c}+#{v}ʳ?ŋ",
       "^#{c}+#{v}ʳ?#{c}(?=#{c})",
       "^#{c}+#{v}ʳ?",
@@ -187,7 +190,7 @@ end
 
 
 
-def run_it(number = 1, put_for_pron = '')
+def run_it(number = 1, only_for = '')
   
   case number
   when 1
@@ -196,18 +199,23 @@ def run_it(number = 1, put_for_pron = '')
     errors = 0
     
     tests.each_pair do |input, expected|
-      output = input == put_for_pron
-      puts "---" if output
-      result = Syllable.extract_syllables(input, output).join(' ')
-      if result != expected
-        puts result + " | (#{input})"
-        errors += 1;
+      
+      if(only_for != '')
+        if input == only_for
+          result = Syllable.extract_syllables(input, true)
+          puts result.join(' ')
+        end
+      else
+        result = Syllable.extract_syllables(input).join(' ')
+        if result != expected
+          puts result + " | (#{input})"
+          errors += 1;
+        end
       end
       
-      puts "---" if output
     end
     
-    puts "ERRORS: #{errors}"
+    puts "ERRORS: #{errors}" if only_for == ''
     
     nil
   
@@ -224,7 +232,7 @@ def run_it(number = 1, put_for_pron = '')
 
 end
 
-#run_it(1, '')
-run_it(2)
+run_it(1)
+#run_it(2)
 
 #propose, hous, gai, ðou, our, poust, gud, lai, koin, lai
