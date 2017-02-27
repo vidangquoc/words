@@ -222,7 +222,7 @@ def run_it(number = 1, only_for = '')
   when 2
     
     tests = {}
-    Word.order('frequency desc').offset(53*100).limit(100).each do |word|
+    Word.order('frequency desc').offset(59*100).limit(100).each do |word|
       tests[word.corrected_pronunciation] = Syllable.extract_syllables(word.corrected_pronunciation).join(' ') if !word.corrected_pronunciation.nil?
     end
     
@@ -232,7 +232,7 @@ def run_it(number = 1, only_for = '')
 
 end
 
-run_it(1)
-#run_it(2)
+#run_it(1)
+run_it(2)
 
 #propose, hous, gai, ðou, our, poust, gud, lai, koin, lai
