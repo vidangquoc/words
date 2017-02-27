@@ -132,16 +132,17 @@ class << Word
     #corrected = corrected.gsub('found', 'faɪnd')
     #corrected = corrected.gsub('found', 'our')
     #corrected = corrected.gsub('ou', 'əʊ')
-    corrected = corrected.gsub('ai', 'aɪ')
-    corrected = corrected.gsub('oi', 'ɔɪ')
-    corrected = corrected.gsub('ei', 'eɪ')
-    corrected = corrected.gsub('au', 'aʊ')
-    corrected = corrected.gsub('oɪ', 'ɔɪ')
-    corrected = corrected.gsub('(r)', 'ʳ')
+    #corrected = corrected.gsub('ai', 'aɪ')
+    #corrected = corrected.gsub('oi', 'ɔɪ')
+    #corrected = corrected.gsub('ei', 'eɪ')
+    #corrected = corrected.gsub('au', 'aʊ')
+    #corrected = corrected.gsub('oɪ', 'ɔɪ')
+    #corrected = corrected.gsub('(r)', 'ʳ')
+    corrected = corrected.gsub('ʌɪ', 'aɪ')
     #corrected = corrected.gsub('oʊ', 'əʊ')
     #corrected = corrected.gsub('ɑr', 'ɑː')
     #corrected = corrected.gsub(/ɜr/, 'ɜː')
-    corrected = corrected.gsub(/o(?!ʊ)/, 'ɒ')
+    #corrected = corrected.gsub(/o(?!ʊ)/, 'ɒ')
     #corrected = corrected.gsub('ɡ', 'g')
     #corrected = corrected.gsub(/ɜ(?!ː)/, 'ɜː')
     #corrected = corrected.gsub(/i(?!ː)/, 'ɪ')
@@ -154,6 +155,7 @@ class << Word
   def detect_wrong_pronunciations(os= 0, num=1000)
     where(is_pronunciation_corrected: false).offset(os).limit(num).each do |word|
       if(!word.pronunciation.nil? && word.pronunciation != correct_pronunciation(word.pronunciation))
+        #word.update_attributes is_pronunciation_corrected: false
         puts "#{word.content}: #{word.pronunciation} -> #{correct_pronunciation(word.pronunciation)}"
       end
     end

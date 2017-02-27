@@ -222,7 +222,7 @@ def run_it(number = 1, only_for = '')
   when 2
     
     tests = {}
-    Word.order('frequency desc').offset(89*100).limit(100).each do |word|
+    Word.order('frequency desc').offset(114*100).limit(100).each do |word|
       tests[word.corrected_pronunciation] = Syllable.extract_syllables(word.corrected_pronunciation).join(' ') if !word.corrected_pronunciation.nil?
     end
     
