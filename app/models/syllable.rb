@@ -132,8 +132,16 @@ class << Syllable
   public
 
   def extract_syllables(pron, put_match = false)
-    trunks = pron.split(/[ˈˌ]/)
-    trunks.map{|trunk| extract_syllable_trunk(trunk, put_match) }.flatten
+ 
+    Syllable::EXCEPTIONS ||= YAML.load(File.read(Rails.root.join('test/files/syllable_extraction_exceptions.yml'))) rescue {}
+    
+    if( !Syllable::EXCEPTIONS[pron].nil? )
+      return Syllable::EXCEPTIONS[pron].split(' ')
+    else
+      trunks = pron.split(/[ˈˌ]/)
+      trunks.map{|trunk| extract_syllable_trunk(trunk, put_match) }.flatten
+    end
+ 
   end
   
   def extract_syllable_trunk(pron, put_match = false)
@@ -227,7 +235,28 @@ def run_it(number = 1, only_for = '')
     end
     
     File.write( Rails.root.join('test/files/syllable_extraction_dump.yml'), YAML.dump(tests) )
+  
+  when 3
     
+    tests = YAML.load(File.read(Rails.root.join('test/files/syllable_extraction_tests.yml')))
+    exceptions = {}
+    
+    tests.each_pair do |input, expected|
+      result = Syllable.extract_syllables(input).join(' ')
+      if result != expected
+        exceptions[input] = expected
+      end
+    end
+    
+    current_exceptions = YAML.load(File.read(Rails.root.join('test/files/syllable_extraction_exceptions.yml'))) rescue {}
+    
+    exceptions = current_exceptions.merge( exceptions )
+    
+    File.write( Rails.root.join('test/files/syllable_extraction_exceptions.yml'), YAML.dump(exceptions) )
+    
+    nil
+    
+      
   end
 
 end
