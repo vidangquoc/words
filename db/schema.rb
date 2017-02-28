@@ -10,11 +10,18 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20170219054107) do
+ActiveRecord::Schema.define(version: 20170228070617) do
 
   create_table "syllables", force: :cascade, options: "ENGINE=InnoDB DEFAULT CHARSET=utf8" do |t|
     t.string  "syllable"
     t.integer "word_id"
+    t.boolean "is_parsed",          default: false
+    t.string  "consonant"
+    t.string  "vowel"
+    t.string  "single_consonant"
+    t.string  "single_vowel"
+    t.string  "leading_consonants"
+    t.string  "ending_consonants"
   end
 
   create_table "urls", force: :cascade, options: "ENGINE=InnoDB DEFAULT CHARSET=utf8" do |t|

@@ -44,93 +44,50 @@ class Syllable < ApplicationRecord
     'pr' => 'Ẹ',
     '(d)' => 'đ',
   }
-  VOWELS = %w{a ɑ æ e ɛ i ɪ o ɒ ɔ u ʊ ə ɜ ʌ á à ã ạ ả ấ ó ò ỏ õ ọ í ì ỉ ú ù ụ ũ ê ế ề ể ơ ớ ờ ô ư ứ}
+  VOWELS = %w{a ɑ æ e ɛ i ɪ o ɒ ɔ u ʊ ə ɜ ʌ ʳ á à ã ạ ả ấ ó ò ỏ õ ọ í ì ỉ ú ù ụ ũ ê ế ề ể ơ ớ ờ ô ư ứ}
   CONSONANTS = %w{b d f g ɡ h j k l m n p r s t v w z ð ŋ ʃ ʒ θ A Á À Ả Ạ E É È Ẻ Ẽ Ẹ đ}
   END_SYLLABLE_CONSONANTS = %w{l m n p ŋ}
+  
+  def parse_syllables
+    attributes = {
+      consonant: Syllable.scan_consonant_first_syllabel(self.syllable),
+      single_consonant: Syllable.scan_consonant_vowels_syllable(self.syllable),
+      vowel: Syllable.scan_vowel_first_syllable(self.syllable),
+      single_vowel: Syllable.scan_vowels_consonant_syllable(self.syllable),
+      leading_consonants: Syllable.scan_leading_consonants(self.syllable),
+      ending_consonants: Syllable.scan_ending_consonants(self.syllable),
+      is_parsed: true
+    }
+    update_attributes attributes
+  end
+  
 end
 
 class << Syllable
   
-  def parse_pronunciation(pron)
-    {
-      consonant_first_syllabels: scan_consonant_first_syllabels(pron),
-      vowel_first_syllabels: scan_vowel_first_syllables(pron) 
-    }
-  end
-  
-  def scan_consonant_first_syllabels(pron)
-    
-    #pron = strip_stress_symbols(pron)
-    pron = convert_dipthongs(pron)
-    
-    match1 = not_end_syllable_consonants_regex + '+' + vowels_regex
-    match2 = not_end_syllable_consonants_regex + '*' + end_syllable_consonants_regex + vowels_regex
-    
-    (
-      pron.scan( Regexp.new( match1 ) ) +
-      pron.scan( Regexp.new( match2 ) )
-    )
-    .map{|syllable| revert_dipthongs(syllable) }
-    .uniq
-    
-  end
-  
-  def scan_vowel_first_syllables(pron)
-    
-    #pron = strip_stress_symbols(pron)
-    pron = convert_dipthongs(pron)
-    
-    match1 = vowels_regex +  end_syllable_consonants_regex
-    match2 = vowels_regex + consonants_regex + '+$'
-    
-    (
-      pron.scan( Regexp.new(match1) ) +
-      pron.scan( Regexp.new(match2) )
-    )
-    .map{|syllable| revert_dipthongs(syllable) }
-    .uniq
-    
-  end
-
-  def convert_dipthongs(pron)
-    Syllable::DIPTHONGS_MAP.each_pair do |original_dipthong, converted_dipthong|
-      pron = pron.gsub(original_dipthong, converted_dipthong)
+  def parse_syllables(max_id = 0)
+    where(is_parsed: false).where(["id <= ?", max_id]).each do |syllable|
+      syllable.parse_syllables
     end
-    pron
   end
   
-  def revert_dipthongs(converted_pron)
-    reverted = converted_pron
-    Syllable::DIPTHONGS_MAP.each_pair do |original_dipthong, converted_dipthong|
-      reverted = reverted.gsub(converted_dipthong, original_dipthong)
-    end
-    reverted
-  end
-  
-  private
-  
-  def strip_stress_symbols(pron)
-    pron.gsub('ˈ', '').gsub('ˌ', '')
-  end
-  
-  def consonants_regex
-    '[' + Syllable::CONSONANTS.join('') + ']'
-  end
-  
-  def vowels_regex
-    '[' + Syllable::VOWELS.join('') + ']'
-  end
-  
-  def end_syllable_consonants_regex
-    '[' + Syllable::END_SYLLABLE_CONSONANTS.join('') + ']'
-  end
-  
-  def not_end_syllable_consonants_regex
-    '[' + (Syllable::CONSONANTS - Syllable::END_SYLLABLE_CONSONANTS).join('') + ']'
-  end
-  
-  public
+  def extract_syllables_from_pronunciations(max_id = 11500)
+    
+    Word.where(is_pronunciation_parsed: false).where(["pronunciation IS NOT NULL"]).where(["id <= ?", max_id]).each do |word|
+      
+      Syllable.where(word_id: word.id).destroy_all
+      syllables = extract_syllables(word.corrected_pronunciation)
+      
+      syllables.each do |syllable|
+        Syllable.create syllable: syllable, word_id: word.id
+      end
+      
+      word.update_attributes is_pronunciation_parsed: true
 
+    end
+  
+  end
+  
   def extract_syllables(pron, put_match = false)
  
     Syllable::EXCEPTIONS ||= YAML.load(File.read(Rails.root.join('test/files/syllable_extraction_exceptions.yml'))) rescue {}
@@ -142,6 +99,64 @@ class << Syllable
       trunks.map{|trunk| extract_syllable_trunk(trunk, put_match) }.flatten
     end
  
+  end
+  
+  def scan_consonant_first_syllabel(syllable)
+    syl = convert_dipthongs(syllable).scan(regex "#{c}+#{v}+").first
+    syl.nil? ? nil : revert_dipthongs(syl)
+  end
+  
+  def scan_vowel_first_syllable(syllable)
+    syl = convert_dipthongs(syllable).scan(regex "#{v}+#{c}+").first
+    syl.nil? ? nil : revert_dipthongs(syl)
+  end
+  
+  def scan_vowels_consonant_syllable(syllable)
+    syl = convert_dipthongs(syllable).scan(regex "#{v}+#{c}").first
+    syl.nil? ? nil : revert_dipthongs(syl)
+  end
+  
+  def scan_consonant_vowels_syllable(syllable)
+    syl = convert_dipthongs(syllable).scan(regex "#{c}#{v}+").first
+    syl.nil? ? nil : revert_dipthongs(syl)
+  end
+  
+  def scan_leading_consonants(syllable)
+    syllable.scan(regex "^#{c}+").first
+  end
+  
+  def scan_ending_consonants(syllable)
+    syllable.scan(regex "#{c}+$").first
+  end
+  
+  private
+  
+  def strip_stress_symbols(pron)
+    pron.gsub('ˈ', '').gsub('ˌ', '')
+  end
+  
+  def consonants_regex
+    '[' + Syllable::CONSONANTS.join('') + ']'
+  end
+  alias_method :c, :consonants_regex
+  
+  def vowels_regex
+    '[' + Syllable::VOWELS.join('') + ']'
+  end
+  alias_method :v, :vowels_regex
+  
+  def end_syllable_consonants_regex
+    '[' + Syllable::END_SYLLABLE_CONSONANTS.join('') + ']'
+  end
+  alias_method :ec, :end_syllable_consonants_regex
+  
+  def not_end_syllable_consonants_regex
+    '[' + (Syllable::CONSONANTS - Syllable::END_SYLLABLE_CONSONANTS).join('') + ']'
+  end
+  alias_method :nec, :not_end_syllable_consonants_regex
+  
+  def regex(str)
+    Regexp.new(str)
   end
   
   def extract_syllable_trunk(pron, put_match = false)
@@ -161,13 +176,7 @@ class << Syllable
   
   def extract_first_syllable(pron, put_match = false)
     
-    #pron = strip_stress_symbols(pron)
     pron = convert_dipthongs(pron)
-    
-    v = vowels_regex
-    c = consonants_regex
-    ec = end_syllable_consonants_regex
-    nec = not_end_syllable_consonants_regex
     
     matches = [
       "^#{c}*#{v}ʳ?#{c}+$",
@@ -192,6 +201,21 @@ class << Syllable
     
     {first_syllable: revert_dipthongs(syllable.to_s), left: revert_dipthongs( pron.sub(syllable, '') )}
     
+  end
+  
+  def convert_dipthongs(pron)
+    Syllable::DIPTHONGS_MAP.each_pair do |original_dipthong, converted_dipthong|
+      pron = pron.gsub(original_dipthong, converted_dipthong)
+    end
+    pron
+  end
+  
+  def revert_dipthongs(converted_pron)
+    reverted = converted_pron
+    Syllable::DIPTHONGS_MAP.each_pair do |original_dipthong, converted_dipthong|
+      reverted = reverted.gsub(converted_dipthong, original_dipthong)
+    end
+    reverted
   end
   
 end
@@ -263,5 +287,3 @@ end
 
 #run_it(1)
 run_it(2)
-
-#propose, hous, gai, ðou, our, poust, gud, lai, koin, lai
