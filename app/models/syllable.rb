@@ -16,6 +16,8 @@ class Syllable < ApplicationRecord
     'oʊ' => 'ọ',
     'əʊ' => 'ơ',
     'ɜː' => 'ớ',
+    '(ə)' => 'ờ',
+    'əː' => 'ở',
     'iː' => 'í',
     'eɪ' => 'ê',
     'ei' => 'ế',
@@ -29,7 +31,6 @@ class Syllable < ApplicationRecord
     'ʊə' => 'ù',
     'uə' => 'ụ',
     'uː' => 'ú',
-    '(ə)' => 'ờ',
     'kw' => 'A',
     'tʃ' => 'Á',
     'dʒ' => 'À',
@@ -44,7 +45,7 @@ class Syllable < ApplicationRecord
     'pr' => 'Ẹ',
     '(d)' => 'đ',
   }
-  VOWELS = %w{a ɑ æ e ɛ i ɪ o ɒ ɔ u ʊ ə ɜ ʌ ʳ á à ã ạ ả ấ ó ò ỏ õ ọ í ì ỉ ú ù ụ ũ ê ế ề ể ơ ớ ờ ô ư ứ}
+  VOWELS = %w{a ɑ æ e ɛ i ɪ o ɒ ɔ u ʊ ə ɜ ʌ ʳ á à ã ạ ả ấ ó ò ỏ õ ọ í ì ỉ ú ù ụ ũ ê ế ề ể ơ ớ ờ ở ô ư ứ}
   CONSONANTS = %w{b d f g ɡ h j k l m n p r s t v w z ð ŋ ʃ ʒ θ A Á À Ả Ạ E É È Ẻ Ẽ Ẹ đ}
   END_SYLLABLE_CONSONANTS = %w{l m n p ŋ}
   
