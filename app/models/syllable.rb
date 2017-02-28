@@ -23,6 +23,7 @@ class Syllable < ApplicationRecord
     'ei' => 'ế',
     'eə' => 'ề',
     'ɛə' => 'ể',
+    'ɛː' => 'ệ',
     'ɪə' => 'ì',
     'iə' => 'ỉ',
     'jʊ' => 'ũ',
@@ -45,7 +46,7 @@ class Syllable < ApplicationRecord
     'pr' => 'Ẹ',
     '(d)' => 'đ',
   }
-  VOWELS = %w{a ɑ æ e ɛ i ɪ o ɒ ɔ u ʊ ə ɜ ʌ ʳ á à ã ạ ả ấ ó ò ỏ õ ọ í ì ỉ ú ù ụ ũ ê ế ề ể ơ ớ ờ ở ô ư ứ}
+  VOWELS = %w{a ɑ æ e ɛ i ɪ o ɒ ɔ u ʊ ə ɜ ʌ ʳ á à ã ạ ả ấ ó ò ỏ õ ọ í ì ỉ ú ù ụ ũ ê ế ề ể ệ ơ ớ ờ ở ô ư ứ}
   CONSONANTS = %w{b d f g ɡ h j k l m n p r s t v w z ð ŋ ʃ ʒ θ A Á À Ả Ạ E É È Ẻ Ẽ Ẹ đ}
   END_SYLLABLE_CONSONANTS = %w{l m n p ŋ}
   
@@ -66,13 +67,13 @@ end
 
 class << Syllable
   
-  def parse_syllables(max_id = 0)
+  def parse_syllables(max_id = 10000000000)
     where(is_parsed: false).where(["id <= ?", max_id]).each do |syllable|
       syllable.parse_syllables
     end
   end
   
-  def extract_syllables_from_pronunciations(max_id = 11500)
+  def extract_syllables_from_pronunciations(max_id = 10000000000)
     
     Word.where(is_pronunciation_parsed: false).where(["pronunciation IS NOT NULL"]).where(["id <= ?", max_id]).each do |word|
       
@@ -96,15 +97,14 @@ class << Syllable
     if( !Syllable::EXCEPTIONS[pron].nil? )
       return Syllable::EXCEPTIONS[pron].split(' ')
     else
-      trunks = pron.split(/[ˈˌ]/)
+      trunks = pron.split(/[ˈˌ]/).select{|trunk| trunk != ''}
       trunks.map{|trunk| extract_syllable_trunk(trunk, put_match) }.flatten
     end
  
   end
   
   def scan_consonant_first_syllabel(syllable)
-    syl = convert_dipthongs(syllable).scan(regex "#{c}+#{v}+").first
-    syl.nil? ? nil : revert_dipthongs(syl)
+    syllable.scan(regex "#{c}+#{v}+").first
   end
   
   def scan_vowel_first_syllable(syllable)
@@ -113,13 +113,11 @@ class << Syllable
   end
   
   def scan_vowels_consonant_syllable(syllable)
-    syl = convert_dipthongs(syllable).scan(regex "#{v}+#{c}").first
-    syl.nil? ? nil : revert_dipthongs(syl)
+    syllable.scan(regex "#{v}+#{c}").first
   end
   
   def scan_consonant_vowels_syllable(syllable)
-    syl = convert_dipthongs(syllable).scan(regex "#{c}#{v}+").first
-    syl.nil? ? nil : revert_dipthongs(syl)
+    syllable.scan(regex "#{c}#{v}+").first
   end
   
   def scan_leading_consonants(syllable)
@@ -128,6 +126,14 @@ class << Syllable
   
   def scan_ending_consonants(syllable)
     syllable.scan(regex "#{c}+$").first
+  end
+  
+  def find_syllables(type, start_symbol)
+    
+    sql = "SELECT #{type}, sum(words.frequency) AS count FROM syllables INNER JOIN words ON syllables.word_id = words.id WHERE #{type} like '#{start_symbol}%' GROUP BY #{type} ORDER BY count desc"
+    
+    ActiveRecord::Base.connection.execute(sql).to_a
+    
   end
   
   private
@@ -287,4 +293,6 @@ def run_it(number = 1, only_for = '')
 end
 
 #run_it(1)
-run_it(2)
+#run_it(2)
+
+puts Syllable.find_syllables('single_consonant', 't').inspect;

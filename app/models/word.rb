@@ -47,10 +47,7 @@ class << Word
   private
   
   def insert_words_from_url(url)
-    content = get_main_content_from_url(url)
-    if(WhatLanguage.new(:all).language(content) == :english)
-      insert_words_from_text(content)
-    end
+    insert_words_from_text( get_main_content_from_url(url) )
   end
   
   def get_main_content_from_url(url)
@@ -121,23 +118,13 @@ class << Word
   def correct_pronunciation(pronunciation)
     corrected = pronunciation
     
-    #corrected = corrected.gsub('dou', 'dʌz')
-    #corrected = corrected.gsub('mouth', 'maʊθ')
-    #corrected = corrected.gsub('dzei', 'dʒeɪ')
-    #corrected = corrected.gsub('doun', 'daʊn')
-    #corrected = corrected.gsub('hous', 'haʊs')
-    #corrected = corrected.gsub('floating', 'fləʊtɪŋ')
-    #corrected = corrected.gsub('propose', 'prəˈpəʊz')
-    #corrected = corrected.gsub('prior', 'ˈpraɪə')
-    #corrected = corrected.gsub('found', 'faɪnd')
-    #corrected = corrected.gsub('found', 'our')
     #corrected = corrected.gsub('ou', 'əʊ')
     #corrected = corrected.gsub('ai', 'aɪ')
     #corrected = corrected.gsub('oi', 'ɔɪ')
     #corrected = corrected.gsub('ei', 'eɪ')
     #corrected = corrected.gsub('au', 'aʊ')
     #corrected = corrected.gsub('oɪ', 'ɔɪ')
-    #corrected = corrected.gsub('(r)', 'ʳ')
+    corrected = corrected.gsub('(r)', 'ʳ')
     corrected = corrected.gsub('ʌɪ', 'aɪ')
     #corrected = corrected.gsub('oʊ', 'əʊ')
     #corrected = corrected.gsub('ɑr', 'ɑː')
