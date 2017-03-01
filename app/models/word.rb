@@ -125,7 +125,7 @@ class << Word
     #corrected = corrected.gsub('au', 'aʊ')
     #corrected = corrected.gsub('oɪ', 'ɔɪ')
     corrected = corrected.gsub('(r)', 'ʳ')
-    corrected = corrected.gsub('ʌɪ', 'aɪ')
+    #corrected = corrected.gsub('ʌɪ', 'aɪ')
     #corrected = corrected.gsub('oʊ', 'əʊ')
     #corrected = corrected.gsub('ɑr', 'ɑː')
     #corrected = corrected.gsub(/ɜr/, 'ɜː')

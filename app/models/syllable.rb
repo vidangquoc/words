@@ -8,6 +8,7 @@ class Syllable < ApplicationRecord
     'ɑːɪ' => 'ả',
     'ɑː' => 'á',
     'au' => 'ấ',
+    'ʌɪ' => 'ầ',
     'ɔː' => 'ó',
     'ou' => 'ò',
     'ɔi' => 'ỏ',
@@ -47,21 +48,37 @@ class Syllable < ApplicationRecord
     '(d)' => 'đ',
   }
   
-  VOWELS = %w{a ɑ æ e ɛ i ɪ o ɒ ɔ u ʊ ə ɜ ʌ ʳ ː á à ã ạ ả ấ ó ò ỏ õ ọ í ì ỉ ú ù ụ ũ ê ế ề ể ệ ơ ớ ờ ở ô ư ứ}
+  VOWELS = %w{a ɑ æ e ɛ i ɪ o ɒ ɔ u ʊ ə ɜ ʌ ʳ ː á à ã ạ ả ấ ầ ó ò ỏ õ ọ í ì ỉ ú ù ụ ũ ê ế ề ể ệ ơ ớ ờ ở ô ư ứ}
   CONSONANTS = %w{b d f g ɡ h j k l m n p r s t v w z ð ŋ ʃ ʒ θ A Á À Ả Ạ E É È Ẻ Ẽ Ẹ đ}
   END_SYLLABLE_CONSONANTS = %w{l m n p ŋ}
   
   def parse_syllables
+    
+    consonant_syllable = Syllable.scan_consonant_first_syllabel(self.syllable)
+    corrected_consonant_syllable = Syllable.correct_syllable(consonant_syllable)
+    single_consonant_syllable = Syllable.scan_consonant_vowels_syllable(self.syllable)
+    corrected_single_consonant_syllable = Syllable.correct_syllable(single_consonant_syllable)
+    vowel_syllable = Syllable.scan_vowel_first_syllable(self.syllable)
+    corrected_vowel_syllable = Syllable.correct_syllable(vowel_syllable)
+    single_vowel_syllable = Syllable.scan_vowels_consonant_syllable(self.syllable)
+    corrected_single_vowel_syllable = Syllable.correct_syllable(single_vowel_syllable)
+      
     attributes = {
-      consonant: Syllable.scan_consonant_first_syllabel(self.syllable),
-      single_consonant: Syllable.scan_consonant_vowels_syllable(self.syllable),
-      vowel: Syllable.scan_vowel_first_syllable(self.syllable),
-      single_vowel: Syllable.scan_vowels_consonant_syllable(self.syllable),
+      consonant:  consonant_syllable,
+      corrected_consonant:  corrected_consonant_syllable,
+      single_consonant: single_consonant_syllable,
+      corrected_single_consonant: corrected_single_consonant_syllable,
+      vowel: vowel_syllable,
+      corrected_vowel: corrected_vowel_syllable,
+      single_vowel: single_vowel_syllable,
+      corrected_single_vowel: corrected_single_vowel_syllable,
       leading_consonants: Syllable.scan_leading_consonants(self.syllable),
       ending_consonants: Syllable.scan_ending_consonants(self.syllable),
       is_parsed: true
     }
+    
     update_attributes attributes
+  
   end
   
 end
@@ -129,11 +146,11 @@ class << Syllable
   end
   
   def scan_leading_consonants(syllable)
-    syllable.scan(regex "^#{c}+").first
+    syllable.scan(regex "^#{c}#{c}+").first
   end
   
   def scan_ending_consonants(syllable)
-    syllable.scan(regex "#{c}+$").first
+    syllable.scan(regex "#{c}#{c}+$").first
   end
   
   def find_syllables(type, start_symbol)
@@ -145,17 +162,71 @@ class << Syllable
   end
   
   def create_lists
+    create_vowel_first_lists
+    create_consonant_first_lists
+  end
+  
+  def create_ending_consonants_list
+    
+    sql = "SELECT ending_consonants, sum(words.frequency) AS count FROM syllables INNER JOIN words ON syllables.word_id = words.id WHERE ending_consonants IS NOT NULL GROUP BY ending_consonants ORDER BY count DESC"
+    
+    reviewed_consonants = File.read( Rails.root.join("syllables/ending_consonants_reviewed.cons") ).split("\n").map(&:strip)
+    
+    str = ''
+    ActiveRecord::Base.connection.execute(sql).each do |consonants, count|
+      if reviewed_consonants.include?(consonants)
+        next
+      end
+      str += "#{consonants} : #{count}\n"  
+    end
+    
+    
+    
+    File.write( Rails.root.join("syllables/ending_consonants.dump") , str)
+    
+  end
+  
+  def create_vowel_first_lists
+    
+    vowels = %w{iː e æ ɪ ə ʌ ʊ ɜː ɑː uː ɔː ɒ ɪə eɪ ʊə ɔɪ əʊ eə aɪ aʊ}
+    
+    vowels.each do |vowel|
+
+      file = Rails.root.join("syllables/#{vowel}.syl")
+      syllables = find_syllables('corrected_single_vowel', vowel)
+
+      str = ''
+      syllables[:valid].each do |syl, count|
+        str += "#{syl} : #{count}\n"
+      end
+      
+      if syllables[:invalid].any?
+        str += "---\n"
+        syllables[:invalid].each do |syl, count|
+          str += "#{syl} : #{count}\n"
+        end
+      end
+
+      File.write(file, str)
+
+    end
+    
+    nil
+    
+  end
+  
+  def create_consonant_first_lists
     
     consonants = %w{d t v f b p g ɡ k θ ð s z ʃ ʒ tʃ dʒ h r j m n ŋ l w}
     
     consonants.each do |consonant|
 
       file = Rails.root.join("syllables/#{consonant}.syl")
-      syllables = find_syllables('single_consonant', consonant)
+      syllables = find_syllables('corrected_single_consonant', consonant)
 
       str = ''
       syllables[:valid].each do |syl, count|
-        if (  (consonant == 'd' && syl.include?('ʒ') ) || (consonant == 't' && syl.include?('ʃ') )  )
+        if (  (consonant == 'd' && syl.include?('ʒ') ) || (consonant == 't' && syl.include?('ʃ') ) || syl=='d'  )
           next  
         end
         str += "#{syl} : #{count}\n"
@@ -172,6 +243,40 @@ class << Syllable
       File.write(file, str)
 
     end
+    
+    nil
+    
+  end
+  
+  def correct_syllable(syllable)
+    
+    return nil if syllable.nil?
+    
+    corrected = syllable
+    
+    corrected = corrected.gsub('iə', 'ɪə')
+    corrected = corrected.gsub('ɛə', 'eə')
+    corrected = corrected.gsub('uə', 'ʊə')
+    corrected = corrected.gsub('ou', 'əʊ')
+    corrected = corrected.gsub('ai', 'aɪ')
+    corrected = corrected.gsub('oi', 'ɔɪ')
+    corrected = corrected.gsub('ei', 'eɪ')
+    corrected = corrected.gsub('au', 'aʊ')
+    corrected = corrected.gsub('oɪ', 'ɔɪ')
+    corrected = corrected.gsub('ʳ', '')
+    corrected = corrected.gsub('ʌɪ', 'aɪ')
+    corrected = corrected.gsub('oʊ', 'əʊ')
+    corrected = corrected.gsub('ɛ', 'e')
+    corrected = corrected.gsub('ɡ', 'g')
+    corrected = corrected.gsub(/o(?!ʊ)/, 'ɒ')
+    #corrected = corrected.gsub('ɑr', 'ɑː')
+    #corrected = corrected.gsub(/ɜr/, 'ɜː')
+    #corrected = corrected.gsub(/ɜ(?!ː)/, 'ɜː')
+    #corrected = corrected.gsub(/i(?!ː)/, 'ɪ')
+    #corrected = corrected.gsub(/u(?!ː)/, 'uː')
+    
+    
+    corrected
     
   end
   
@@ -395,4 +500,4 @@ end
 #run_it(1)
 #run_it(2)
 #puts Syllable.find_syllables('single_consonant', 't').inspect;
-Syllable.create_lists
+#Syllable.create_lists
