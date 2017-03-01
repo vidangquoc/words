@@ -160,6 +160,14 @@ class << Syllable
         end
         str += "#{syl} : #{count}\n"
       end
+      
+      str += "---\n"
+      syllables[:invalid].each do |syl, count|
+        if (  (consonant == 'd' && syl.include?('ʒ') ) || (consonant == 't' && syl.include?('ʃ') )  )
+          next  
+        end
+        str += "#{syl} : #{count}\n"
+      end
 
       File.write(file, str)
 
