@@ -1,7 +1,7 @@
 # encoding=utf-8
 
 class Syllable < ApplicationRecord
-  DIPTHONGS_MAP = {
+  GROUPS_MAP = {
     'aɪ' => 'à',
     'ai' => 'ã',
     'aʊ' => 'ạ',
@@ -46,7 +46,8 @@ class Syllable < ApplicationRecord
     'pr' => 'Ẹ',
     '(d)' => 'đ',
   }
-  VOWELS = %w{a ɑ æ e ɛ i ɪ o ɒ ɔ u ʊ ə ɜ ʌ ʳ á à ã ạ ả ấ ó ò ỏ õ ọ í ì ỉ ú ù ụ ũ ê ế ề ể ệ ơ ớ ờ ở ô ư ứ}
+  
+  VOWELS = %w{a ɑ æ e ɛ i ɪ o ɒ ɔ u ʊ ə ɜ ʌ ʳ ː á à ã ạ ả ấ ó ò ỏ õ ọ í ì ỉ ú ù ụ ũ ê ế ề ể ệ ơ ớ ờ ở ô ư ứ}
   CONSONANTS = %w{b d f g ɡ h j k l m n p r s t v w z ð ŋ ʃ ʒ θ A Á À Ả Ạ E É È Ẻ Ẽ Ẹ đ}
   END_SYLLABLE_CONSONANTS = %w{l m n p ŋ}
   
@@ -67,10 +68,15 @@ end
 
 class << Syllable
   
-  def parse_syllables(max_id = 10000000000)
-    where(is_parsed: false).where(["id <= ?", max_id]).each do |syllable|
+  def parse_syllables(force = false)
+  
+    query = all
+    query = where(is_parsed: false) if !force
+  
+    query.each do |syllable|
       syllable.parse_syllables
     end
+  
   end
   
   def extract_syllables_from_pronunciations(max_id = 10000000000)
@@ -108,16 +114,18 @@ class << Syllable
   end
   
   def scan_vowel_first_syllable(syllable)
-    syl = convert_dipthongs(syllable).scan(regex "#{v}+#{c}+").first
-    syl.nil? ? nil : revert_dipthongs(syl)
+    syl = convert_groups(syllable).scan(regex "#{v}+#{c}+").first
+    syl.nil? ? nil : revert_groups(syl)
   end
   
   def scan_vowels_consonant_syllable(syllable)
-    syllable.scan(regex "#{v}+#{c}").first
+    syl = convert_consonant_groups(syllable).scan(regex "#{v}+#{c}").first
+    syl.nil? ? nil : revert_consonant_groups(syl)
   end
   
   def scan_consonant_vowels_syllable(syllable)
-    syllable.scan(regex "#{c}#{v}+").first
+    syl = convert_consonant_groups(syllable).scan(regex "#{c}#{v}+").first
+    syl.nil? ? nil : revert_consonant_groups(syl)
   end
   
   def scan_leading_consonants(syllable)
@@ -132,11 +140,56 @@ class << Syllable
     
     sql = "SELECT #{type}, sum(words.frequency) AS count FROM syllables INNER JOIN words ON syllables.word_id = words.id WHERE #{type} like '#{start_symbol}%' GROUP BY #{type} ORDER BY count desc"
     
-    ActiveRecord::Base.connection.execute(sql).to_a
+    select_valid_sylables(Hash[ActiveRecord::Base.connection.execute(sql).to_a])
+    
+  end
+  
+  def create_lists
+    
+    consonants = %w{d t v f b p g ɡ k θ ð s z ʃ ʒ tʃ dʒ h r j m n ŋ l w}
+    
+    consonants.each do |consonant|
+
+      file = Rails.root.join("syllables/#{consonant}.syl")
+      syllables = find_syllables('single_consonant', consonant)
+
+      str = ''
+      syllables[:valid].each do |syl, count|
+        if (  (consonant == 'd' && syl.include?('ʒ') ) || (consonant == 't' && syl.include?('ʃ') )  )
+          next  
+        end
+        str += "#{syl} : #{count}\n"
+      end
+
+      File.write(file, str)
+
+    end
     
   end
   
   private
+  
+  def select_valid_sylables(syllables)
+    
+    valid_consonants = %w{d t v f b p g ɡ k θ ð s z ʃ ʒ tʃ dʒ h r j m n ŋ l w}
+    valid_vowels = %w{iː e æ ɪ ə ʌ ʊ ɜː ɑː uː ɔː ɒ ɪə eɪ ʊə ɔɪ əʊ eə aɪ aʊ}
+    
+    valid_syllables = []
+    
+    syllables.each_pair do |syllable, count|
+      converted = convert_vowel_groups(convert_consonant_groups(syllable))
+      symbols = converted.split('').map{|sym| revert_vowel_groups(revert_consonant_groups(sym)) }
+      if( (symbols - valid_consonants - valid_vowels).length == 0 )
+        valid_syllables.push(syllable)
+      end
+    end
+    
+    valid = syllables.extract!(*valid_syllables)
+    invalid = syllables
+    
+    {valid: valid, invalid: invalid}
+    
+  end
   
   def strip_stress_symbols(pron)
     pron.gsub('ˈ', '').gsub('ˌ', '')
@@ -183,7 +236,7 @@ class << Syllable
   
   def extract_first_syllable(pron, put_match = false)
     
-    pron = convert_dipthongs(pron)
+    pron = convert_groups(pron)
     
     matches = [
       "^#{c}*#{v}ʳ?#{c}+$",
@@ -206,23 +259,62 @@ class << Syllable
       break if !syllable.nil?
     end
     
-    {first_syllable: revert_dipthongs(syllable.to_s), left: revert_dipthongs( pron.sub(syllable, '') )}
+    {first_syllable: revert_groups(syllable.to_s), left: revert_groups( pron.sub(syllable, '') )}
     
   end
   
-  def convert_dipthongs(pron)
-    Syllable::DIPTHONGS_MAP.each_pair do |original_dipthong, converted_dipthong|
-      pron = pron.gsub(original_dipthong, converted_dipthong)
+  def convert_groups(pron)
+    Syllable::GROUPS_MAP.each_pair do |original_group, converted_group|
+      pron = pron.gsub(original_group, converted_group)
     end
     pron
   end
   
-  def revert_dipthongs(converted_pron)
+  def convert_consonant_groups(pron)
+    consonant_groups.each_pair do |original_group, converted_group|
+      pron = pron.gsub(original_group, converted_group)
+    end
+    pron
+  end
+  
+  def convert_vowel_groups(pron)
+    vowel_groups.each_pair do |original_group, converted_group|
+      pron = pron.gsub(original_group, converted_group)
+    end
+    
+    pron
+  end
+  
+  def revert_groups(converted_pron)
     reverted = converted_pron
-    Syllable::DIPTHONGS_MAP.each_pair do |original_dipthong, converted_dipthong|
-      reverted = reverted.gsub(converted_dipthong, original_dipthong)
+    Syllable::GROUPS_MAP.each_pair do |original_group, converted_group|
+      reverted = reverted.gsub(converted_group, original_group)
     end
     reverted
+  end
+  
+  def revert_consonant_groups(converted_pron)
+    reverted = converted_pron
+    consonant_groups.each_pair do |original_group, converted_group|
+      reverted = reverted.gsub(converted_group, original_group)
+    end
+    reverted
+  end
+  
+  def revert_vowel_groups(converted_pron)
+    reverted = converted_pron
+    vowel_groups.each_pair do |original_group, converted_group|
+      reverted = reverted.gsub(converted_group, original_group)
+    end
+    reverted
+  end
+  
+  def consonant_groups
+    Syllable::CONSONANT_GROUPS ||= Syllable::GROUPS_MAP.slice('tʃ', 'dʒ')
+  end
+  
+  def vowel_groups
+    Syllable::VOWEL_GROUPS ||= Syllable::GROUPS_MAP.slice('iː', 'ɜː', 'ɑː', 'uː', 'ɔː', 'ɪə', 'eɪ', 'ʊə', 'ɔɪ', 'əʊ', 'eə', 'aɪ', 'aʊ')
   end
   
 end
@@ -294,5 +386,5 @@ end
 
 #run_it(1)
 #run_it(2)
-
-puts Syllable.find_syllables('single_consonant', 't').inspect;
+#puts Syllable.find_syllables('single_consonant', 't').inspect;
+Syllable.create_lists
