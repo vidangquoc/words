@@ -164,6 +164,26 @@ class << Syllable
   def create_lists
     create_vowel_first_lists
     create_consonant_first_lists
+    create_leading_consonants_list
+    create_ending_consonants_list
+  end
+  
+  def create_leading_consonants_list
+    
+    sql = "SELECT leading_consonants, sum(words.frequency) AS count FROM syllables INNER JOIN words ON syllables.word_id = words.id WHERE leading_consonants IS NOT NULL GROUP BY leading_consonants ORDER BY count DESC"
+    
+    reviewed_consonants = File.read( Rails.root.join("syllables/leading_consonants_reviewed.cons") ).split("\n").map(&:strip)
+    
+    str = ''
+    ActiveRecord::Base.connection.execute(sql).each do |consonants, count|
+      if reviewed_consonants.include?(consonants)
+        next
+      end
+      str += "#{consonants} : #{count}\n"  
+    end
+    
+    File.write( Rails.root.join("syllables/leading_consonants.dump") , str)
+    
   end
   
   def create_ending_consonants_list
@@ -179,8 +199,6 @@ class << Syllable
       end
       str += "#{consonants} : #{count}\n"  
     end
-    
-    
     
     File.write( Rails.root.join("syllables/ending_consonants.dump") , str)
     
