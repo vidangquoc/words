@@ -215,7 +215,7 @@ class << Syllable
 
       str = ''
       syllables[:valid].each do |syl, count|
-        next if syl =~ /r$/
+        next if syl =~ /r$/ or extract_vowel(syl) != vowel
         str += "#{syl} : #{count}\n"
       end
       File.write( Rails.root.join("syllables/vowel_first/#{vowel}.syl") , str)
@@ -279,6 +279,7 @@ class << Syllable
     corrected = corrected.gsub('uə', 'ʊə')
     corrected = corrected.gsub('ou', 'əʊ')
     corrected = corrected.gsub('ai', 'aɪ')
+    corrected = corrected.gsub('ɑɪ', 'aɪ')
     corrected = corrected.gsub('oi', 'ɔɪ')
     corrected = corrected.gsub('ei', 'eɪ')
     corrected = corrected.gsub('au', 'aʊ')
@@ -303,6 +304,12 @@ class << Syllable
   end
   
   private
+  
+  def extract_vowel(syllable)
+    syllable = convert_groups(syllable)
+    vowel = syllable.scan( regex "^#{v}").first
+    revert_groups(vowel) if !vowel.nil?
+  end
   
   def select_valid_sylables(syllables)
     
