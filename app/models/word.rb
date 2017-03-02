@@ -44,6 +44,11 @@ class << Word
     end
   end
   
+  def insert_words_from_file
+    file_path = Rails.root.join('test/files/english_text')
+    insert_words_from_text File.read(file_path)
+  end
+  
   private
   
   def insert_words_from_url(url)
