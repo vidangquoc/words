@@ -4,3 +4,4 @@ Word.fetch_pronunciation_for_words
 Word.correct_pronunciations
 Syllable.extract_syllables_from_pronunciations
 Syllable.parse_syllables
+Syllable.create_lists

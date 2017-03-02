@@ -172,7 +172,7 @@ class << Syllable
     
     sql = "SELECT leading_consonants, sum(words.frequency) AS count FROM syllables INNER JOIN words ON syllables.word_id = words.id WHERE leading_consonants IS NOT NULL GROUP BY leading_consonants ORDER BY count DESC"
     
-    reviewed_consonants = File.read( Rails.root.join("syllables/leading_consonants_reviewed.cons") ).split("\n").map(&:strip)
+    reviewed_consonants = File.read( Rails.root.join("syllables/consonant_groups/leading_consonants_reviewed.cons") ).split("\n").map(&:strip)
     
     str = ''
     ActiveRecord::Base.connection.execute(sql).each do |consonants, count|
@@ -182,7 +182,7 @@ class << Syllable
       str += "#{consonants} : #{count}\n"  
     end
     
-    File.write( Rails.root.join("syllables/leading_consonants.dump") , str)
+    File.write( Rails.root.join("syllables/consonant_groups/leading_consonants.dump") , str)
     
   end
   
@@ -190,7 +190,7 @@ class << Syllable
     
     sql = "SELECT ending_consonants, sum(words.frequency) AS count FROM syllables INNER JOIN words ON syllables.word_id = words.id WHERE ending_consonants IS NOT NULL GROUP BY ending_consonants ORDER BY count DESC"
     
-    reviewed_consonants = File.read( Rails.root.join("syllables/ending_consonants_reviewed.cons") ).split("\n").map(&:strip)
+    reviewed_consonants = File.read( Rails.root.join("syllables/consonant_groups/ending_consonants_reviewed.cons") ).split("\n").map(&:strip)
     
     str = ''
     ActiveRecord::Base.connection.execute(sql).each do |consonants, count|
@@ -200,7 +200,7 @@ class << Syllable
       str += "#{consonants} : #{count}\n"  
     end
     
-    File.write( Rails.root.join("syllables/ending_consonants.dump") , str)
+    File.write( Rails.root.join("syllables/consonant_groups/ending_consonants.dump") , str)
     
   end
   
@@ -210,22 +210,23 @@ class << Syllable
     
     vowels.each do |vowel|
 
-      file = Rails.root.join("syllables/#{vowel}.syl")
+      file = 
       syllables = find_syllables('corrected_single_vowel', vowel)
 
       str = ''
       syllables[:valid].each do |syl, count|
+        next if syl =~ /r$/
         str += "#{syl} : #{count}\n"
       end
+      File.write( Rails.root.join("syllables/vowel_first/#{vowel}.syl") , str)
       
       if syllables[:invalid].any?
-        str += "---\n"
+        str = ''
         syllables[:invalid].each do |syl, count|
           str += "#{syl} : #{count}\n"
         end
+        File.write( Rails.root.join("syllables/vowel_first/strange/#{vowel}.syl") , str)
       end
-
-      File.write(file, str)
 
     end
     
@@ -239,7 +240,6 @@ class << Syllable
     
     consonants.each do |consonant|
 
-      file = Rails.root.join("syllables/#{consonant}.syl")
       syllables = find_syllables('corrected_single_consonant', consonant)
 
       str = ''
@@ -249,16 +249,18 @@ class << Syllable
         end
         str += "#{syl} : #{count}\n"
       end
+      File.write( Rails.root.join("syllables/consonant_first/#{consonant}.syl") , str)
       
-      str += "---\n"
-      syllables[:invalid].each do |syl, count|
-        if (  (consonant == 'd' && syl.include?('ʒ') ) || (consonant == 't' && syl.include?('ʃ') )  )
-          next  
+      if syllables[:invalid].any?
+        str = ''
+        syllables[:invalid].each do |syl, count|
+          if (  (consonant == 'd' && syl.include?('ʒ') ) || (consonant == 't' && syl.include?('ʃ') )  )
+            next  
+          end
+          str += "#{syl} : #{count}\n"
         end
-        str += "#{syl} : #{count}\n"
+        File.write( Rails.root.join("syllables/consonant_first/strange/#{consonant}.syl") , str)
       end
-
-      File.write(file, str)
 
     end
     
@@ -287,6 +289,8 @@ class << Syllable
     corrected = corrected.gsub('ɛ', 'e')
     corrected = corrected.gsub('ɡ', 'g')
     corrected = corrected.gsub(/o(?!ʊ)/, 'ɒ')
+    corrected = corrected.gsub('əː', 'ɜː')
+    
     #corrected = corrected.gsub('ɑr', 'ɑː')
     #corrected = corrected.gsub(/ɜr/, 'ɜː')
     #corrected = corrected.gsub(/ɜ(?!ː)/, 'ɜː')
