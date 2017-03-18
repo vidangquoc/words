@@ -28,7 +28,7 @@ gem 'jbuilder', '~> 2.5'
 # gem 'bcrypt', '~> 3.1.7'
 gem 'open_uri_redirections'
 gem 'nokogiri'
-gem 'whatlanguage'
+#gem 'whatlanguage'
 gem 'text-hyphen'
 
 # Use Capistrano for deployment
