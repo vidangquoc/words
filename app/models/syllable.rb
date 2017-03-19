@@ -254,7 +254,7 @@ class << Syllable
       doc.at('.consonant_first_menu_item:last-child').add_next_sibling( consonant_item_template.gsub('[consonant]', consonant) )
     end
     
-    valid_consonants.each do |vowel|
+    valid_vowels.each do |vowel|
       doc.at('.vowel_first_menu_item:last-child').add_next_sibling( vowel_item_template.gsub('[vowel]', vowel) )
     end
     
