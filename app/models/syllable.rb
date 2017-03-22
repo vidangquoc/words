@@ -101,18 +101,34 @@ class << Syllable
   
   def extract_syllables_from_pronunciations(max_id = 10000000000)
     
-    Word.where(is_pronunciation_parsed: false).where(["pronunciation IS NOT NULL"]).where(["id <= ?", max_id]).each do |word|
+    syllable_records = []
+    parsed_word_ids = []
+    deleted_syllable_ids = []
+    
+    Word.where(is_pronunciation_parsed: false).where(["pronunciation IS NOT NULL AND corrected_pronunciation IS NOT NULL"]).where(["id <= ?", max_id]).each do |word|
       
-      Syllable.where(word_id: word.id).destroy_all
+      #deleted_syllable_ids += (Syllable.where(word_id: word.id).map(&:id))
       syllables = extract_syllables(word.corrected_pronunciation)
       
       syllables.each do |syllable|
-        Syllable.create syllable: syllable, word_id: word.id
+        syllable_records << Syllable.new(syllable: syllable, word_id: word.id)
       end
       
-      word.update_attributes is_pronunciation_parsed: true
+      #word.update_attributes is_pronunciation_parsed: true
+      parsed_word_ids << word.id
+      
+      if syllable_records.count > 1000
+        Syllable.import syllable_records
+        Word.where(id: parsed_word_ids).update_all is_pronunciation_parsed: true
+        syllable_records = []
+        parsed_word_ids = []
+      end
 
     end
+    
+    Syllable.import syllable_records
+    Word.where(id: parsed_word_ids).update_all is_pronunciation_parsed: true
+    #Syllable.where(id: deleted_syllable_ids).delete_all
   
   end
   

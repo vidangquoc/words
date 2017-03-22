@@ -2,7 +2,7 @@
 
 class Word < ApplicationRecord
   
-  has_many syllables
+  has_many :syllables
   
   def correct_pron(new_pron = nil)
     new_pron = self.pronunciation if new_pron.nil?

@@ -30,6 +30,7 @@ gem 'open_uri_redirections'
 gem 'nokogiri'
 #gem 'whatlanguage'
 gem 'text-hyphen'
+gem 'activerecord-import' # for bulk database insertion
 
 # Use Capistrano for deployment
 # gem 'capistrano-rails', group: :development
