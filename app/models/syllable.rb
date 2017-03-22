@@ -385,8 +385,7 @@ class << Syllable
   end
   
   def select_words(field, field_value, limit=20)
-    Syllable.joins(:word).select("DISTINCT words.content, words.corrected_pronunciation")
-    #.where(["words.pronunciation_source=?", 'macmillandictionary'])
+    Syllable.joins(:word).select("DISTINCT words.content, words.corrected_pronunciation")#.where(["words.pronunciation_source=?", 'macmillandictionary'])
     .where(["syllables.#{field} = ?", field_value])
     .limit(limit)
     .to_a
