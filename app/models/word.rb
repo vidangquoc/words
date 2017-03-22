@@ -1,11 +1,15 @@
 # encoding=utf-8
 
 class Word < ApplicationRecord
+  
+  has_many syllables
+  
   def correct_pron(new_pron = nil)
     new_pron = self.pronunciation if new_pron.nil?
     corrected_pron = Word.correct_pronunciation(new_pron)
     self.update_attributes pronunciation: new_pron, corrected_pronunciation: corrected_pron, is_pronunciation_corrected: true
   end
+  
 end
 
 class << Word
@@ -121,27 +125,35 @@ class << Word
   public 
     
   def correct_pronunciation(pronunciation)
+    
     corrected = pronunciation
     
-    #corrected = corrected.gsub('ou', 'əʊ')
-    #corrected = corrected.gsub('ai', 'aɪ')
-    #corrected = corrected.gsub('oi', 'ɔɪ')
-    #corrected = corrected.gsub('ei', 'eɪ')
-    #corrected = corrected.gsub('au', 'aʊ')
-    #corrected = corrected.gsub('oɪ', 'ɔɪ')
-    corrected = corrected.gsub('(r)', 'ʳ')
-    #corrected = corrected.gsub('ʌɪ', 'aɪ')
-    #corrected = corrected.gsub('oʊ', 'əʊ')
-    #corrected = corrected.gsub('ɑr', 'ɑː')
-    #corrected = corrected.gsub(/ɜr/, 'ɜː')
-    #corrected = corrected.gsub(/o(?!ʊ)/, 'ɒ')
-    #corrected = corrected.gsub('ɡ', 'g')
-    #corrected = corrected.gsub(/ɜ(?!ː)/, 'ɜː')
-    #corrected = corrected.gsub(/i(?!ː)/, 'ɪ')
-    #corrected = corrected.gsub(/u(?!ː)/, 'uː')
-    #corrected = corrected.gsub('ɛ', 'e')
+    corrected = corrected.gsub('iə', 'ɪə')
+    corrected = corrected.gsub('ɛə', 'eə')
+    corrected = corrected.gsub('uə', 'ʊə')
+    corrected = corrected.gsub('ou', 'əʊ')
+    corrected = corrected.gsub('ai', 'aɪ')
+    corrected = corrected.gsub('ɑɪ', 'aɪ')
+    corrected = corrected.gsub('oi', 'ɔɪ')
+    corrected = corrected.gsub('ei', 'eɪ')
+    corrected = corrected.gsub('au', 'aʊ')
+    corrected = corrected.gsub('oɪ', 'ɔɪ')
+    corrected = corrected.gsub('(r)', '')
+    corrected = corrected.gsub('ʳ', '')
+    corrected = corrected.gsub('ʌɪ', 'aɪ')
+    corrected = corrected.gsub('oʊ', 'əʊ')
+    corrected = corrected.gsub('ɛ', 'e')
+    corrected = corrected.gsub('ɡ', 'g')
+    corrected = corrected.gsub('o', 'ɒ')
+    corrected = corrected.gsub('əː', 'ɜː')
+    corrected = corrected.gsub('ɑr', 'ɑː')
+    corrected = corrected.gsub(/ɜr/, 'ɜː')
+    corrected = corrected.gsub(/ɜː?/, 'ɜː')
+    corrected = corrected.gsub(/i(?!ː)/, 'ɪ')
+    corrected = corrected.gsub(/u(?!ː)/, 'uː')
     
     corrected
+    
   end
   
   def detect_wrong_pronunciations(os= 0, num=1000)

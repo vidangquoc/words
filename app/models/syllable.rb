@@ -1,6 +1,9 @@
 # encoding=utf-8
 
 class Syllable < ApplicationRecord
+  
+  belongs_to :word
+  
   GROUPS_MAP = {
     'aɪ' => 'à',
     'ai' => 'ã',
@@ -273,14 +276,14 @@ class << Syllable
     file_path = Rails.root.join('public/pron/consonant_groups/leading_consonants.cons')
     consonant_groups = File.read( file_path ).split("\n").map(&:strip)
     consonant_groups = Hash[consonant_groups.map{|consonant_group| [consonant_group, 0]}]
-    create_syllable_html_list(consonant_groups, 'consonant_groups', 'leading_consonant_groups')
+    create_syllable_html_list(consonant_groups, 'consonant_groups', 'leading_consonant_groups', 'leading_consonants')
   end
   
   def create_ending_consonants_list
     file_path = Rails.root.join('public/pron/consonant_groups/ending_consonants.cons')
     consonant_groups = File.read( file_path ).split("\n").map(&:strip)
     consonant_groups = Hash[consonant_groups.map{|consonant_group| [consonant_group, 0]}]
-    create_syllable_html_list(consonant_groups, 'consonant_groups','ending_consonant_groups')
+    create_syllable_html_list(consonant_groups, 'consonant_groups','ending_consonant_groups', 'ending_consonants')
   end
 
   def create_vowel_first_lists
@@ -290,10 +293,10 @@ class << Syllable
       syllables = find_syllables('corrected_single_vowel', vowel)
       
       valid_syllables = syllables[:valid].select { |syl, count| syl !~ /r$/ and extract_vowel(syl) == vowel }
-      create_syllable_html_list(valid_syllables, 'vowel_first', vowel)
+      create_syllable_html_list(valid_syllables, 'vowel_first', vowel, 'corrected_single_vowel')
       
       invalid_syllables = syllables[:invalid]
-      create_syllable_html_list(invalid_syllables, 'vowel_first/strange', vowel) if invalid_syllables.any?
+      create_syllable_html_list(invalid_syllables, 'vowel_first/strange', vowel, 'corrected_single_vowel') if invalid_syllables.any?
 
     end
     
@@ -308,10 +311,10 @@ class << Syllable
       syllables = find_syllables('corrected_single_consonant', consonant)
       
       valid_syllables = syllables[:valid].select { |syl, count| ! (  (consonant == 'd' && syl.include?('ʒ') ) || (consonant == 't' && syl.include?('ʃ') ) || syl=='d'  )}
-      create_syllable_html_list(valid_syllables, 'consonant_first', consonant) if valid_syllables.any?
+      create_syllable_html_list(valid_syllables, 'consonant_first', consonant, 'corrected_single_consonant') if valid_syllables.any?
       
       invalid_syllables = syllables[:invalid].select { |syl, count| !(  (consonant == 'd' && syl.include?('ʒ') ) || (consonant == 't' && syl.include?('ʃ') )  )}
-      create_syllable_html_list(invalid_syllables, 'consonant_first/strange', consonant) if invalid_syllables.any?
+      create_syllable_html_list(invalid_syllables, 'consonant_first/strange', consonant, 'corrected_single_consonant') if invalid_syllables.any?
 
     end
     
@@ -319,15 +322,25 @@ class << Syllable
     
   end
   
-  def create_syllable_html_list(syllables, folder, file_name)
+  def create_syllable_html_list(syllables, folder, file_name, syllable_field)
     
     html = File.read( Rails.root.join('public/pron/layout.html'), &:noblanks )
     doc = Nokogiri::HTML(html)
     row_template = doc.at('.syllable_row').to_xhtml
     
     syllables.each do |syl, count|
-      row = row_template.sub('[syllable]', syl).sub('[frequency]', count.to_s)
+      
+      row = row_template.sub('[syllable]', syl)#.sub('[frequency]', count.to_s)
       doc.at('.syllable_row:last-child').add_next_sibling(row)
+      
+      words = select_words(syllable_field, syl)
+      word_row_template = doc.at('.syllable_row:last-child tr.word_row').to_xhtml
+      words.each do |word|
+        word_row = word_row_template.sub('[word]', word.content).sub('[pronunciation]', word.corrected_pronunciation)
+        doc.at('.syllable_row:last-child tr.word_row:last-child').add_next_sibling(word_row)
+      end
+      doc.at('.syllable_row:last-child tr.word_row:first-child').remove
+      
     end
     
     doc.at('.syllable_row:first-child').remove
@@ -353,6 +366,14 @@ class << Syllable
   
   def valid_vowels
     %w{iː e æ ɪ ə ʌ ʊ ɜː ɑː uː ɔː ɒ ɪə eɪ ʊə ɔɪ əʊ eə aɪ aʊ}
+  end
+  
+  def select_words(field, field_value, limit=20)
+    Syllable.joins(:word).select("words.content, words.corrected_pronunciation")
+    .where(["words.pronunciation_source=?", 'macmillandictionary'])
+    .where(["syllables.#{field} = ?", field_value])
+    .limit(limit)
+    .to_a
   end
   
   def extract_vowel(syllable)
