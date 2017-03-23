@@ -1,0 +1,2 @@
+class ExcludedSyllable < ApplicationRecord
+end
