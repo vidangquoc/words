@@ -2,7 +2,7 @@ source 'https://rubygems.org'
 
 
 # Bundle edge Rails instead: gem 'rails', github: 'rails/rails'
-gem 'rails', '~> 5.0.0'
+gem 'rails', '~> 4.2.0'
 # Use sqlite3 as the database for Active Record
 gem 'mysql2'
 # Use Puma as the app server
@@ -31,7 +31,11 @@ gem 'nokogiri'
 #gem 'whatlanguage'
 gem 'text-hyphen'
 gem 'activerecord-import' # for bulk database insertion
-gem 'capistrano'
+gem 'capistrano', '~>3.5.0'
+gem 'capistrano-rails', '~> 1.1.7'
+gem 'capistrano-bundler', '~> 1.1.3'
+gem 'capistrano-rvm'
+gem 'capistrano-passenger'
 
 # Use Capistrano for deployment
 # gem 'capistrano-rails', group: :development
