@@ -27,7 +27,7 @@ gem 'jbuilder', '~> 2.5'
 # Use ActiveModel has_secure_password
 # gem 'bcrypt', '~> 3.1.7'
 gem 'open_uri_redirections'
-gem 'nokogiri'
+gem 'nokogiri', '~> 1.6.8'
 #gem 'whatlanguage'
 gem 'text-hyphen'
 gem 'activerecord-import' # for bulk database insertion
