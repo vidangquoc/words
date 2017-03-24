@@ -5,20 +5,14 @@ class << SoundFinder
   
   def find_sound_and_save(word)
     
-    sounds = word_to_speech(word)
+    sound = word_to_speech(word)
     
-    if(!sounds.nil?)
+    if(!sound.nil?)
+ 
+      sound = sound[0] if sound.instance_of? Array
       
-      if sounds.instance_of? Array
-        write_binary( Rails.root.join("public/pron/sounds/#{word}_1.mp3"), sounds[0] )
-        write_binary( Rails.root.join("public/pron/sounds/#{word}_2.mp3"), sounds[1] )
-      else
-        write_binary( Rails.root.join("public/pron/sounds/#{word}.mp3"), sounds )
-      end
+      write_binary( Rails.root.join("public/pron/sounds/#{word}.mp3"), sound )
       
-      return true
-    else
-      return false
     end
     
   end

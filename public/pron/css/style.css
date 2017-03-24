@@ -4,8 +4,17 @@ table.table.main-table{
 table.table.words-table{
   margin: 0.7em;
   width: auto;
-  display: none;
+  /*display: none;*/
 }
+
+a.play-sound{
+  cursor: pointer;
+}
+
+a.play-sound i{
+ font-size: 2em;  
+}
+
 table.table tbody tr.syllable_row > td{
   padding: 0;
   border: 0;
