@@ -1,0 +1,31 @@
+table.table.main-table{
+  border: 0;
+}
+table.table.words-table{
+  margin: 0.7em;
+  width: auto;
+  display: none;
+}
+
+a.play-sound{
+  cursor: pointer;
+}
+
+a.play-sound i{
+ font-size: 2em;  
+}
+
+table.table tbody tr.syllable_row > td{
+  padding: 0;
+  border: 0;
+}
+table.table tbody tr.syllable_row td div.well{
+  margin-bottom: 1px;
+  cursor: pointer;
+}
+td.for_development{
+  display: none;
+}
+body{
+  padding-top: 65px;
+}
