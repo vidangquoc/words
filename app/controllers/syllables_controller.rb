@@ -1,5 +1,9 @@
 class SyllablesController < ApplicationController
   
+  def index
+    redirect_to '/pron'
+  end
+  
   def add_excluded_syllable
     
     syllable_type = params[:syllable_type]

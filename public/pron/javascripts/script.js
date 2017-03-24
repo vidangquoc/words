@@ -68,6 +68,25 @@
         $tbody.append(row);
       }
     }
+    
+    $('table.words-table').delegate('button.find-sound', 'click', function(){
+      
+      var word = $(this).data('word');
+      
+      $.ajax({
+        method: 'post',
+        url: '/words/find_sound',
+        dataType: 'json',
+        data: {word: word}
+      }).done(function(response){
+        alert('done');
+        console.log(response);
+      }).fail(function(error){
+        alert('error!');
+        console.log(error);
+      });
+      
+    });
         
   });
   
