@@ -42,6 +42,31 @@ INSERT INTO `ar_internal_metadata` VALUES ('environment','production','2017-02-1
 UNLOCK TABLES;
 
 --
+-- Table structure for table `excluded_syllables`
+--
+
+DROP TABLE IF EXISTS `excluded_syllables`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `excluded_syllables` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `syllable_type` varchar(255) DEFAULT NULL,
+  `word` varchar(255) DEFAULT NULL,
+  `syllable` varchar(255) DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `excluded_syllables`
+--
+
+LOCK TABLES `excluded_syllables` WRITE;
+/*!40000 ALTER TABLE `excluded_syllables` DISABLE KEYS */;
+/*!40000 ALTER TABLE `excluded_syllables` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
 -- Table structure for table `schema_migrations`
 --
 
@@ -60,7 +85,7 @@ CREATE TABLE `schema_migrations` (
 
 LOCK TABLES `schema_migrations` WRITE;
 /*!40000 ALTER TABLE `schema_migrations` DISABLE KEYS */;
-INSERT INTO `schema_migrations` VALUES ('20170213102912'),('20170214023109'),('20170214130316'),('20170215060925'),('20170215061018'),('20170218070527'),('20170218090342'),('20170219054107'),('20170228041425'),('20170228070617'),('20170301074554');
+INSERT INTO `schema_migrations` VALUES ('20170213102912'),('20170214023109'),('20170214130316'),('20170215060925'),('20170215061018'),('20170218070527'),('20170218090342'),('20170219054107'),('20170228041425'),('20170228070617'),('20170301074554'),('20170323072022');
 /*!40000 ALTER TABLE `schema_migrations` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -194,4 +219,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2017-03-23 17:01:19
+-- Dump completed on 2017-03-24 14:36:30
