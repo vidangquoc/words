@@ -1,8 +1,8 @@
--- MySQL dump 10.13  Distrib 5.7.16, for Linux (x86_64)
+-- MySQL dump 10.14  Distrib 5.5.52-MariaDB, for Linux (x86_64)
 --
 -- Host: localhost    Database: words
 -- ------------------------------------------------------
--- Server version	5.7.16-0ubuntu0.16.04.1
+-- Server version	5.5.52-MariaDB
 
 /*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
 /*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
@@ -54,7 +54,7 @@ CREATE TABLE `excluded_syllables` (
   `word` varchar(255) DEFAULT NULL,
   `syllable` varchar(255) DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB AUTO_INCREMENT=29 DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -63,6 +63,7 @@ CREATE TABLE `excluded_syllables` (
 
 LOCK TABLES `excluded_syllables` WRITE;
 /*!40000 ALTER TABLE `excluded_syllables` DISABLE KEYS */;
+INSERT INTO `excluded_syllables` VALUES (1,'corrected_single_consonant','decided','dɪ'),(2,'corrected_single_consonant','according','dɪ'),(3,'corrected_single_consonant','building','dɪ'),(4,'corrected_single_consonant','needed','dɪ'),(5,'corrected_single_consonant','reading','dɪ'),(6,'corrected_single_consonant','difference','dɪ'),(7,'corrected_single_consonant','added','dɪ'),(8,'corrected_single_consonant','understanding','dɪ'),(9,'corrected_single_consonant','standing','dɪ'),(10,'corrected_single_consonant','adding','dɪ'),(11,'corrected_single_consonant','discovered','dɪ'),(12,'corrected_single_consonant','develop','dɪ'),(13,'corrected_single_consonant','finding','dɪ'),(14,'corrected_single_consonant','developed','dɪ'),(15,'corrected_single_consonant','designed','dɪ'),(16,'corrected_single_consonant','traditional','dɪ'),(17,'corrected_single_consonant','holding','dɪ'),(18,'corrected_single_consonant','conditions','dɪ'),(19,'corrected_single_consonant','addition','dɪ'),(20,'corrected_single_consonant','described','dɪ'),(21,'corrected_single_consonant','provided','dɪ'),(22,'corrected_single_consonant','decisions','dɪ'),(23,'corrected_single_consonant','studies','dɪ'),(24,'corrected_single_consonant','development','dɪ'),(25,'corrected_single_consonant','defense','dɪ'),(26,'corrected_single_consonant','design','dɪ'),(27,'leading_consonants','prez','pr'),(28,'leading_consonants','problems','pr');
 /*!40000 ALTER TABLE `excluded_syllables` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -219,4 +220,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2017-03-24 14:36:30
+-- Dump completed on 2017-03-24 23:16:38
