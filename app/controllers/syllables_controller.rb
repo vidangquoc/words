@@ -31,7 +31,7 @@ class SyllablesController < ApplicationController
       Process.detach(pid)
     end
     
-    render json: Syllable.select_words(syllable_type, syllable)
+    render json: Syllable.select_words(syllable_type, syllable).last
   end
   
 end

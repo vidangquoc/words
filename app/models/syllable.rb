@@ -4,6 +4,8 @@ class Syllable < ApplicationRecord
   
   belongs_to :word
   
+  NUMBER_OF_EXAMPLES = 10
+  
   GROUPS_MAP = {
     'aɪ' => 'à',
     'ai' => 'ã',
@@ -264,7 +266,7 @@ class << Syllable
     
   end
   
-  def select_words(field, field_value, limit=20)
+  def select_words(field, field_value)
     
     sql = "
       SELECT words.* FROM words
@@ -276,7 +278,7 @@ class << Syllable
         AND excluded_syllables.syllable = '#{field_value}'
       WHERE syllables.#{field} = '#{field_value}' AND excluded_syllables.id IS NULL
       ORDER BY words.frequency DESC
-      LIMIT #{limit}
+      LIMIT #{Syllable::NUMBER_OF_EXAMPLES}
     ";
     
     Syllable.find_by_sql(sql).to_a

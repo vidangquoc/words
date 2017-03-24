@@ -47,14 +47,19 @@
       var word = $(this).data('word');
       var first_phoneme = $(this).data('first-phoneme');
       var $tbody = $(this).closest('tbody');
+      var $this = $(this);
       
       $.ajax({
         method: 'post',
         url: '/syllables/add_excluded_syllable',
         dataType: 'json',
         data: {syllable_type: syllable_type, syllable: syllable, first_phoneme: first_phoneme, word: word}
-      }).done(function(words){
-        display_words( $tbody, words, syllable_type, syllable, first_phoneme);
+      }).done(function(word){
+        $this.closest('tr').remove();
+        if(word)
+        {
+          append_word( $tbody, word, syllable_type, syllable, first_phoneme);  
+        }
       }).fail(function(error){
         alert('error!');
         console.log(error);
@@ -62,19 +67,19 @@
       
     });
     
-    function display_words($tbody, words, syllable_type, syllable, first_phoneme)
+    function append_word($tbody, word, syllable_type, syllable, first_phoneme)
     {
-      $tbody.empty();
-      for(var i=0; i < words.length; i++)
-      {
-        
-        var word = words[i];
-        
         var row = `
           <tr class='word_row' >
             <td>[word]</td>
             <td>[pronunciation]</td>
             <td>
+              <a class="play-sound" data-word='[word]' id='play_sound_[word]'><i class='glyphicon glyphicon-play-circle'></i></a>
+            </td>
+            <td class='for_development'>
+              <button class="find-sound btn btn-default" data-word='[word]'>Find Sound</button>
+            </td>
+            <td class='for_development'>
               <button class='exclude' data-word='[word]' data-syllable-type='[syllable_type]' data-syllable='[syllable]' data-first-phoneme='[first_phoneme]' >Exclude</button>
             </td>
           </tr>
@@ -86,8 +91,11 @@
         row = row.replace('[syllable]', syllable);
         row = row.replace('[first_phoneme]', first_phoneme);
         
-        $tbody.append(row);
-      }
+        $row = $(row);
+        
+        $tbody.append($row);
+        
+        $('td.for_development', $row).show();
     }
     
     $('table.words-table').delegate('button.find-sound', 'click', function(){
