@@ -180,25 +180,26 @@ class << Syllable
     
   end
   
-  def create_lists
-    generate_layout
+  def create_lists(for_development = true)
+    generate_layout(for_development)
     create_vowel_first_lists
     create_consonant_first_lists
     dump_leading_consonants_list
     dump_ending_consonants_list
     create_leading_consonants_list
     create_ending_consonants_list
+    move_index
   end
   
   def create_leading_consonants_list
-    file_path = Rails.root.join('public/pron/consonant_groups/leading_consonants.cons')
+    file_path = Rails.root.join('public/pron_assets/leading_consonants.cons')
     consonant_groups = File.read( file_path ).split("\n").map(&:strip)
     consonant_groups = Hash[consonant_groups.map{|consonant_group| [consonant_group, 0]}]
     create_syllable_html_list(consonant_groups, 'consonant_groups', 'leading_consonant_groups', 'leading_consonants')
   end
   
   def create_ending_consonants_list
-    file_path = Rails.root.join('public/pron/consonant_groups/ending_consonants.cons')
+    file_path = Rails.root.join('public/pron_assets/ending_consonants.cons')
     consonant_groups = File.read( file_path ).split("\n").map(&:strip)
     consonant_groups = Hash[consonant_groups.map{|consonant_group| [consonant_group, 0]}]
     create_syllable_html_list(consonant_groups, 'consonant_groups','ending_consonant_groups', 'ending_consonants')
@@ -288,7 +289,7 @@ class << Syllable
     
     sql = "SELECT leading_consonants, sum(words.frequency) AS count FROM syllables INNER JOIN words ON syllables.word_id = words.id WHERE leading_consonants IS NOT NULL GROUP BY leading_consonants ORDER BY count DESC"
     
-    reviewed_consonants = File.read( Rails.root.join("public/pron/consonant_groups/leading_consonants_reviewed.cons") ).split("\n").map(&:strip)
+    reviewed_consonants = File.read( Rails.root.join("public/pron_assets/leading_consonants_reviewed.cons") ).split("\n").map(&:strip)
     
     str = ''
     ActiveRecord::Base.connection.execute(sql).each do |consonants, count|
@@ -298,7 +299,11 @@ class << Syllable
       str += "#{consonants} : #{count}\n"  
     end
     
-    File.write( Rails.root.join("public/pron/consonant_groups/leading_consonants.dump") , str)
+    file_path = Rails.root.join("public/pron/consonant_groups/leading_consonants.dump")
+    
+    create_dir_if_not_exist( file_path )
+    
+    File.write( file_path  , str)
     
   end
   
@@ -306,7 +311,7 @@ class << Syllable
     
     sql = "SELECT ending_consonants, sum(words.frequency) AS count FROM syllables INNER JOIN words ON syllables.word_id = words.id WHERE ending_consonants IS NOT NULL GROUP BY ending_consonants ORDER BY count DESC"
     
-    reviewed_consonants = File.read( Rails.root.join("public/pron/consonant_groups/ending_consonants_reviewed.cons") ).split("\n").map(&:strip)
+    reviewed_consonants = File.read( Rails.root.join("public/pron_assets/ending_consonants_reviewed.cons") ).split("\n").map(&:strip)
     
     str = ''
     ActiveRecord::Base.connection.execute(sql).each do |consonants, count|
@@ -316,13 +321,22 @@ class << Syllable
       str += "#{consonants} : #{count}\n"  
     end
     
-    File.write( Rails.root.join("public/pron/consonant_groups/ending_consonants.dump") , str)
+    file_path = Rails.root.join("public/pron/consonant_groups/ending_consonants.dump")
+    
+    create_dir_if_not_exist( file_path )
+    
+    File.write( file_path  , str)
+    
+    File.write( file_path, str)
     
   end
   
-  def generate_layout
+  def generate_layout(for_development = true)
     
-    html = File.read( Rails.root.join('public/pron/template.html'), &:noblanks )
+    environment = for_development ? 'development' : 'production'
+    html = File.read( Rails.root.join('public/pron_assets/template.html'), &:noblanks )
+    html = html.sub('[environment]', environment)
+    
     doc = Nokogiri::HTML(html)
     consonant_item_template = doc.at('.consonant_first_menu_item').to_xhtml
     vowel_item_template = doc.at('.vowel_first_menu_item').to_xhtml
@@ -342,6 +356,13 @@ class << Syllable
     create_dir_if_not_exist( file_path )
     File.write( file_path , doc.to_xhtml(indent:2) )
     
+  end
+  
+  def move_index
+    from = Rails.root.join('public/pron_assets/index.html')
+    to = Rails.root.join('public/pron/index.html')
+    create_dir_if_not_exist(to)
+    FileUtils.cp(from, to)
   end
 
   def create_vowel_first_lists
