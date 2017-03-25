@@ -1,0 +1,2 @@
+rsync -raP public/pron deployer@encake.com:~/www/enetwork_public/shared/public/
+rsync -raP public/pron_assets deployer@encake.com:~/www/enetwork_public/shared/public/
