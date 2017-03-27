@@ -304,6 +304,8 @@ class << Syllable
       ORDER BY words.frequency DESC
       LIMIT #{Syllable::NUMBER_OF_EXAMPLES}
     ";
+        
+    Log.debug(sql)
     
     Syllable.find_by_sql(sql).to_a
     
