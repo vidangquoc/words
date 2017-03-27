@@ -1,6 +1,8 @@
 <table class='table table-bordered main-table'>
   <tbody>
     <% @syllables.each_pair do |syl, count| %>
+      <% words = Syllable.select_words(@syllable_type, syl) %>
+      <% next if ! words.any? %>
       <tr class='syllable_row'>
         <td>
           <div class='well'>
@@ -8,7 +10,7 @@
           </div>
           <table class='table table-bordered words-table' style='' >
             <tbody>
-              <% Syllable.select_words(@syllable_type, syl).each do |word| %>
+              <% words.each do |word| %>
               <tr class='word_row' >
                 <td><%= word.content %></td>
                 <td><%= word.corrected_pronunciation %></td>
@@ -19,7 +21,7 @@
                   <button class="find-sound btn btn-default" data-word='<%= word.content %>'>Find Sound</button>
                 </td>
                 <td class='for_development'>
-                  <button class="exclude" data-word='<%= word.content %>' data-syllable-type='<%= @syllable_type %>' data-syllable='<%= @syllable %>' data-first-phoneme='<%= @first_phoneme %>' >Exclude</button>
+                  <button class="exclude" data-word='<%= word.content %>' data-syllable-type='<%= @syllable_type %>' data-syllable='<%= syl %>' data-first-phoneme='<%= @first_phoneme %>' >Exclude</button>
                 </td>
               </tr>
               <% end %>
