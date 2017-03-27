@@ -35,7 +35,7 @@
               <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Consonant First Syllables <span class="caret"></span></a>
               <ul class="dropdown-menu">
                 <% Syllable::VALID_CONSONANTS.each do |consonant| %>
-                <li class='consonant_first_menu_item' ><a href="/syllables/list/corrected_single_consonant/<%= consonant %>.html" ><%= consonant %></a></li>
+                <li class='consonant_first_menu_item' ><a href="<%= @url_prefix %>/consonant_first_syllables/<%= consonant %>.html" ><%= consonant %></a></li>
                 <% end %>
               </ul>
             </li>
@@ -43,12 +43,12 @@
               <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Vowel First Syllables <span class="caret"></span></a>
               <ul class="dropdown-menu">
                 <% Syllable::VALID_VOWELS.each do |vowel| %>
-                <li class='vowel_first_menu_item' ><a href="/syllables/list/corrected_single_vowel/first_phoneme=<%= vowel %>" ><%= vowel %></a></li>
+                <li class='vowel_first_menu_item' ><a href="<%= @url_prefix %>/vowel_first_syllables/<%= vowel %>.html" ><%= vowel %></a></li>
                 <% end %>
               </ul>
             </li>
-            <li><a href="/syllables/list/leading_consonants.html" >Leading Consonant Groups</a></li>
-            <li><a href="/syllables/list/ending_consonants.html" >Ending Consonant Groups</a></li>
+            <li><a href="<%= @url_prefix %>/leading_consonants.html" >Leading Consonant Groups</a></li>
+            <li><a href="<%= @url_prefix %>/ending_consonants.html" >Ending Consonant Groups</a></li>
           </ul>
         </div><!-- /.navbar-collapse -->
       </div><!-- /.container-fluid -->

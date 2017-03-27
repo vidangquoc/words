@@ -309,6 +309,13 @@ class << Syllable
     
   end
   
+  def create_dir_if_not_exist(file_path)
+    dirname = File.dirname(file_path)
+    unless File.directory?(dirname)
+      FileUtils.mkdir_p(dirname)
+    end
+  end
+  
   private
   
   def dump_leading_consonants_list
@@ -428,13 +435,6 @@ class << Syllable
     
     nil
     
-  end
-  
-  def create_dir_if_not_exist(file_path)
-    dirname = File.dirname(file_path)
-    unless File.directory?(dirname)
-      FileUtils.mkdir_p(dirname)
-    end
   end
   
   def valid_consonants

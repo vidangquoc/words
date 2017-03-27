@@ -2,7 +2,7 @@
 <div id="consonant_first_syllables" class="collapse">
   <ul class="list-group" >
     <% Syllable::VALID_CONSONANTS.each do |consonant| %>
-      <li class='list-group-item' ><a href="/syllables/list/corrected_single_consonant/<%= consonant %>.html" ><%= consonant %></a></li>
+      <li class='list-group-item' ><a href="<%= @url_prefix %>/consonant_first_syllables/<%= consonant %>.html" ><%= consonant %></a></li>
     <% end %>    
   </ul>
 </div>
@@ -14,7 +14,7 @@
 <div id="vowel_first_syllables" class="collapse">
   <ul class="list-group">
     <% Syllable::VALID_VOWELS.each do |vowel| %>
-    <li class='list-group-item' ><a href="/syllables/list/corrected_single_vowel/<%= vowel %>.html" ><%= vowel %></a></li>
+    <li class='list-group-item' ><a href="<%= @url_prefix %>/vowel_first_syllables/<%= vowel %>.html" ><%= vowel %></a></li>
     <% end %>
   </ul>
 </div>
@@ -22,9 +22,9 @@
 <br/>
 <br/>
 
-<a href="/syllables/list/leading_consonants.html" >Leading Consonant Groups</a>
+<a href="<%= @url_prefix %>/leading_consonants.html" >Leading Consonant Groups</a>
 
 <br/>
 <br/>
 
-<a href="/syllables/list/ending_consonants.html" >Ending Consonant Groups</a>
+<a href="<%= @url_prefix %>/ending_consonants.html" >Ending Consonant Groups</a>
