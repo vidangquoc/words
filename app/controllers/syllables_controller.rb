@@ -47,7 +47,7 @@ class SyllablesController < ApplicationController
     html = render_to_string(:template => 'syllables/list')
     save_file(file_path, html)
     
-    @syllable_type == 'corrected_single_consonant'
+    @syllable_type = 'corrected_single_consonant'
     Syllable::VALID_CONSONANTS.each do |consonant|
       @syllables = Syllable.create_consonant_first_list(consonant, true)
       file_path = Rails.root.join('public', url_root, 'consonant_first_syllables', "#{consonant}.html") 
@@ -55,7 +55,7 @@ class SyllablesController < ApplicationController
       save_file(file_path, html)
     end
     
-    @syllable_type == 'corrected_single_vowel'
+    @syllable_type = 'corrected_single_vowel'
     Syllable::VALID_VOWELS.each do |vowel|
       @syllables = Syllable.create_consonant_first_list(vowel, true)
       file_path = Rails.root.join('public', url_root, 'vowel_first_syllables', "#{vowel}.html") 
