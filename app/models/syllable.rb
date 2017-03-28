@@ -56,7 +56,7 @@ class Syllable < ApplicationRecord
   VOWELS = %w{a ɑ æ e ɛ i ɪ o ɒ ɔ u ʊ ə ɜ ʌ ʳ ː á à ã ạ ả ấ ầ ó ò ỏ õ ọ í ì ỉ ú ù ụ ũ ê ế ề ể ệ ơ ớ ờ ở ô ư ứ}
   CONSONANTS = %w{b d f g ɡ h j k l m n p r s t v w z ð ŋ ʃ ʒ θ A Á À Ả Ạ E É È Ẻ Ẽ Ẹ đ}
   END_SYLLABLE_CONSONANTS = %w{l m n p ŋ}
-  VALID_CONSONANTS = %w{d t v f b p g ɡ k θ ð s z ʃ ʒ tʃ dʒ h r j m n ŋ l w}
+  VALID_CONSONANTS = %w{d t v f b p g k θ ð s z ʃ ʒ tʃ dʒ h r j m n ŋ l w}
   VALID_VOWELS = %w{iː e æ ɪ ə ʌ ʊ ɜː ɑː uː ɔː ɒ ɪə eɪ ʊə ɔɪ əʊ eə aɪ aʊ}
   
   def parse_syllables
