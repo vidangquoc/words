@@ -75,8 +75,9 @@ class SyllablesController < ApplicationController
     word = params[:word]
     
     ExcludedSyllable.create!(syllable_type: syllable_type, syllable: syllable, word: word)
-  
+      
     render json: Syllable.select_words(syllable_type, syllable).last
+  
   end
   
   def save_file(file_path, content)
