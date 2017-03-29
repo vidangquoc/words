@@ -301,7 +301,7 @@ class << Syllable
         AND excluded_syllables.syllable_type = '#{field}'
         AND excluded_syllables.syllable = '#{field_value}'
       WHERE syllables.#{field} = '#{field_value}' AND excluded_syllables.id IS NULL
-      ORDER BY words.frequency DESC
+      ORDER BY words.frequency DESC, words.id ASC
       LIMIT #{Syllable::NUMBER_OF_EXAMPLES}
     ";
         
