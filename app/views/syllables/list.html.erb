@@ -14,13 +14,13 @@
               <tr class='word_row' >
                 <td><%= word.content %></td>
                 <td><%= word.corrected_pronunciation %></td>
-                <td>
+                <td style='width: 2em;' >
                   <a class="play-sound" data-word='<%= word.content %>' id='play_sound_<%= word.content %>'><i class='glyphicon glyphicon-play-circle'></i></a>
                 </td>
-                <td class='for_development'>
+                <td class='for_development' style='width: 3em;' >
                   <button class="find-sound btn btn-default" data-word='<%= word.content %>'>Find Sound</button>
                 </td>
-                <td class='for_development'>
+                <td class='for_development' style='width: 3em;' >
                   <button class="exclude" data-word='<%= word.content %>' data-syllable-type='<%= @syllable_type %>' data-syllable='<%= syl %>' data-first-phoneme='<%= @first_phoneme %>' >Exclude</button>
                 </td>
               </tr>

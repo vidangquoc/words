@@ -293,7 +293,7 @@ class << Syllable
   def select_words(field, field_value)
     
     sql = "
-      SELECT words.* FROM words
+      SELECT DISTINCT words.* FROM words
       INNER JOIN syllables
         ON words.id = syllables.word_id
       LEFT JOIN excluded_syllables
