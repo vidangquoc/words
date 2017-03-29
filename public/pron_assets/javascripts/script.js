@@ -4,7 +4,7 @@
     
     if( $('body').data('environment') == 'development' )
     {
-      $('td.for_development').show();
+      $('.for_development').show();
     }
     
     soundManager.setup({

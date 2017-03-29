@@ -6,6 +6,7 @@ Rails.application.routes.draw do
   post 'syllables/add_excluded_syllable' => 'syllables#add_excluded_syllable'
   get 'syllables/list/:syllable_type.html' => 'syllables#list'
   get 'syllables/list/:syllable_type/:first_phoneme.html' => 'syllables#list'
+  get 'syllables/list/:syllable_type/:first_phoneme/:syllable.html' => 'syllables#list'
   get 'syllables/create_lists' => 'syllables#create_lists'
   get 'syllables' => 'syllables#index'
   

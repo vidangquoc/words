@@ -11,18 +11,28 @@ class SyllablesController < ApplicationController
     @first_phoneme = params[:first_phoneme]
     @syllable_type = 'corrected_single_consonant' if @syllable_type == 'consonant_first_syllables'
     @syllable_type = 'corrected_single_vowel' if @syllable_type == 'vowel_first_syllables'
+    @syllable = params[:syllable]
     
     @syllables = {}
     
-    if @syllable_type == 'leading_consonants'
-      @syllables = Syllable.create_leading_consonants_list(true)
-    elsif @syllable_type == 'ending_consonants'
-      @syllables = Syllable.create_ending_consonants_list(true)
-    elsif @syllable_type == 'corrected_single_consonant'
-      @syllables = Syllable.create_consonant_first_list(@first_phoneme, true)
-    elsif @syllable_type == 'corrected_single_vowel'
-      @syllables = Syllable.create_vowel_first_list(@first_phoneme, true)
+    if @syllable.nil?
+    
+      if @syllable_type == 'leading_consonants'
+        @syllables = Syllable.create_leading_consonants_list(true)
+      elsif @syllable_type == 'ending_consonants'
+        @syllables = Syllable.create_ending_consonants_list(true)
+      elsif @syllable_type == 'corrected_single_consonant'
+        @syllables = Syllable.create_consonant_first_list(@first_phoneme, true)
+      elsif @syllable_type == 'corrected_single_vowel'
+        @syllables = Syllable.create_vowel_first_list(@first_phoneme, true)
+      end
+    
+    else
+  
+      @syllables = {@syllable => 0}
+    
     end
+  
     
   end
   
@@ -30,6 +40,7 @@ class SyllablesController < ApplicationController
     
     url_root = "pron" 
     @url_prefix = "/pron"
+    @env = 'production'
     
     file_path = Rails.root.join('public', url_root, 'index.html') 
     html = render_to_string(:template => 'syllables/index')

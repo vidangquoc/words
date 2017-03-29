@@ -13,7 +13,7 @@
     <script type='text/javascript' src="/pron_assets/javascripts/script.js"></script>
     
   </head>
-  <body data-environment="development">
+  <body data-environment="<%= @env.nil? ? 'development' : 'production' %>">
     
     <!-- Fixed navbar -->
     <nav class="navbar navbar-default navbar-fixed-top">

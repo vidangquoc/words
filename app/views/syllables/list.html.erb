@@ -6,9 +6,10 @@
       <tr class='syllable_row'>
         <td>
           <div class='well'>
-            <%= syl %> <a href='#'><span class="caret"></span></a>  
+            <%= syl %> <a href='#'><span class="caret"></span></a>
+            <a class='for_development' href = '/syllables/list/<%= @syllable_type  %>/<%= @first_phoneme %>/<%= syl %>.html' target='_blank' >Solo</a>
           </div>
-          <table class='table table-bordered words-table'>
+          <table class='table table-bordered words-table' <%= raw (@syllable.nil? ? '' : "style='display:block'") %> >
             <tbody>
               <% words.each do |word| %>
               <tr class='word_row' >
