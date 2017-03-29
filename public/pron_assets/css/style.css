@@ -5,6 +5,7 @@ table.table.words-table{
   margin: 0.7em;
   width: auto;
   display: none;
+  min-width: 40%;
 }
 
 a.play-sound{
@@ -23,8 +24,10 @@ table.table tbody tr.syllable_row td div.well{
   margin-bottom: 1px;
   cursor: pointer;
 }
-td.for_development{
+}
+table.words-table td.for_development{
   display: none;
+  width: 10em;
 }
 body{
   padding-top: 65px;
