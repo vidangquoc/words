@@ -87,7 +87,7 @@ class SyllablesController < ApplicationController
     
     ExcludedSyllable.create!(syllable_type: syllable_type, syllable: syllable, word: word)
       
-    render json: Syllable.select_words(syllable_type, syllable).last
+    render json: Syllable.select_words(syllable_type, syllable, Syllable::NUMBER_OF_EXAMPLES - 1, 1).first
   
   end
   

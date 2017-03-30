@@ -290,7 +290,7 @@ class << Syllable
     
   end
   
-  def select_words(field, field_value)
+  def select_words(field, field_value, offset = 0, limit = Syllable::NUMBER_OF_EXAMPLES)
     
     sql = "
       SELECT DISTINCT words.* FROM words
@@ -302,11 +302,9 @@ class << Syllable
         AND excluded_syllables.syllable = '#{field_value}'
       WHERE syllables.#{field} = '#{field_value}' AND excluded_syllables.id IS NULL
       ORDER BY words.frequency DESC, words.id ASC
-      LIMIT #{Syllable::NUMBER_OF_EXAMPLES}
+      LIMIT #{offset}, #{limit}
     ";
         
-    Log.debug(sql)
-    
     Syllable.find_by_sql(sql).to_a
     
   end
