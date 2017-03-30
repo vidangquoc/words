@@ -518,6 +518,7 @@ class << Syllable
     pron = convert_groups(pron)
     
     matches = [
+      "^jʊə",
       "^#{c}*#{v}ʳ?#{c}+$",
       #"^#{c}+#{v}ʳ?#{ec}(?=#{nec})",
       "^#{c}+#{v}ʳ?ŋ",
@@ -663,7 +664,7 @@ def run_it(number = 1, only_for = '')
 
 end
 
-#run_it(1)
+run_it(1)
 #run_it(2)
 #puts Syllable.find_syllables('single_consonant', 't').inspect;
 #Syllable.create_lists
