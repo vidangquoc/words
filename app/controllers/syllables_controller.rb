@@ -87,7 +87,12 @@ class SyllablesController < ApplicationController
     
     ExcludedSyllable.create!(syllable_type: syllable_type, syllable: syllable, word: word)
       
-    render json: Syllable.select_words(syllable_type, syllable, Syllable::NUMBER_OF_EXAMPLES - 1, 1).first
+    word = Syllable.select_words(syllable_type, syllable, Syllable::NUMBER_OF_EXAMPLES - 1, 1).first
+    if !word.nil?
+      render :partial => 'word', :locals => {syllable_type: syllable_type, first_phoneme: first_phoneme, syl: syllable, word: word}
+    else
+      render text: ''
+    end
   
   end
   
