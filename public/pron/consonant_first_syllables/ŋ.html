@@ -13,7 +13,7 @@
     <script type='text/javascript' src="/pron_assets/javascripts/script.js"></script>
     
   </head>
-  <body data-environment="development">
+  <body data-environment="production">
     
     <!-- Fixed navbar -->
     <nav class="navbar navbar-default navbar-fixed-top">
@@ -41,7 +41,6 @@
                 <li class='consonant_first_menu_item' ><a href="/pron/consonant_first_syllables/b.html" >b</a></li>
                 <li class='consonant_first_menu_item' ><a href="/pron/consonant_first_syllables/p.html" >p</a></li>
                 <li class='consonant_first_menu_item' ><a href="/pron/consonant_first_syllables/g.html" >g</a></li>
-                <li class='consonant_first_menu_item' ><a href="/pron/consonant_first_syllables/ɡ.html" >ɡ</a></li>
                 <li class='consonant_first_menu_item' ><a href="/pron/consonant_first_syllables/k.html" >k</a></li>
                 <li class='consonant_first_menu_item' ><a href="/pron/consonant_first_syllables/θ.html" >θ</a></li>
                 <li class='consonant_first_menu_item' ><a href="/pron/consonant_first_syllables/ð.html" >ð</a></li>
@@ -102,23 +101,30 @@
       <tr class='syllable_row'>
         <td>
           <div class='well'>
-            ŋɑː <a href='#'><span class="caret"></span></a>  
+            ŋɑː <a href='#'><span class="caret"></span></a>
+            <a class='for_development' href = '/syllables/list/corrected_single_consonant//ŋɑː.html' target='_blank' >Solo</a>
           </div>
-          <table class='table table-bordered words-table' style='' >
+          <table class='table table-bordered words-table'  >
             <tbody>
               <tr class='word_row' >
-                <td>hangouts</td>
-                <td>ˈhæˌŋɑːwts</td>
-                <td>
-                  <a class="play-sound" data-word='hangouts' id='play_sound_hangouts'><i class='glyphicon glyphicon-play-circle'></i></a>
-                </td>
-                <td class='for_development'>
-                  <button class="find-sound btn btn-default" data-word='hangouts'>Find Sound</button>
-                </td>
-                <td class='for_development'>
-                  <button class="exclude" data-word='hangouts' data-syllable-type='corrected_single_consonant' data-syllable='' data-first-phoneme='' >Exclude</button>
-                </td>
-              </tr>
+  <td>hangouts</td>
+  <td>ˈhæˌŋɑːwts</td>
+  <td style='width: 2em;' >
+    <a class="play-sound" data-word='hangouts' id='play_sound_hangouts'><i class='glyphicon glyphicon-play-circle'></i></a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="exclude" data-word='hangouts' data-syllable-type='corrected_single_consonant' data-syllable='ŋɑː' data-first-phoneme='' >Exclude</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='hangouts'>Find Sound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="https://www.google.com/search?q=define hangouts" target='blank' >Google</a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="https://www.google.com/search?safe=active&tbm=isch&q=hangouts" target='blank' >Image</a>
+  </td>
+</tr>
             </tbody>
           </table>
         </td>
