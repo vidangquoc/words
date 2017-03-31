@@ -57,7 +57,7 @@ class Syllable < ApplicationRecord
   CONSONANTS = %w{b d f g ɡ h j k l m n p r s t v w z ð ŋ ʃ ʒ θ A Á À Ả Ạ E É È Ẻ Ẽ Ẹ đ}
   END_SYLLABLE_CONSONANTS = %w{l m n p ŋ}
   VALID_CONSONANTS = %w{d t v f b p g k θ ð s z ʃ ʒ tʃ dʒ h r j m n ŋ l w}
-  VALID_VOWELS = %w{iː e æ ɪ ə ʌ ʊ ɜː ɑː uː ɔː ɒ ɪə eɪ ʊə ɔɪ əʊ eə aɪ aʊ jʊ juː}
+  VALID_VOWELS = %w{iː e æ ɪ ə ʌ ʊ ɜː ɑː uː ɔː ɒ ɪə eɪ ʊə ɔɪ əʊ eə aɪ aʊ}
   
   def parse_syllables
     
@@ -590,7 +590,7 @@ class << Syllable
   end
   
   def consonant_groups
-    Syllable::CONSONANT_GROUPS ||= Syllable::GROUPS_MAP.slice('tʃ', 'dʒ', 'jʊ', 'juː')
+    Syllable::CONSONANT_GROUPS ||= Syllable::GROUPS_MAP.slice('tʃ', 'dʒ')
   end
   
   def vowel_groups
