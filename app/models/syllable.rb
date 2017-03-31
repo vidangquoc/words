@@ -668,7 +668,7 @@ def run_it(number = 1, only_for = '')
 
 end
 
-run_it(1, 'ˈjʊərəp')
+run_it(1)
 #run_it(2)
 #puts Syllable.find_syllables('single_consonant', 't').inspect;
 #Syllable.create_lists
