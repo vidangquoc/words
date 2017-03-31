@@ -590,7 +590,7 @@ class << Syllable
   end
   
   def consonant_groups
-    Syllable::CONSONANT_GROUPS ||= Syllable::GROUPS_MAP.slice('tʃ', 'dʒ')
+    Syllable::CONSONANT_GROUPS ||= Syllable::GROUPS_MAP.slice('tʃ', 'dʒ', 'jʊ', 'juː')
   end
   
   def vowel_groups
