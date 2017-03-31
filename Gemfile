@@ -36,7 +36,8 @@ gem 'capistrano-rails', '~> 1.1.7'
 gem 'capistrano-bundler', '~> 1.1.3'
 gem 'capistrano-rvm'
 gem 'capistrano-passenger'
-gem 'bundle'
+#gem 'bundle'
+#gem 'rspec-rails', '~> 3.5'
 
 # Use Capistrano for deployment
 # gem 'capistrano-rails', group: :development
