@@ -53,7 +53,7 @@
         method: 'post',
         url: '/syllables/add_excluded_syllable',
         dataType: 'text',
-        data: "syllable_type=" + syllable_type + "&" + "syllable=" + syllable + "&" + "first_phoneme" + first_phoneme + "&" + "word=" + word
+        data: "syllable_type=" + syllable_type + "&" + "syllable=" + syllable + "&" + "first_phoneme=" + first_phoneme + "&" + "word=" + word
       }).done(function(response){
         $this.closest('tr').remove();
         $tbody.append(response);
