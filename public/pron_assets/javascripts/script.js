@@ -45,7 +45,6 @@
       var syllable_type = $(this).data('syllable-type');
       var syllable = $(this).data('syllable');
       var word = $(this).data('word');
-      alert(word);
       var first_phoneme = $(this).data('first-phoneme');
       var $tbody = $(this).closest('tbody');
       var $this = $(this);
@@ -54,7 +53,7 @@
         method: 'post',
         url: '/syllables/add_excluded_syllable',
         dataType: 'text',
-        data: {syllable_type: syllable_type, syllable: syllable, first_phoneme: first_phoneme, word: word}
+        data: "syllable_type=" + syllable_type + "&" + "syllable=" + syllable + "&" + "first_phoneme" + first_phoneme + "&" + "word=" + word
       }).done(function(response){
         $this.closest('tr').remove();
         $tbody.append(response);

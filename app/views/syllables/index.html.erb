@@ -2,6 +2,7 @@
 <div id="consonant_first_syllables" class="collapse">
   <ul class="list-group" >
     <% Syllable::VALID_CONSONANTS.each do |consonant| %>
+      <% next if consonant == 'ŋ' %>
       <li class='list-group-item' ><a href="<%= @url_prefix %>/consonant_first_syllables/<%= consonant %>.html" ><%= consonant %></a></li>
     <% end %>    
   </ul>
