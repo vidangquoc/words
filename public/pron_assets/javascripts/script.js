@@ -45,6 +45,7 @@
       var syllable_type = $(this).data('syllable-type');
       var syllable = $(this).data('syllable');
       var word = $(this).data('word');
+      alert(word);
       var first_phoneme = $(this).data('first-phoneme');
       var $tbody = $(this).closest('tbody');
       var $this = $(this);
