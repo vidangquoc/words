@@ -8,7 +8,7 @@
     }
     
     soundManager.setup({
-      url: '/pron_assets/swf/',
+      url: '/pron/assets/swf/',
       flashVersion: 9,
       preferFlash: false, // prefer 100% HTML5 mode, where both supported
       onready: function() {
