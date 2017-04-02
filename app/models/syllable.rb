@@ -196,7 +196,7 @@ class << Syllable
   end
   
   def create_leading_consonants_list(return_list = false)
-    file_path = Rails.root.join('public/pron_assets/leading_consonants.cons')
+    file_path = Rails.root.join('public/pron/assets/leading_consonants.cons')
     consonant_groups = File.read( file_path ).split("\n").map(&:strip)
     consonant_groups = Hash[consonant_groups.map{|consonant_group| [consonant_group, 0]}]
     if return_list
@@ -207,7 +207,7 @@ class << Syllable
   end
   
   def create_ending_consonants_list(return_list = false)
-    file_path = Rails.root.join('public/pron_assets/ending_consonants.cons')
+    file_path = Rails.root.join('public/pron/assets/ending_consonants.cons')
     consonant_groups = File.read( file_path ).split("\n").map(&:strip)
     consonant_groups = Hash[consonant_groups.map{|consonant_group| [consonant_group, 0]}]
     if return_list
