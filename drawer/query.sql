@@ -14,3 +14,13 @@ LEFT JOIN excluded_syllables
 WHERE syllables.corrected_single_consonant = 'jʊ' AND excluded_syllables.id IS NULL
 ORDER BY words.frequency DESC, words.id ASC
 LIMIT 10;
+
+
+
+SELECT DISTINCT words.* FROM words
+INNER JOIN syllables
+  ON words.id = syllables.word_id
+
+WHERE syllables.corrected_single_vowel = 'ɜːg'
+ORDER BY words.frequency DESC, words.id ASC
+LIMIT 0, 10
