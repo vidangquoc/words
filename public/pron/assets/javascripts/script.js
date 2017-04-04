@@ -76,6 +76,7 @@
         data: {word: word}
       }).done(function(){
         
+        soundManager.destroySound(word);
         load_sound(word, true, $table);
         
       }).fail(function(error){
@@ -108,7 +109,7 @@
       
       soundManager.createSound({
         id: word,
-        url: '/pron/sounds/' + word + '.mp3',
+        url: '/pron/sounds/' + word + '.mp3' + '?rand=' + Math.random(),
         autoLoad: true,
         autoPlay: autoplay,
         onload: function(success) {

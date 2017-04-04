@@ -5,7 +5,7 @@ class << SoundFinder
   
   def find_sound_and_save(word)
     
-    sound = word_to_speech(word)
+    sound = fetch_sound_from_macmillandictionary(word)
     
     if(!sound.nil?)
  
@@ -18,6 +18,24 @@ class << SoundFinder
   end
   
   private
+  
+  def fetch_sound_from_macmillandictionary(word)
+    
+    sound_url = fetch_sound_source_from_macmillandictionary(word)
+    
+    if !sound_url.nil?
+      return get_url_content( sound_url )
+    end
+    
+    nil    
+    
+  end
+  
+  def fetch_sound_source_from_macmillandictionary(word)
+    url = "http://www.macmillandictionary.com/pronunciation/british/#{CGI.escape(word)}" 
+    web_content = open(url, allow_redirections: :safe).read rescue nil
+    Nokogiri::HTML.parse(web_content).at("img.audio_play_button").attr('data-src-mp3') rescue nil
+  end
   
   def word_to_speech(word)
             
