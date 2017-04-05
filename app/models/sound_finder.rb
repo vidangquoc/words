@@ -7,8 +7,10 @@ class << SoundFinder
     
     if source == :macmillan
       sound = fetch_sound_from_macmillandictionary(word)
-    else
+    elsif source == :google
       sound = fetch_sound_from_google(word)
+    else
+      sound = fetch_sound_from_google_tts(word)
     end
     
     if(!sound.nil?)
@@ -39,6 +41,23 @@ class << SoundFinder
     url = "http://www.macmillandictionary.com/pronunciation/british/#{CGI.escape(word)}" 
     web_content = open(url, allow_redirections: :safe).read rescue nil
     Nokogiri::HTML.parse(web_content).at("img.audio_play_button").attr('data-src-mp3') rescue nil
+  end
+  
+  def fetch_sound_from_google_tts(word)
+    
+    sound_url = fetch_sound_source_from_google_tts(word)
+    
+    if !sound_url.nil?
+      return get_url_content( sound_url )
+    end
+    
+    nil    
+      
+  end
+  
+  def fetch_sound_source_from_google_tts(word)
+    output = `gulp google_tts -t="#{word}"`
+    output.split("\n").select{|line| line =~ /^http/}.last
   end
   
   def fetch_sound_from_google(word)

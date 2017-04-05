@@ -5,7 +5,7 @@ table.table.words-table{
   margin: 0.7em;
   width: auto;
   display: none;
-  min-width: 40%;
+  min-width: 50%;
 }
 
 a.play-sound{
