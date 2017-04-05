@@ -98,7 +98,7 @@ class SyllablesController < ApplicationController
       end
     end
     
-    render text: 'ok'
+    render plain: 'ok'
     
   end
   

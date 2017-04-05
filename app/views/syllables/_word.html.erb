@@ -8,7 +8,10 @@
     <button class="exclude" data-word='<%= word.content %>' data-syllable-type='<%= syllable_type %>' data-syllable='<%= syl %>' data-first-phoneme='<%= first_phoneme %>' >Exclude</button>
   </td>
   <td class='for_development' style='width: 3em;' >
-    <button class="find-sound btn btn-default" data-word='<%= word.content %>'>Find Sound</button>
+    <button class="find-sound btn btn-default" data-word='<%= word.content %>' data-source='macmillan' >MSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='<%= word.content %>' data-source='google' >GSound</button>
   </td>
   <td class='for_development' style='width: 3em;' >
     <a href="https://www.google.com/search?q=define <%= word.content %>" target='blank' >Google</a>

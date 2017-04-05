@@ -66,6 +66,7 @@
     
     $('table.words-table').delegate('button.find-sound', 'click', function(){
       
+      var source = $(this).data('source');
       var word = $(this).data('word');
       var $table = $(this).closest('table');
       
@@ -73,7 +74,7 @@
         method: 'get',
         url: '/words/find_sound',
         dataType: 'text',
-        data: {word: word}
+        data: {word: word, source: source}
       }).done(function(){
         
         soundManager.destroySound(word);

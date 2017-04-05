@@ -3,12 +3,16 @@ end
 
 class << SoundFinder
   
-  def find_sound_and_save(word)
+  def find_sound_and_save(word, source = :macmillan)
     
-    sound = fetch_sound_from_macmillandictionary(word)
+    if source == :macmillan
+      sound = fetch_sound_from_macmillandictionary(word)
+    else
+      sound = fetch_sound_from_google(word)
+    end
     
     if(!sound.nil?)
- 
+      
       sound = sound[0] if sound.instance_of? Array
       
       write_binary( Rails.root.join("public/pron/sounds/#{word}.mp3"), sound )
@@ -37,7 +41,7 @@ class << SoundFinder
     Nokogiri::HTML.parse(web_content).at("img.audio_play_button").attr('data-src-mp3') rescue nil
   end
   
-  def word_to_speech(word)
+  def fetch_sound_from_google(word)
             
     word_sound_url = 'http://ssl.gstatic.com/dictionary/static/sounds/de/0/{word}.mp3'
     word_sound_url1 = 'http://ssl.gstatic.com/dictionary/static/sounds/de/0/{word}@1.mp3'
