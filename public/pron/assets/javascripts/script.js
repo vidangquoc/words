@@ -4,12 +4,12 @@
     
     if( $('body').data('environment') == 'development' )
     {
-      $('.for_development').show();  
+      $('.for_development').show();
+      $('table.table.words-table').css({maxWidth: '50%'});
     }
     else
     {
       $('.for_development').hide();
-      $('table.table.words-table').css('minWidth', '25em');
     }
     
     $('body').show();
@@ -38,7 +38,7 @@
         
         $('html, body').animate({
             scrollTop: $(this).offset().top - 50
-        }, 500);
+        });
  
       }
       else

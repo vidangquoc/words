@@ -3,7 +3,7 @@
     <% @syllables.each_pair do |syl, count| %>
       <% words = Syllable.select_words(@syllable_type, syl) %>
       <% next if ! words.any? %>
-      <tr class='syllable_row'>
+      <tr class='syllable_row' id='<%= syl %>_toggler' data-syllable='<%= syl %>' >
         <td>
           <div class='well'>
             <%= syl %> <a href='#'><span class="caret"></span></a>
