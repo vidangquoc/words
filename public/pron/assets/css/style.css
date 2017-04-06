@@ -25,9 +25,7 @@ table.table tbody tr.syllable_row td div.well{
   cursor: pointer;
 }
 }
-table.words-table td.for_development, a.for_development{
-  display: none;
-}
 body{
   padding-top: 65px;
+  display: none;
 }

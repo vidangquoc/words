@@ -4,8 +4,15 @@
     
     if( $('body').data('environment') == 'development' )
     {
-      $('.for_development').show();
+      $('.for_development').show();  
     }
+    else
+    {
+      $('.for_development').hide();
+      $('table.table.words-table').css('minWidth', '25em');
+    }
+    
+    $('body').show();
     
     soundManager.setup({
       url: '/pron/assets/swf/',
