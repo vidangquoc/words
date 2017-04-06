@@ -88,16 +88,15 @@
       if(state.open_syllable)
       {
         $('#' + state.open_syllable + '_toggler').find('div.well').next('table').show();
-        
-        if(state.top_visible_syllable)
-        {
-          var $top_visible_syllable = $('#' + state.top_visible_syllable + '_toggler');
-          var scroll = $top_visible_syllable.offset().top - 50;
-          setTimeout(function(){
-            window.scrollTo(0, scroll);
-          }, 300);
-          
-        }
+      }
+      
+      if(state.top_visible_syllable)
+      {
+        var $top_visible_syllable = $('#' + state.top_visible_syllable + '_toggler');
+        var scroll = $top_visible_syllable.offset().top - 50;
+        setTimeout(function(){
+          window.scrollTo(0, scroll);
+        }, 300);
         
       }
       
