@@ -6,14 +6,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     
     <link rel="stylesheet" type="text/css" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
-    <link rel="stylesheet" type="text/css" href="/pron/assets/css/style.css">
+    <link rel="stylesheet" type="text/css" href="/pron/assets/css/style.css?rand=0.5486139027498707">
     <script src="https://code.jquery.com/jquery-2.2.4.min.js" integrity="sha256-BbhdlvQf/xTY9gja0Dq3HiwQF8LaCRTXxZKRutelT44=" crossorigin="anonymous"></script>
     <script type='text/javascript' src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
     <script type='text/javascript' src="/pron/assets/javascripts/soundmanager2.js"></script>
-    <script type='text/javascript' src="/pron/assets/javascripts/script.js"></script>
+    <script type='text/javascript' src="/pron/assets/javascripts/js.storage.min.js"></script>
+    <script type='text/javascript' src="/pron/assets/javascripts/script.js?rand=0.44670564366387855"></script>
+    <script type='text/javascript' src="/pron/assets/javascripts/state.js?rand=0.8372253850628723"></script>
     
   </head>
   <body data-environment="production">
+  
+    <div style='position: absolute; top: 0; left: 0' id='panel'></div>
     
     <!-- Fixed navbar -->
     <nav class="navbar navbar-default navbar-fixed-top">
@@ -97,7 +101,7 @@
           <div class="col-md-12">
             <table class='table table-bordered main-table'>
   <tbody>
-      <tr class='syllable_row'>
+      <tr class='syllable_row' id='əʊn_toggler' data-syllable='əʊn' >
         <td>
           <div class='well'>
             əʊn <a href='#'><span class="caret"></span></a>
@@ -390,7 +394,7 @@
           </table>
         </td>
       </tr>
-      <tr class='syllable_row'>
+      <tr class='syllable_row' id='əʊl_toggler' data-syllable='əʊl' >
         <td>
           <div class='well'>
             əʊl <a href='#'><span class="caret"></span></a>
@@ -683,7 +687,7 @@
           </table>
         </td>
       </tr>
-      <tr class='syllable_row'>
+      <tr class='syllable_row' id='əʊs_toggler' data-syllable='əʊs' >
         <td>
           <div class='well'>
             əʊs <a href='#'><span class="caret"></span></a>
@@ -976,7 +980,7 @@
           </table>
         </td>
       </tr>
-      <tr class='syllable_row'>
+      <tr class='syllable_row' id='əʊz_toggler' data-syllable='əʊz' >
         <td>
           <div class='well'>
             əʊz <a href='#'><span class="caret"></span></a>
@@ -1269,7 +1273,7 @@
           </table>
         </td>
       </tr>
-      <tr class='syllable_row'>
+      <tr class='syllable_row' id='əʊd_toggler' data-syllable='əʊd' >
         <td>
           <div class='well'>
             əʊd <a href='#'><span class="caret"></span></a>
@@ -1562,7 +1566,7 @@
           </table>
         </td>
       </tr>
-      <tr class='syllable_row'>
+      <tr class='syllable_row' id='əʊt_toggler' data-syllable='əʊt' >
         <td>
           <div class='well'>
             əʊt <a href='#'><span class="caret"></span></a>
@@ -1855,7 +1859,7 @@
           </table>
         </td>
       </tr>
-      <tr class='syllable_row'>
+      <tr class='syllable_row' id='əʊθ_toggler' data-syllable='əʊθ' >
         <td>
           <div class='well'>
             əʊθ <a href='#'><span class="caret"></span></a>
@@ -2008,7 +2012,7 @@
           </table>
         </td>
       </tr>
-      <tr class='syllable_row'>
+      <tr class='syllable_row' id='əʊm_toggler' data-syllable='əʊm' >
         <td>
           <div class='well'>
             əʊm <a href='#'><span class="caret"></span></a>
@@ -2301,7 +2305,7 @@
           </table>
         </td>
       </tr>
-      <tr class='syllable_row'>
+      <tr class='syllable_row' id='əʊk_toggler' data-syllable='əʊk' >
         <td>
           <div class='well'>
             əʊk <a href='#'><span class="caret"></span></a>
@@ -2594,7 +2598,7 @@
           </table>
         </td>
       </tr>
-      <tr class='syllable_row'>
+      <tr class='syllable_row' id='əʊp_toggler' data-syllable='əʊp' >
         <td>
           <div class='well'>
             əʊp <a href='#'><span class="caret"></span></a>
@@ -2887,7 +2891,7 @@
           </table>
         </td>
       </tr>
-      <tr class='syllable_row'>
+      <tr class='syllable_row' id='əʊg_toggler' data-syllable='əʊg' >
         <td>
           <div class='well'>
             əʊg <a href='#'><span class="caret"></span></a>
@@ -2984,7 +2988,7 @@
           </table>
         </td>
       </tr>
-      <tr class='syllable_row'>
+      <tr class='syllable_row' id='əʊtʃ_toggler' data-syllable='əʊtʃ' >
         <td>
           <div class='well'>
             əʊtʃ <a href='#'><span class="caret"></span></a>
@@ -3221,7 +3225,7 @@
           </table>
         </td>
       </tr>
-      <tr class='syllable_row'>
+      <tr class='syllable_row' id='əʊb_toggler' data-syllable='əʊb' >
         <td>
           <div class='well'>
             əʊb <a href='#'><span class="caret"></span></a>
@@ -3458,7 +3462,7 @@
           </table>
         </td>
       </tr>
-      <tr class='syllable_row'>
+      <tr class='syllable_row' id='əʊð_toggler' data-syllable='əʊð' >
         <td>
           <div class='well'>
             əʊð <a href='#'><span class="caret"></span></a>
@@ -3611,7 +3615,7 @@
           </table>
         </td>
       </tr>
-      <tr class='syllable_row'>
+      <tr class='syllable_row' id='əʊv_toggler' data-syllable='əʊv' >
         <td>
           <div class='well'>
             əʊv <a href='#'><span class="caret"></span></a>
@@ -3904,7 +3908,7 @@
           </table>
         </td>
       </tr>
-      <tr class='syllable_row'>
+      <tr class='syllable_row' id='əʊf_toggler' data-syllable='əʊf' >
         <td>
           <div class='well'>
             əʊf <a href='#'><span class="caret"></span></a>
@@ -3973,7 +3977,7 @@
           </table>
         </td>
       </tr>
-      <tr class='syllable_row'>
+      <tr class='syllable_row' id='əʊdʒ_toggler' data-syllable='əʊdʒ' >
         <td>
           <div class='well'>
             əʊdʒ <a href='#'><span class="caret"></span></a>
