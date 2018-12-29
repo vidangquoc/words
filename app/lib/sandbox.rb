@@ -3,6 +3,6 @@ end
 
 class << Sandbox
   def play
-    WordPronunciation.fetch_for('accusation')
+    WordPronunciation.fetch_for('appear')
   end
 end

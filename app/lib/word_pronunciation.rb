@@ -40,25 +40,47 @@ class WordPronunciation
       web_content = ''
       pronunciations = []
       
-      #file_path = Rails.root.join('test', 'files', 'sample_htmls', "cambridge_dictionary_#{word}.html")
-      #web_content = File.read(file_path) rescue nil;
+      file_path = Rails.root.join('test', 'files', 'sample_htmls', "cambridge_dictionary_#{word}.html")
+      web_content = File.read(file_path) rescue nil;
       
       if web_content.blank?
         url = "https://dictionary.cambridge.org/dictionary/english/#{CGI.escape(word)}" 
         web_content = open(url, allow_redirections: :safe).read rescue nil
-        #File.write(file_path, web_content) if !web_content.blank?
+        File.write(file_path, web_content) if !web_content.blank?
       end
-         
+      
       if !web_content.blank?
         pronunciations = []
-        Nokogiri::HTML.parse(web_content).css(".pos-header span.uk").each do |node|
-          pron = node.css('span.pron').text.strip.gsub('/', '').gsub(/\s/, '').gsub('"','').gsub('.', '') rescue nil
-          if !pron.blank?
-            if !pronunciations.any?{|item| item == pron }
-              pronunciations.push(pron)
+        
+        doc = Nokogiri::HTML.parse(web_content)
+        
+        doc.css(".pos-header").each do |header_node|
+          
+          header_text = header_node.css('.headword .hw').text.strip
+          
+          if header_text == word
+                   
+            header_node.css('span.uk span.pron').each do |pron_node|
+            
+              pron_node.css('sup.sp').each do |sup|
+                new_node = doc.create_element "span"
+                new_node.inner_html = 'ʳ';
+                sup.replace new_node
+              end  
+              
+              pron = pron_node.text.strip.gsub('/', '').gsub(/\s/, '').gsub('"','').gsub('.', '') rescue nil
+              if !pron.blank?
+                if !pronunciations.any?{|item| item == pron }
+                  pronunciations.push(pron)
+                end
+              end
+              
             end
+            
           end
+          
         end
+          
       end
       
       puts pronunciations.inspect
