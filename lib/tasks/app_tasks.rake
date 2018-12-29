@@ -31,8 +31,8 @@ namespace :app_tasks do
     File.write( Rails.root.join('test/files/syllable_extraction_dump.yml'), YAML.dump(tests) )
   end
   
-  desc "Dump failed syllable extractio tests to a file"
-  task dump_failed_syllable_extraction_tests: :environment do
+  desc "Collect syllable extraction exceptions from tests and dump to a file"
+  task collect_syllable_extraction_exceptions: :environment do
     tests = YAML.load(File.read(Rails.root.join('test/files/syllable_extraction_tests.yml')))
     exceptions = {}
     
@@ -50,7 +50,7 @@ namespace :app_tasks do
     File.write( Rails.root.join('test/files/syllable_extraction_exceptions.yml'), YAML.dump(exceptions) )
     
     nil
-
+  
   end
   
   def test_syllable_extraction(tests, only_for = '')
