@@ -3,6 +3,6 @@ end
 
 class << Sandbox
   def play
-    Url.scrawl_urls
+    WordPronunciation.fetch_for('accusation')
   end
 end
