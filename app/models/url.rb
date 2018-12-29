@@ -1,5 +1,10 @@
 class Url < ApplicationRecord
-  ALLOWED_DOMAINS = ['washingtonpost.com', 'bbc.com', 'nationalgeographic.com', 'wikihow.com', 'quora.com']
+  ALLOWED_DOMAINS = [
+    'washingtonpost.com', 'www.washingtonpost.com',
+    'nationalgeographic.com', 'www.nationalgeographic.com',
+    'wikihow.com', 'www.wikihow.com',
+    'quora.com', 'www.quora.com'
+  ]
 end
 
 class << Url
@@ -98,7 +103,7 @@ class << Url
     included_extensions = ['.html', '.htm', '']
     
     Url::ALLOWED_DOMAINS.each do |domain|
-      if(url.include?(domain))
+      if(get_domain_from_url(url) == domain)
         domain_valid = true
       end
     end  
@@ -111,15 +116,8 @@ class << Url
   
   end
 
-end
+  def get_domain_from_url(url)
+    URI.parse(url).host
+  end
 
-#text = Url.get_content('https://www.washingtonpost.com/')
-#Url.parse_urls(text).each{|url| puts url}
-#['https://www.washingtonpost.com/',
-# 'https://www.washingtonpost.org/',
-# 'https://img.washingtonpost.com/rf/image_1248x701/2010-2019/WashingtonPost/2017/02/13/National-Politics/Images/Trump_Veterans_Affairs_25679.jpg-ca254.jpg',
-# 'https://'
-# ].each do |url|
-#  puts url
-#  puts Url.valid_url?(url).to_s
-#end
+end

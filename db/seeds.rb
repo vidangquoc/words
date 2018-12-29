@@ -5,3 +5,4 @@
 #
 #   movies = Movie.create([{ name: 'Star Wars' }, { name: 'Lord of the Rings' }])
 #   Character.create(name: 'Luke', movie: movies.first)
+Url.create([{ url: 'https://washingtonpost.com' }, { url: 'https://nationalgeographic.com' }, { url: 'https://wikihow.com' }, { url: 'https://quora.com' }])

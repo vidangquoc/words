@@ -53,6 +53,11 @@ namespace :app_tasks do
   
   end
   
+  desc "Collect syllable extraction exceptions from tests and dump to a file"
+  task sandbox: :environment do
+    Sandbox::play
+  end
+  
   def test_syllable_extraction(tests, only_for = '')
     
     errors = 0
