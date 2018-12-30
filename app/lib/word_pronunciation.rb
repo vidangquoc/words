@@ -60,7 +60,7 @@ class WordPronunciation
           
           if header_text == word
                    
-            header_node.css('span.uk span.pron').each do |pron_node|
+            header_node.css('span.uk span.pron .ipa').each do |pron_node|
             
               pron_node.css('sup.sp').each do |sup|
                 new_node = doc.create_element "span"
