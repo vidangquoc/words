@@ -32,7 +32,12 @@ namespace :app_proccess do
   
   desc "Reset word pronunciations"
   task reset_word_pronunciations: :environment do
-    Word.where(pronunciation_fetched: true).update_all(pronunciation_fetched: false)
+    Word.where(pronunciation_fetched: true).update_all(pronunciation_fetched: false, pronunciation: nil)
+  end
+  
+  desc "Reset word corrected pronunciations"
+  task reset_word_corrected_pronunciations: :environment do
+    Word.where(is_pronunciation_corrected: true).update_all(is_pronunciation_corrected: false, corrected_pronunciation: nil)
   end
   
 end

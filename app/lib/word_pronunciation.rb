@@ -44,6 +44,7 @@ class WordPronunciation
       web_content = File.read(file_path) rescue nil;
       
       if web_content.blank?
+        raise("No cached left for #{word}")
         url = "https://dictionary.cambridge.org/dictionary/english/#{CGI.escape(word)}" 
         web_content = open(url, allow_redirections: :safe).read rescue nil
         File.write(file_path, web_content) if !web_content.blank?
