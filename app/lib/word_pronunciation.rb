@@ -68,7 +68,7 @@ class WordPronunciation
                 sup.replace new_node
               end  
               
-              pron = pron_node.text.strip.gsub('/', '').gsub(/\s/, '').gsub('"','').gsub('.', '') rescue nil
+              pron = pron_node.text.strip.gsub('/', '').gsub(/\s/, '').gsub('"','') rescue nil
               if !pron.blank?
                 if !pronunciations.any?{|item| item == pron }
                   pronunciations.push(pron)

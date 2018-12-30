@@ -140,6 +140,7 @@ class << Word
     corrected = corrected.gsub('oɪ', 'ɔɪ')
     corrected = corrected.gsub('(r)', '')
     corrected = corrected.gsub('ʳ', '')
+    corrected = corrected.gsub('ʳ', '')
     corrected = corrected.gsub('ʌɪ', 'aɪ')
     corrected = corrected.gsub('oʊ', 'əʊ')
     corrected = corrected.gsub('ɛ', 'e')
