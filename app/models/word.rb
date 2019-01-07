@@ -27,13 +27,17 @@ class << Word
                                pronunciation_fetched: true,
                                pronunciation_fetched_times: word.pronunciation_fetched_times + 1
                             })
+      
+      puts word.content.to_s + ": " + word.pronunciation.to_s
+    
+      sleep [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 1, 1, 1, 1, 2, 2, 3].sample
+      
+      if(rand(1..100) < 5)
+        sleep(10)
+      end
+      
       word = Word.find_by(pronunciation_fetched: false)
-    end
-    
-    sleep [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 1, 1, 1, 1, 2, 2, 3].sample
-    
-    if(rand(1..100) < 5)
-      sleep(10)
+      
     end
     
   end
@@ -43,6 +47,7 @@ class << Word
       url = Url.where(is_word_parsed: false).order('processed_order asc').first
       if(! url.nil?)
         insert_words_from_url(url.url)
+        puts url.url
         url.update_attributes is_word_parsed: true
       end
     end
