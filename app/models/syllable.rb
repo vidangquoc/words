@@ -53,8 +53,8 @@ class Syllable < ApplicationRecord
     '(d)' => 'đ',
   }
   
-  VOWELS = %w{a ɑ æ e ɛ i ɪ o ɒ ɔ u ʊ ə ɜ ʌ ʳ ː á à ã ạ ả ấ ầ ó ò ỏ õ ọ í ì ỉ ú ù ụ ũ ê ế ề ể ệ ơ ớ ờ ở ô ư ứ}
-  CONSONANTS = %w{b d f g ɡ h j k l m n p r s t v w z ð ŋ ʃ ʒ θ A Á À Ả Ạ E É È Ẻ Ẽ Ẹ đ}
+  VOWELS = %w{á à ã ạ ả ấ ầ ó ò ỏ õ ọ í ì ỉ ú ù ụ ũ ê ế ề ể ệ ơ ớ ờ ở ô ư ứ a ɑ æ e ɛ i ɪ o ɒ ɔ u ʊ ə ɜ ʌ ʳ ː ( )}
+  CONSONANTS = %w{A Á À Ả Ạ E É È Ẻ Ẽ Ẹ đ b d f g ɡ h j k l m n p r s t v w z ð ŋ ʃ ʒ θ}
   END_SYLLABLE_CONSONANTS = %w{l m n p ŋ}
   VALID_CONSONANTS = %w{d t v f b p g k θ ð s z ʃ ʒ tʃ dʒ h r j m n ŋ l w}
   VALID_VOWELS = %w{iː e æ ɪ ə ʌ ʊ ɜː ɑː uː ɔː ɒ ɪə eɪ ʊə ɔɪ əʊ eə aɪ aʊ}
@@ -62,13 +62,15 @@ class Syllable < ApplicationRecord
   def parse_syllables
     
     consonant_syllable = Syllable.scan_consonant_first_syllabel(self.syllable)
-    corrected_consonant_syllable = Syllable.correct_syllable(consonant_syllable)
-    single_consonant_syllable = Syllable.scan_consonant_vowels_syllable(self.syllable)
-    corrected_single_consonant_syllable = Syllable.correct_syllable(single_consonant_syllable)
+    corrected_consonant_syllable = Syllable.standadize_syllable(consonant_syllable)
+    single_consonant_syllable = Syllable.scan_consonant_vowel_syllable(self.syllable)
+    corrected_single_consonant_syllable = Syllable.standadize_syllable(single_consonant_syllable)
     vowel_syllable = Syllable.scan_vowel_first_syllable(self.syllable)
-    corrected_vowel_syllable = Syllable.correct_syllable(vowel_syllable)
-    single_vowel_syllable = Syllable.scan_vowels_consonant_syllable(self.syllable)
-    corrected_single_vowel_syllable = Syllable.correct_syllable(single_vowel_syllable)
+    corrected_vowel_syllable = Syllable.standadize_syllable(vowel_syllable)
+    single_vowel_syllable = Syllable.scan_vowel_consonant_syllable(self.syllable)
+    corrected_single_vowel_syllable = Syllable.standadize_syllable(single_vowel_syllable)
+    consonant_vowel_consonant_syllable = Syllable.scan_consonant_vowel_consonant_syllable(syllable)
+    corrected_consonant_vowel_consonant_syllable = Syllable.standadize_syllable(consonant_vowel_consonant_syllable)
       
     attributes = {
       consonant:  consonant_syllable,
@@ -81,6 +83,8 @@ class Syllable < ApplicationRecord
       corrected_single_vowel: corrected_single_vowel_syllable,
       leading_consonants: Syllable.scan_leading_consonants(self.syllable),
       ending_consonants: Syllable.scan_ending_consonants(self.syllable),
+      consonant_vowel_consonant: consonant_vowel_consonant_syllable,
+      corrected_consonant_vowel_consonant: Syllable.standadize_syllable(corrected_consonant_vowel_consonant_syllable),
       is_parsed: true
     }
     
@@ -140,31 +144,40 @@ class << Syllable
  
     Syllable::EXCEPTIONS ||= YAML.load(File.read(Rails.root.join('test/files/syllable_extraction_exceptions.yml'))) rescue {}
     
-    if( !Syllable::EXCEPTIONS[pron].nil? )
-      return Syllable::EXCEPTIONS[pron].split(' ')
-    else
-      trunks = pron.split(/[ˈˌ]/).select{|trunk| trunk != ''}
+    #if( !Syllable::EXCEPTIONS[pron].nil? )
+    #  return Syllable::EXCEPTIONS[pron].split(' ')
+    #else
+      trunks = pron.split(/[ˈˌ\.]/).select{|trunk| trunk != ''}
       trunks.map{|trunk| extract_syllable_trunk(trunk, put_match) }.flatten
-    end
+    #end
  
   end
   
   def scan_consonant_first_syllabel(syllable)
-    syllable.scan(regex "#{c}+#{v}+").first
+    #syllable.scan(regex "#{c}+#{v}+").first
+    syllable.scan(regex "^#{c}+#{v}+$").first
   end
   
   def scan_vowel_first_syllable(syllable)
-    syl = convert_groups(syllable).scan(regex "#{v}+#{c}+").first
+    #syl = convert_groups(syllable).scan(regex "#{v}+#{c}+").first
+    syl = convert_groups(syllable).scan(regex "^#{v}#{c}+$").first
     syl.nil? ? nil : revert_groups(syl)
   end
   
-  def scan_vowels_consonant_syllable(syllable)
-    syl = convert_consonant_groups(syllable).scan(regex "#{v}+#{c}").first
+  def scan_vowel_consonant_syllable(syllable)
+    #syl = convert_consonant_groups(syllable).scan(regex "#{v}+#{c}").first
+    syl = convert_consonant_groups(syllable).scan(regex "^#{v}+#{c}").first
     syl.nil? ? nil : revert_consonant_groups(syl)
   end
   
-  def scan_consonant_vowels_syllable(syllable)
-    syl = convert_consonant_groups(syllable).scan(regex "#{c}#{v}+").first
+  def scan_consonant_vowel_syllable(syllable)
+    #syl = convert_consonant_groups(syllable).scan(regex "#{c}#{v}+").first
+    syl = convert_consonant_groups(syllable).scan(regex "#{c}#{v}+$").first
+    syl.nil? ? nil : revert_consonant_groups(syl)
+  end
+  
+  def scan_consonant_vowel_consonant_syllable(syllable)
+    syl = convert_consonant_groups(syllable).scan(regex "#{c}#{v}+#{c}").first
     syl.nil? ? nil : revert_consonant_groups(syl)
   end
   
@@ -287,6 +300,16 @@ class << Syllable
     
     
     corrected
+    
+  end
+  
+  def standadize_syllable(syllable)
+    
+    return nil if syllable.nil?
+    
+    syllable
+    .gsub('ʳ', '')
+    .gsub('(ə)', 'ə')
     
   end
   
@@ -499,8 +522,9 @@ class << Syllable
   end
   
   def extract_syllable_trunk(pron, put_match = false)
-  
+    
     syllables = []
+    
     left = pron
     
     while left != ''
@@ -512,7 +536,11 @@ class << Syllable
     syllables
   
   end
-  
+
+  def extract_syllable_trunk_by_dot(pron)
+    return pron.split('.')
+  end
+    
   def extract_first_syllable(pron, put_match = false)
     
     pron = convert_groups(pron)

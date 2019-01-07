@@ -6,11 +6,19 @@ class << Sandbox
     #WordPronunciation.fetch_for('appear')
     #WordPronunciation.fetch_for('shoulder')
     #WordPronunciation.fetch_for('would')
-    #puts Word.correct_pronunciation('fɪˈzɪʃ.ʳn')
-    puts Syllable.extract_syllables('kəˌmjuːnɪˈkeɪʃnz').inspect
-    puts Syllable.extract_syllables('ˌækjəˈzeɪʃən').inspect
-    puts Syllable.extract_syllables('keɪʃnz').inspect    
-    puts Syllable.extract_syllables('ˈspeʃəlaɪzd').inspect
-    puts Syllable.extract_syllables('ænd').inspect
+    #WordPronunciation.fetch_for('physician')    
+    #WordPronunciation.fetch_for('communications')      
+    #puts Word.correct_pronunciation('fɪˈzɪʃ·ʳn')
+    #puts Syllable.extract_syllables('kəˌmjuːnɪˈkeɪʃnz').inspect
+    #puts Syllable.extract_syllables('ˌækjəˈzeɪʃən').inspect
+    #puts Syllable.extract_syllables('keɪʃnz').inspect    
+    #puts Syllable.extract_syllables('ˈspeʃəlaɪzd').inspect
+    #puts Syllable.extract_syllables('ænd').inspect
+    #puts Syllable.extract_syllables('fɪˈzɪʃ.(ə)n').inspect    
+    #puts Syllable.send(:extract_syllable_trunk_by_dot, 'ˈnæʃ.ʳn.ʳl');
+    #puts Syllable.standadize_syllable('ʃ(ə)nz');
+    #s = Syllable.new(syllable: 'tʃuː');
+    s = Syllable.new(syllable: 'ʃətʃ');
+    s.parse_syllables; puts s.attributes.slice('consonant', 'single_consonant', 'vowel', 'single_vowel', 'leading_consonants', 'ending_consonants', 'consonant_vowel_consonant')
   end
 end

@@ -44,7 +44,7 @@ class WordPronunciation
       web_content = File.read(file_path) rescue nil;
       
       if web_content.blank?
-        raise("No cached left for #{word}")
+        #raise("No cached left for #{word}")
         url = "https://dictionary.cambridge.org/dictionary/english/#{CGI.escape(word)}" 
         web_content = open(url, allow_redirections: :safe).read rescue nil
         File.write(file_path, web_content) if !web_content.blank?
@@ -64,12 +64,14 @@ class WordPronunciation
             header_node.css('span.uk span.pron .ipa').each do |pron_node|
             
               pron_node.css('sup.sp').each do |sup|
+                sup_text = sup.text.strip
                 new_node = doc.create_element "span"
-                new_node.inner_html = 'ʳ';
+                new_node.inner_html = sup_text == 'r' ? 'ʳ' : ( sup_text == 'ə' ? '(ə)' : '' ) ;
                 sup.replace new_node
               end  
               
               pron = pron_node.text.strip.gsub('/', '').gsub(/\s/, '').gsub('"','') rescue nil
+
               if !pron.blank?
                 if !pronunciations.any?{|item| item == pron }
                   pronunciations.push(pron)
@@ -83,8 +85,6 @@ class WordPronunciation
         end
           
       end
-      
-      puts pronunciations.inspect
       
       pronunciations
       

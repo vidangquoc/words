@@ -30,14 +30,38 @@ namespace :app_proccess do
     Syllable.parse_syllables
   end
   
-  desc "Reset word pronunciations"
-  task reset_word_pronunciations: :environment do
+  desc "Reset pronunciation_fetched attribute of words"
+  task reset_pronunciation_fetched_of_words: :environment do
     Word.where(pronunciation_fetched: true).update_all(pronunciation_fetched: false, pronunciation: nil)
   end
   
   desc "Reset word corrected pronunciations"
   task reset_word_corrected_pronunciations: :environment do
     Word.where(is_pronunciation_corrected: true).update_all(is_pronunciation_corrected: false, corrected_pronunciation: nil)
+  end
+  
+  desc "Reset word pronunciation extracted"
+  task reset_word_pronunciation_extracted: :environment do
+    Word.where(is_pronunciation_parsed: true).update_all(is_pronunciation_parsed: false)
+  end
+  
+  desc "Reset parsed syllables"
+  task reset_parsed_syllables: :environment do
+    Syllable.where(is_parsed: true).update_all(is_parsed: false)
+  end
+  
+  desc "Reset processed data"
+  task reset_processed_data: :environment do
+    Word.where(is_pronunciation_corrected: true).update_all(is_pronunciation_corrected: false, corrected_pronunciation: nil)
+    Word.where(is_pronunciation_parsed: true).update_all(is_pronunciation_parsed: false)
+    ActiveRecord::Base.connection.execute("TRUNCATE syllables")
+  end
+  
+  desc "Process all data"
+  task process_all: :environment do
+    Word.correct_pronunciations
+    Syllable.extract_syllables_from_pronunciations
+    Syllable.parse_syllables
   end
   
 end

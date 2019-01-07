@@ -10,49 +10,51 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20170330021240) do
+ActiveRecord::Schema.define(version: 2019_01_04_122220) do
 
-  create_table "excluded_syllables", force: :cascade, options: "ENGINE=InnoDB DEFAULT CHARSET=utf8" do |t|
+  create_table "excluded_syllables", id: :integer, options: "ENGINE=InnoDB DEFAULT CHARSET=utf8", force: :cascade do |t|
     t.string "syllable_type"
     t.string "word"
     t.string "syllable"
-    t.index ["word", "syllable_type", "syllable"], name: "index_excluded_syllables_on_word_and_syllable_type_and_syllable", using: :btree
+    t.index ["word", "syllable_type", "syllable"], name: "index_excluded_syllables_on_word_and_syllable_type_and_syllable"
   end
 
-  create_table "syllables", force: :cascade, options: "ENGINE=InnoDB DEFAULT CHARSET=utf8" do |t|
-    t.string  "syllable"
+  create_table "syllables", id: :integer, options: "ENGINE=InnoDB DEFAULT CHARSET=utf8", force: :cascade do |t|
+    t.string "syllable"
     t.integer "word_id"
-    t.boolean "is_parsed",                  default: false
-    t.string  "consonant"
-    t.string  "vowel"
-    t.string  "single_consonant"
-    t.string  "single_vowel"
-    t.string  "leading_consonants"
-    t.string  "ending_consonants"
-    t.string  "corrected_consonant"
-    t.string  "corrected_vowel"
-    t.string  "corrected_single_consonant"
-    t.string  "corrected_single_vowel"
+    t.boolean "is_parsed", default: false
+    t.string "consonant"
+    t.string "vowel"
+    t.string "single_consonant"
+    t.string "single_vowel"
+    t.string "leading_consonants"
+    t.string "ending_consonants"
+    t.string "corrected_consonant"
+    t.string "corrected_vowel"
+    t.string "corrected_single_consonant"
+    t.string "corrected_single_vowel"
+    t.string "consonant_vowel_consonant"
+    t.string "corrected_consonant_vowel_consonant"
   end
 
-  create_table "urls", force: :cascade, options: "ENGINE=InnoDB DEFAULT CHARSET=utf8" do |t|
-    t.string  "url"
-    t.boolean "is_word_parsed",  default: false
+  create_table "urls", id: :integer, options: "ENGINE=InnoDB DEFAULT CHARSET=utf8", force: :cascade do |t|
+    t.string "url"
+    t.boolean "is_word_parsed", default: false
     t.boolean "is_url_scrawled", default: false
     t.integer "processed_order", default: 0
   end
 
-  create_table "words", force: :cascade, options: "ENGINE=InnoDB DEFAULT CHARSET=utf8" do |t|
-    t.string  "content"
-    t.boolean "pronunciation_fetched",       default: false
+  create_table "words", id: :integer, options: "ENGINE=InnoDB DEFAULT CHARSET=utf8", force: :cascade do |t|
+    t.string "content"
+    t.boolean "pronunciation_fetched", default: false
     t.integer "pronunciation_fetched_times", default: 0
-    t.integer "frequency",                   default: 0
-    t.string  "pronunciation"
-    t.boolean "is_pronunciation_parsed",     default: false
-    t.string  "corrected_pronunciation"
-    t.boolean "is_pronunciation_corrected",  default: false
-    t.string  "possible_pronunciations"
-    t.string  "pronunciation_source"
+    t.integer "frequency", default: 0
+    t.string "pronunciation"
+    t.boolean "is_pronunciation_parsed", default: false
+    t.string "corrected_pronunciation"
+    t.boolean "is_pronunciation_corrected", default: false
+    t.string "possible_pronunciations"
+    t.string "pronunciation_source"
   end
 
 end
