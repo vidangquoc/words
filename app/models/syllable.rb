@@ -248,6 +248,26 @@ class << Syllable
     end
   
   end
+
+  def create_triple_syllable_list(consonant, return_list = false)
+    syllables = find_syllables('corrected_consonant_vowel_consonant', consonant)
+      
+    valid_syllables = syllables[:valid].select { |syl, count| !( (consonant == 't' && /^tʃ/ =~ syl) || (consonant == 'd' && /^dʒ/ =~ syl) ) }
+    
+    #valid_syllables = syllables[:valid]
+    
+    if return_list
+      return valid_syllables
+    else
+    
+      create_syllable_html_list(valid_syllables, 'consonant_vowel_consonant', consonant, 'corrected_consonant_vowel_consonant', consonant)
+      
+      invalid_syllables = syllables[:invalid]
+      create_syllable_html_list(invalid_syllables, 'triple_syllable/strange', consonant, 'corrected_single_vowel', consonant) if invalid_syllables.any?
+
+    end
+    
+  end
   
   def create_consonant_first_list(consonant, return_list = false)
  
