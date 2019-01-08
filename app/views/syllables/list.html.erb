@@ -1,7 +1,7 @@
 <table class='table table-bordered main-table'>
   <tbody>
     <% @syllables.each_pair do |syl, count| %>
-      <% words = Syllable.select_words(@syllable_type, syl) %>
+      <% words = Syllable.select_words(@syllable_column, syl) %>
       <% next if ! words.any? %>
       <tr class='syllable_row' id='<%= syl %>_toggler' data-syllable='<%= syl %>' >
         <td>
@@ -12,7 +12,7 @@
           </div>
           <table class='table table-bordered words-table' <%= raw (@syllable.nil? ? '' : "style='display:table'") %> >
             <tbody>
-              <%= render partial: "word", collection: words, locals: {syllable_type: @syllable_type, first_phoneme: @first_phoneme, syl: syl} %>
+              <%= render partial: "word", collection: words, locals: {syllable_type: @syllable_column, first_phoneme: @first_phoneme, syl: syl} %>
             </tbody>
           </table>
         </td>

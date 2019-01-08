@@ -9,9 +9,9 @@ class SyllablesController < ApplicationController
     @url_prefix = "/syllables/list"
     @syllable_type = params[:syllable_type]
     @first_phoneme = params[:first_phoneme]
-    @syllable_type = 'corrected_single_consonant' if @syllable_type == 'consonant_first_syllables'
-    @syllable_type = 'corrected_single_vowel' if @syllable_type == 'vowel_first_syllables'
-    @syllable_type = 'corrected_consonant_vowel_consonant' if @syllable_type == 'triple_syllables'
+    @syllable_column = 'corrected_single_consonant' if @syllable_type == 'consonant_first_syllables' 
+    @syllable_column = 'corrected_single_vowel' if @syllable_type == 'vowel_first_syllables' || @syllable_type == 'consonant_last_syllables'
+    @syllable_column = 'corrected_consonant_vowel_consonant' if @syllable_type == 'triple_syllables'
     @syllable = params[:syllable]
     
     @syllables = {}
@@ -22,12 +22,14 @@ class SyllablesController < ApplicationController
         @syllables = Syllable.create_leading_consonants_list(true)
       elsif @syllable_type == 'ending_consonants'
         @syllables = Syllable.create_ending_consonants_list(true)
-      elsif @syllable_type == 'corrected_single_consonant'
+      elsif @syllable_type == 'consonant_first_syllables'
         @syllables = Syllable.create_consonant_first_list(@first_phoneme, true)
-      elsif @syllable_type == 'corrected_single_vowel'
+      elsif @syllable_type == 'vowel_first_syllables'
         @syllables = Syllable.create_vowel_first_list(@first_phoneme, true)
-      elsif @syllable_type == 'corrected_consonant_vowel_consonant'
+      elsif @syllable_type == 'triple_syllables'
         @syllables = Syllable.create_triple_syllable_list(@first_phoneme, true)
+      else @syllable_type == 'consonant_last_syllables'
+        @syllables = Syllable.create_consonant_last_list(@first_phoneme, true)
       end
     
     else
@@ -66,7 +68,7 @@ class SyllablesController < ApplicationController
       @syllables = Syllable.create_consonant_first_list(consonant, true)
       @first_phoneme = consonant
       file_path = Rails.root.join('public', url_root, 'consonant_first_syllables', "#{consonant}.html") 
-      html = render_to_string(:template => 'syllables/list')
+      ht  ml = render_to_string(:template => 'syllables/list')
       save_file(file_path, html)
     end
     

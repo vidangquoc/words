@@ -189,9 +189,11 @@ class << Syllable
     syllable.scan(regex "#{c}#{c}+$").first
   end
   
-  def find_syllables(type, start_symbol)
+  def find_syllables(type, start_symbol, match_first = true)
     
-    sql = "SELECT #{type}, sum(words.frequency) AS count FROM syllables INNER JOIN words ON syllables.word_id = words.id WHERE #{type} like '#{start_symbol}%' GROUP BY #{type} ORDER BY count desc"
+    match = match_first ? "#{start_symbol}%" : "%#{start_symbol}"
+    
+    sql = "SELECT #{type}, sum(words.frequency) AS count FROM syllables INNER JOIN words ON syllables.word_id = words.id WHERE #{type} like '#{match}' GROUP BY #{type} ORDER BY count desc"
     
     select_valid_sylables(Hash[ActiveRecord::Base.connection.execute(sql).to_a])
     
@@ -254,8 +256,6 @@ class << Syllable
       
     valid_syllables = syllables[:valid].select { |syl, count| !( (consonant == 't' && /^tʃ/ =~ syl) || (consonant == 'd' && /^dʒ/ =~ syl) ) }
     
-    #valid_syllables = syllables[:valid]
-    
     if return_list
       return valid_syllables
     else
@@ -273,6 +273,25 @@ class << Syllable
  
     syllables = find_syllables('corrected_single_consonant', consonant)
       
+    valid_syllables = syllables[:valid].select { |syl, count| ! (  (consonant == 'd' && syl.include?('ʒ') ) || (consonant == 't' && syl.include?('ʃ') ) || syl=='d'  )}
+    
+    if return_list
+      return valid_syllables
+    else
+  
+      create_syllable_html_list(valid_syllables, 'consonant_first', consonant, 'corrected_single_consonant', consonant) if valid_syllables.any?
+      
+      invalid_syllables = syllables[:invalid].select { |syl, count| !(  (consonant == 'd' && syl.include?('ʒ') ) || (consonant == 't' && syl.include?('ʃ') )  )}
+      create_syllable_html_list(invalid_syllables, 'consonant_first/strange', consonant, 'corrected_single_consonant', consonant) if invalid_syllables.any?
+  
+    end
+  
+  end
+
+  def create_consonant_last_list(consonant, return_list = false)
+    
+    syllables = find_syllables('corrected_single_vowel', consonant, false)
+
     valid_syllables = syllables[:valid].select { |syl, count| ! (  (consonant == 'd' && syl.include?('ʒ') ) || (consonant == 't' && syl.include?('ʃ') ) || syl=='d'  )}
     
     if return_list
