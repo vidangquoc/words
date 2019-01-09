@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2019_01_04_122220) do
+ActiveRecord::Schema.define(version: 2019_01_09_070131) do
 
   create_table "excluded_syllables", id: :integer, options: "ENGINE=InnoDB DEFAULT CHARSET=utf8", force: :cascade do |t|
     t.string "syllable_type"
@@ -35,6 +35,8 @@ ActiveRecord::Schema.define(version: 2019_01_04_122220) do
     t.string "corrected_single_vowel"
     t.string "consonant_vowel_consonant"
     t.string "corrected_consonant_vowel_consonant"
+    t.string "single_consonant_last"
+    t.string "corrected_single_consonant_last"
   end
 
   create_table "urls", id: :integer, options: "ENGINE=InnoDB DEFAULT CHARSET=utf8", force: :cascade do |t|

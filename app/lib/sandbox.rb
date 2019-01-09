@@ -19,6 +19,6 @@ class << Sandbox
     #puts Syllable.standadize_syllable('ʃ(ə)nz');
     #s = Syllable.new(syllable: 'tʃuː');
     s = Syllable.new(syllable: 'ʃətʃ');
-    s.parse_syllables; puts s.attributes.slice('consonant', 'single_consonant', 'vowel', 'single_vowel', 'leading_consonants', 'ending_consonants', 'consonant_vowel_consonant')
+    s.parse_syllables; puts s.attributes.slice('consonant', 'single_consonant', 'vowel', 'single_vowel', 'leading_consonants', 'ending_consonants', 'consonant_vowel_consonant', 'single_consonant_last')
   end
 end

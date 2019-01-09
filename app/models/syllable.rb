@@ -61,10 +61,12 @@ class Syllable < ApplicationRecord
   
   def parse_syllables
     
-    consonant_syllable = Syllable.scan_consonant_first_syllabel(self.syllable)
+    consonant_syllable = Syllable.scan_consonant_first_syllable(self.syllable)
     corrected_consonant_syllable = Syllable.standadize_syllable(consonant_syllable)
     single_consonant_syllable = Syllable.scan_consonant_vowel_syllable(self.syllable)
     corrected_single_consonant_syllable = Syllable.standadize_syllable(single_consonant_syllable)
+    single_consonant_last_syllable = Syllable.scan_vowel_consonant_last_syllable(self.syllable)
+    corrected_single_consonant_last_syllable = Syllable.standadize_syllable(single_consonant_last_syllable)
     vowel_syllable = Syllable.scan_vowel_first_syllable(self.syllable)
     corrected_vowel_syllable = Syllable.standadize_syllable(vowel_syllable)
     single_vowel_syllable = Syllable.scan_vowel_consonant_syllable(self.syllable)
@@ -85,6 +87,8 @@ class Syllable < ApplicationRecord
       ending_consonants: Syllable.scan_ending_consonants(self.syllable),
       consonant_vowel_consonant: consonant_vowel_consonant_syllable,
       corrected_consonant_vowel_consonant: Syllable.standadize_syllable(corrected_consonant_vowel_consonant_syllable),
+      single_consonant_last: single_consonant_last_syllable,
+      corrected_single_consonant_last: corrected_single_consonant_last_syllable,
       is_parsed: true
     }
     
@@ -153,26 +157,27 @@ class << Syllable
  
   end
   
-  def scan_consonant_first_syllabel(syllable)
-    #syllable.scan(regex "#{c}+#{v}+").first
+  def scan_consonant_first_syllable(syllable)
     syllable.scan(regex "^#{c}+#{v}+$").first
   end
   
   def scan_vowel_first_syllable(syllable)
-    #syl = convert_groups(syllable).scan(regex "#{v}+#{c}+").first
     syl = convert_groups(syllable).scan(regex "^#{v}#{c}+$").first
     syl.nil? ? nil : revert_groups(syl)
   end
   
   def scan_vowel_consonant_syllable(syllable)
-    #syl = convert_consonant_groups(syllable).scan(regex "#{v}+#{c}").first
-    syl = convert_consonant_groups(syllable).scan(regex "^#{v}+#{c}").first
+    syl = convert_consonant_groups(syllable).scan(regex "^#{v}+#{c}$").first
     syl.nil? ? nil : revert_consonant_groups(syl)
   end
   
   def scan_consonant_vowel_syllable(syllable)
-    #syl = convert_consonant_groups(syllable).scan(regex "#{c}#{v}+").first
-    syl = convert_consonant_groups(syllable).scan(regex "#{c}#{v}+$").first
+    syl = convert_consonant_groups(syllable).scan(regex "^#{c}#{v}+$").first
+    syl.nil? ? nil : revert_consonant_groups(syl)
+  end
+  
+  def scan_vowel_consonant_last_syllable(syllable)
+    syl = convert_consonant_groups(syllable).scan(regex "#{v}+#{c}").first
     syl.nil? ? nil : revert_consonant_groups(syl)
   end
   
