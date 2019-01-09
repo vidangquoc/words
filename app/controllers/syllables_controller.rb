@@ -10,8 +10,9 @@ class SyllablesController < ApplicationController
     @syllable_type = params[:syllable_type]
     @first_phoneme = params[:first_phoneme]
     @syllable_column = 'corrected_single_consonant' if @syllable_type == 'consonant_first_syllables' 
-    @syllable_column = 'corrected_single_vowel' if @syllable_type == 'vowel_first_syllables' || @syllable_type == 'consonant_last_syllables'
+    @syllable_column = 'corrected_single_vowel' if @syllable_type == 'vowel_first_syllables'
     @syllable_column = 'corrected_consonant_vowel_consonant' if @syllable_type == 'triple_syllables'
+    @syllable_column = 'corrected_single_consonant_last' if @syllable_type == 'consonant_last_syllables'
     @syllable = params[:syllable]
     
     @syllables = {}
@@ -50,6 +51,8 @@ class SyllablesController < ApplicationController
     file_path = Rails.root.join('public', url_root, 'index.html') 
     html = render_to_string(:template => 'syllables/index')
     save_file(file_path, html)
+   
+    return;
     
     @syllable_type = 'leading_consonants'
     @syllables = Syllable.create_leading_consonants_list(true)

@@ -295,7 +295,7 @@ class << Syllable
 
   def create_consonant_last_list(consonant, return_list = false)
     
-    syllables = find_syllables('corrected_single_vowel', consonant, false)
+    syllables = find_syllables('corrected_single_consonant_last', consonant, false)
 
     valid_syllables = syllables[:valid].select { |syl, count| ! (  (consonant == 'd' && syl.include?('ʒ') ) || (consonant == 't' && syl.include?('ʃ') ) || syl=='d'  )}
     
