@@ -204,37 +204,29 @@ class << Syllable
     
   end
   
-  def create_lists(for_development = true)
-    generate_layout(for_development)
-    create_vowel_first_lists
-    create_consonant_first_lists
-    dump_leading_consonants_list
-    dump_ending_consonants_list
-    create_leading_consonants_list
-    create_ending_consonants_list
-    move_index
-  end
+  #def create_lists(for_development = true)
+  #  generate_layout(for_development)
+  #  create_vowel_first_lists
+  #  create_consonant_first_lists
+  #  dump_leading_consonants_list
+  #  dump_ending_consonants_list
+  #  create_leading_consonants_list
+  #  create_ending_consonants_list
+  #  move_index
+  #end
   
   def create_leading_consonants_list(return_list = false)
     file_path = Rails.root.join('public/pron/assets/leading_consonants.cons')
     consonant_groups = File.read( file_path ).split("\n").map(&:strip)
     consonant_groups = Hash[consonant_groups.map{|consonant_group| [consonant_group, 0]}]
-    if return_list
-      return consonant_groups 
-    else
-      create_syllable_html_list(consonant_groups, 'consonant_groups', 'leading_consonant_groups', 'leading_consonants')
-    end  
+    consonant_groups  
   end
   
   def create_ending_consonants_list(return_list = false)
     file_path = Rails.root.join('public/pron/assets/ending_consonants.cons')
     consonant_groups = File.read( file_path ).split("\n").map(&:strip)
     consonant_groups = Hash[consonant_groups.map{|consonant_group| [consonant_group, 0]}]
-    if return_list
-      return consonant_groups 
-    else
-      create_syllable_html_list(consonant_groups, 'consonant_groups','ending_consonant_groups', 'ending_consonants')
-    end
+    consonant_groups
   end
   
   def create_vowel_first_list(vowel, return_list = false)
@@ -243,17 +235,8 @@ class << Syllable
       
     valid_syllables = syllables[:valid].select { |syl, count| syl !~ /r$/ and extract_vowel(syl) == vowel }
     
-    if return_list
-      return valid_syllables
-    else
+    valid_syllables
     
-      create_syllable_html_list(valid_syllables, 'vowel_first', vowel, 'corrected_single_vowel', vowel)
-      
-      invalid_syllables = syllables[:invalid]
-      create_syllable_html_list(invalid_syllables, 'vowel_first/strange', vowel, 'corrected_single_vowel', vowel) if invalid_syllables.any?
-
-    end
-  
   end
 
   def create_triple_syllable_list(consonant, return_list = false)
@@ -261,17 +244,7 @@ class << Syllable
       
     valid_syllables = syllables[:valid].select { |syl, count| !( (consonant == 't' && /^tʃ/ =~ syl) || (consonant == 'd' && /^dʒ/ =~ syl) ) }
     
-    if return_list
-      return valid_syllables
-    else
-    
-      create_syllable_html_list(valid_syllables, 'consonant_vowel_consonant', consonant, 'corrected_consonant_vowel_consonant', consonant)
-      
-      invalid_syllables = syllables[:invalid]
-      create_syllable_html_list(invalid_syllables, 'triple_syllable/strange', consonant, 'corrected_single_vowel', consonant) if invalid_syllables.any?
-
-    end
-    
+    return valid_syllables
   end
   
   def create_consonant_first_list(consonant, return_list = false)
@@ -280,17 +253,7 @@ class << Syllable
       
     valid_syllables = syllables[:valid].select { |syl, count| ! (  (consonant == 'd' && syl.include?('ʒ') ) || (consonant == 't' && syl.include?('ʃ') ) || syl=='d'  )}
     
-    if return_list
-      return valid_syllables
-    else
-  
-      create_syllable_html_list(valid_syllables, 'consonant_first', consonant, 'corrected_single_consonant', consonant) if valid_syllables.any?
-      
-      invalid_syllables = syllables[:invalid].select { |syl, count| !(  (consonant == 'd' && syl.include?('ʒ') ) || (consonant == 't' && syl.include?('ʃ') )  )}
-      create_syllable_html_list(invalid_syllables, 'consonant_first/strange', consonant, 'corrected_single_consonant', consonant) if invalid_syllables.any?
-  
-    end
-  
+    return valid_syllables
   end
 
   def create_consonant_last_list(consonant, return_list = false)
@@ -299,16 +262,7 @@ class << Syllable
 
     valid_syllables = syllables[:valid].select { |syl, count| ! (  (consonant == 'd' && syl.include?('ʒ') ) || (consonant == 't' && syl.include?('ʃ') ) || syl=='d'  )}
     
-    if return_list
-      return valid_syllables
-    else
-  
-      create_syllable_html_list(valid_syllables, 'consonant_first', consonant, 'corrected_single_consonant', consonant) if valid_syllables.any?
-      
-      invalid_syllables = syllables[:invalid].select { |syl, count| !(  (consonant == 'd' && syl.include?('ʒ') ) || (consonant == 't' && syl.include?('ʃ') )  )}
-      create_syllable_html_list(invalid_syllables, 'consonant_first/strange', consonant, 'corrected_single_consonant', consonant) if invalid_syllables.any?
-  
-    end
+    valid_syllables
   
   end
   

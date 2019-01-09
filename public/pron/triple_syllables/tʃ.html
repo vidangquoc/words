@@ -1,0 +1,3241 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    
+    <link rel="stylesheet" type="text/css" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="/pron/assets/css/style.css" >
+    <script src="https://code.jquery.com/jquery-2.2.4.min.js" integrity="sha256-BbhdlvQf/xTY9gja0Dq3HiwQF8LaCRTXxZKRutelT44=" crossorigin="anonymous"></script>
+    <script type='text/javascript' src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+    <script type='text/javascript' src="/pron/assets/javascripts/soundmanager2.js"></script>
+    <script type='text/javascript' src="/pron/assets/javascripts/js.storage.min.js"></script>
+    <script type='text/javascript' src="/pron/assets/javascripts/script.js"></script>
+    <script type='text/javascript' src="/pron/assets/javascripts/state.js"></script>
+    
+  </head>
+  <body data-environment="production">
+  
+    <div style='position: absolute; top: 0; left: 0' id='panel'></div>
+    
+    <!-- Fixed navbar -->
+    <nav class="navbar navbar-default navbar-fixed-top">
+      <div class="container-fluid">
+        <!-- Brand and toggle get grouped for better mobile display -->
+        <div class="navbar-header">
+          <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1" aria-expanded="false">
+            <span class="sr-only">Toggle navigation</span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+          </button>
+          <a class="navbar-brand" href="#">Encake</a>
+        </div>
+        <!-- Collect the nav links, forms, and other content for toggling -->
+        <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
+          <ul class="nav navbar-nav">
+            <li class="dropdown">
+              <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Consonant First Syllables <span class="caret"></span></a>
+              <ul class="dropdown-menu">
+                <li class='consonant_first_menu_item' ><a href="/pron/consonant_first_syllables/d.html" >d</a></li>
+                <li class='consonant_first_menu_item' ><a href="/pron/consonant_first_syllables/t.html" >t</a></li>
+                <li class='consonant_first_menu_item' ><a href="/pron/consonant_first_syllables/v.html" >v</a></li>
+                <li class='consonant_first_menu_item' ><a href="/pron/consonant_first_syllables/f.html" >f</a></li>
+                <li class='consonant_first_menu_item' ><a href="/pron/consonant_first_syllables/b.html" >b</a></li>
+                <li class='consonant_first_menu_item' ><a href="/pron/consonant_first_syllables/p.html" >p</a></li>
+                <li class='consonant_first_menu_item' ><a href="/pron/consonant_first_syllables/g.html" >g</a></li>
+                <li class='consonant_first_menu_item' ><a href="/pron/consonant_first_syllables/k.html" >k</a></li>
+                <li class='consonant_first_menu_item' ><a href="/pron/consonant_first_syllables/θ.html" >θ</a></li>
+                <li class='consonant_first_menu_item' ><a href="/pron/consonant_first_syllables/ð.html" >ð</a></li>
+                <li class='consonant_first_menu_item' ><a href="/pron/consonant_first_syllables/s.html" >s</a></li>
+                <li class='consonant_first_menu_item' ><a href="/pron/consonant_first_syllables/z.html" >z</a></li>
+                <li class='consonant_first_menu_item' ><a href="/pron/consonant_first_syllables/ʃ.html" >ʃ</a></li>
+                <li class='consonant_first_menu_item' ><a href="/pron/consonant_first_syllables/ʒ.html" >ʒ</a></li>
+                <li class='consonant_first_menu_item' ><a href="/pron/consonant_first_syllables/tʃ.html" >tʃ</a></li>
+                <li class='consonant_first_menu_item' ><a href="/pron/consonant_first_syllables/dʒ.html" >dʒ</a></li>
+                <li class='consonant_first_menu_item' ><a href="/pron/consonant_first_syllables/h.html" >h</a></li>
+                <li class='consonant_first_menu_item' ><a href="/pron/consonant_first_syllables/r.html" >r</a></li>
+                <li class='consonant_first_menu_item' ><a href="/pron/consonant_first_syllables/j.html" >j</a></li>
+                <li class='consonant_first_menu_item' ><a href="/pron/consonant_first_syllables/m.html" >m</a></li>
+                <li class='consonant_first_menu_item' ><a href="/pron/consonant_first_syllables/n.html" >n</a></li>
+                <li class='consonant_first_menu_item' ><a href="/pron/consonant_first_syllables/l.html" >l</a></li>
+                <li class='consonant_first_menu_item' ><a href="/pron/consonant_first_syllables/w.html" >w</a></li>
+              </ul>
+            </li>
+            <li class="dropdown">
+              <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Vowel First Syllables <span class="caret"></span></a>
+              <ul class="dropdown-menu">
+                <li class='vowel_first_menu_item' ><a href="/pron/vowel_first_syllables/iː.html" >iː</a></li>
+                <li class='vowel_first_menu_item' ><a href="/pron/vowel_first_syllables/e.html" >e</a></li>
+                <li class='vowel_first_menu_item' ><a href="/pron/vowel_first_syllables/æ.html" >æ</a></li>
+                <li class='vowel_first_menu_item' ><a href="/pron/vowel_first_syllables/ɪ.html" >ɪ</a></li>
+                <li class='vowel_first_menu_item' ><a href="/pron/vowel_first_syllables/ə.html" >ə</a></li>
+                <li class='vowel_first_menu_item' ><a href="/pron/vowel_first_syllables/ʌ.html" >ʌ</a></li>
+                <li class='vowel_first_menu_item' ><a href="/pron/vowel_first_syllables/ʊ.html" >ʊ</a></li>
+                <li class='vowel_first_menu_item' ><a href="/pron/vowel_first_syllables/ɜː.html" >ɜː</a></li>
+                <li class='vowel_first_menu_item' ><a href="/pron/vowel_first_syllables/ɑː.html" >ɑː</a></li>
+                <li class='vowel_first_menu_item' ><a href="/pron/vowel_first_syllables/uː.html" >uː</a></li>
+                <li class='vowel_first_menu_item' ><a href="/pron/vowel_first_syllables/ɔː.html" >ɔː</a></li>
+                <li class='vowel_first_menu_item' ><a href="/pron/vowel_first_syllables/ɒ.html" >ɒ</a></li>
+                <li class='vowel_first_menu_item' ><a href="/pron/vowel_first_syllables/ɪə.html" >ɪə</a></li>
+                <li class='vowel_first_menu_item' ><a href="/pron/vowel_first_syllables/eɪ.html" >eɪ</a></li>
+                <li class='vowel_first_menu_item' ><a href="/pron/vowel_first_syllables/ʊə.html" >ʊə</a></li>
+                <li class='vowel_first_menu_item' ><a href="/pron/vowel_first_syllables/ɔɪ.html" >ɔɪ</a></li>
+                <li class='vowel_first_menu_item' ><a href="/pron/vowel_first_syllables/əʊ.html" >əʊ</a></li>
+                <li class='vowel_first_menu_item' ><a href="/pron/vowel_first_syllables/eə.html" >eə</a></li>
+                <li class='vowel_first_menu_item' ><a href="/pron/vowel_first_syllables/aɪ.html" >aɪ</a></li>
+                <li class='vowel_first_menu_item' ><a href="/pron/vowel_first_syllables/aʊ.html" >aʊ</a></li>
+              </ul>
+            </li>
+            <li class="dropdown">
+              <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Triple Syllables <span class="caret"></span></a>
+              <ul class="dropdown-menu">
+                <li class='triple_menu_item' ><a href="/pron/triple_syllables/d.html" >d</a></li>
+                <li class='triple_menu_item' ><a href="/pron/triple_syllables/t.html" >t</a></li>
+                <li class='triple_menu_item' ><a href="/pron/triple_syllables/v.html" >v</a></li>
+                <li class='triple_menu_item' ><a href="/pron/triple_syllables/f.html" >f</a></li>
+                <li class='triple_menu_item' ><a href="/pron/triple_syllables/b.html" >b</a></li>
+                <li class='triple_menu_item' ><a href="/pron/triple_syllables/p.html" >p</a></li>
+                <li class='triple_menu_item' ><a href="/pron/triple_syllables/g.html" >g</a></li>
+                <li class='triple_menu_item' ><a href="/pron/triple_syllables/k.html" >k</a></li>
+                <li class='triple_menu_item' ><a href="/pron/triple_syllables/θ.html" >θ</a></li>
+                <li class='triple_menu_item' ><a href="/pron/triple_syllables/ð.html" >ð</a></li>
+                <li class='triple_menu_item' ><a href="/pron/triple_syllables/s.html" >s</a></li>
+                <li class='triple_menu_item' ><a href="/pron/triple_syllables/z.html" >z</a></li>
+                <li class='triple_menu_item' ><a href="/pron/triple_syllables/ʃ.html" >ʃ</a></li>
+                <li class='triple_menu_item' ><a href="/pron/triple_syllables/ʒ.html" >ʒ</a></li>
+                <li class='triple_menu_item' ><a href="/pron/triple_syllables/tʃ.html" >tʃ</a></li>
+                <li class='triple_menu_item' ><a href="/pron/triple_syllables/dʒ.html" >dʒ</a></li>
+                <li class='triple_menu_item' ><a href="/pron/triple_syllables/h.html" >h</a></li>
+                <li class='triple_menu_item' ><a href="/pron/triple_syllables/r.html" >r</a></li>
+                <li class='triple_menu_item' ><a href="/pron/triple_syllables/j.html" >j</a></li>
+                <li class='triple_menu_item' ><a href="/pron/triple_syllables/m.html" >m</a></li>
+                <li class='triple_menu_item' ><a href="/pron/triple_syllables/n.html" >n</a></li>
+                <li class='triple_menu_item' ><a href="/pron/triple_syllables/l.html" >l</a></li>
+                <li class='triple_menu_item' ><a href="/pron/triple_syllables/w.html" >w</a></li>
+              </ul>
+            </li>
+            <li class="dropdown">
+              <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Consonant Last Syllables<span class="caret"></span></a>
+              <ul class="dropdown-menu">
+                <li class='triple_menu_item' ><a href="/pron/consonant_last_syllables/d.html" >d</a></li>
+                <li class='triple_menu_item' ><a href="/pron/consonant_last_syllables/t.html" >t</a></li>
+                <li class='triple_menu_item' ><a href="/pron/consonant_last_syllables/v.html" >v</a></li>
+                <li class='triple_menu_item' ><a href="/pron/consonant_last_syllables/f.html" >f</a></li>
+                <li class='triple_menu_item' ><a href="/pron/consonant_last_syllables/b.html" >b</a></li>
+                <li class='triple_menu_item' ><a href="/pron/consonant_last_syllables/p.html" >p</a></li>
+                <li class='triple_menu_item' ><a href="/pron/consonant_last_syllables/g.html" >g</a></li>
+                <li class='triple_menu_item' ><a href="/pron/consonant_last_syllables/k.html" >k</a></li>
+                <li class='triple_menu_item' ><a href="/pron/consonant_last_syllables/θ.html" >θ</a></li>
+                <li class='triple_menu_item' ><a href="/pron/consonant_last_syllables/ð.html" >ð</a></li>
+                <li class='triple_menu_item' ><a href="/pron/consonant_last_syllables/s.html" >s</a></li>
+                <li class='triple_menu_item' ><a href="/pron/consonant_last_syllables/z.html" >z</a></li>
+                <li class='triple_menu_item' ><a href="/pron/consonant_last_syllables/ʃ.html" >ʃ</a></li>
+                <li class='triple_menu_item' ><a href="/pron/consonant_last_syllables/ʒ.html" >ʒ</a></li>
+                <li class='triple_menu_item' ><a href="/pron/consonant_last_syllables/tʃ.html" >tʃ</a></li>
+                <li class='triple_menu_item' ><a href="/pron/consonant_last_syllables/dʒ.html" >dʒ</a></li>
+                <li class='triple_menu_item' ><a href="/pron/consonant_last_syllables/h.html" >h</a></li>
+                <li class='triple_menu_item' ><a href="/pron/consonant_last_syllables/r.html" >r</a></li>
+                <li class='triple_menu_item' ><a href="/pron/consonant_last_syllables/j.html" >j</a></li>
+                <li class='triple_menu_item' ><a href="/pron/consonant_last_syllables/m.html" >m</a></li>
+                <li class='triple_menu_item' ><a href="/pron/consonant_last_syllables/n.html" >n</a></li>
+                <li class='triple_menu_item' ><a href="/pron/consonant_last_syllables/l.html" >l</a></li>
+                <li class='triple_menu_item' ><a href="/pron/consonant_last_syllables/w.html" >w</a></li>
+              </ul>
+            </li>
+            <li><a href="/pron/leading_consonants.html" >Leading Consonant Groups</a></li>
+            <li><a href="/pron/ending_consonants.html" >Ending Consonant Groups</a></li>
+          </ul>
+        </div><!-- /.navbar-collapse -->
+      </div><!-- /.container-fluid -->
+    </nav>
+    
+    <!-- Content -->
+    <div class="container-fluid">
+        <div class="row">
+          <div class="col-md-12">
+            <table class='table table-bordered main-table'>
+  <tbody>
+      <tr class='syllable_row' id='tʃaɪz_toggler' data-syllable='tʃaɪz' >
+        <td>
+          <div class='well'>
+            tʃaɪz <a href='#'><span class="caret"></span></a>
+            <a class='for_development' href = '/syllables/list//tʃ/tʃaɪz.html' target='_blank' >Solo</a>
+          </div>
+          <table class='table table-bordered words-table'  >
+            <tbody>
+              <tr class='word_row' >
+  <td>franchise</td>
+  <td>ˈfræn.tʃaɪz</td>
+  <td style='width: 2em;' >
+    <a class="play-sound" data-word='franchise' id='play_sound_franchise'><i class='glyphicon glyphicon-play-circle'></i></a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="exclude" data-word='franchise' data-syllable-type='corrected_consonant_vowel_consonant' data-syllable='tʃaɪz' data-first-phoneme='tʃ' >Exclude</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='franchise' data-source='macmillan' >MSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='franchise' data-source='google' >GSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='franchise' data-source='google_tts' >GTTSSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="https://www.google.com/search?q=define franchise" target='blank' >Google</a>
+  </td>
+  <td class='for_development' style='width: 3em; display: none;' >
+    <a href="https://www.google.com/search?safe=active&tbm=isch&q=franchise" target='blank' >Image</a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="http://showmeword.com/definition/english_word/franchise" target='blank' >SMW</a>
+  </td>
+</tr>
+
+            </tbody>
+          </table>
+        </td>
+      </tr>
+      <tr class='syllable_row' id='tʃuːz_toggler' data-syllable='tʃuːz' >
+        <td>
+          <div class='well'>
+            tʃuːz <a href='#'><span class="caret"></span></a>
+            <a class='for_development' href = '/syllables/list//tʃ/tʃuːz.html' target='_blank' >Solo</a>
+          </div>
+          <table class='table table-bordered words-table'  >
+            <tbody>
+              <tr class='word_row' >
+  <td>choose</td>
+  <td>tʃuːz</td>
+  <td style='width: 2em;' >
+    <a class="play-sound" data-word='choose' id='play_sound_choose'><i class='glyphicon glyphicon-play-circle'></i></a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="exclude" data-word='choose' data-syllable-type='corrected_consonant_vowel_consonant' data-syllable='tʃuːz' data-first-phoneme='tʃ' >Exclude</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='choose' data-source='macmillan' >MSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='choose' data-source='google' >GSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='choose' data-source='google_tts' >GTTSSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="https://www.google.com/search?q=define choose" target='blank' >Google</a>
+  </td>
+  <td class='for_development' style='width: 3em; display: none;' >
+    <a href="https://www.google.com/search?safe=active&tbm=isch&q=choose" target='blank' >Image</a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="http://showmeword.com/definition/english_word/choose" target='blank' >SMW</a>
+  </td>
+</tr>
+
+            </tbody>
+          </table>
+        </td>
+      </tr>
+      <tr class='syllable_row' id='tʃeɪn_toggler' data-syllable='tʃeɪn' >
+        <td>
+          <div class='well'>
+            tʃeɪn <a href='#'><span class="caret"></span></a>
+            <a class='for_development' href = '/syllables/list//tʃ/tʃeɪn.html' target='_blank' >Solo</a>
+          </div>
+          <table class='table table-bordered words-table'  >
+            <tbody>
+              <tr class='word_row' >
+  <td>change</td>
+  <td>tʃeɪndʒ</td>
+  <td style='width: 2em;' >
+    <a class="play-sound" data-word='change' id='play_sound_change'><i class='glyphicon glyphicon-play-circle'></i></a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="exclude" data-word='change' data-syllable-type='corrected_consonant_vowel_consonant' data-syllable='tʃeɪn' data-first-phoneme='tʃ' >Exclude</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='change' data-source='macmillan' >MSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='change' data-source='google' >GSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='change' data-source='google_tts' >GTTSSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="https://www.google.com/search?q=define change" target='blank' >Google</a>
+  </td>
+  <td class='for_development' style='width: 3em; display: none;' >
+    <a href="https://www.google.com/search?safe=active&tbm=isch&q=change" target='blank' >Image</a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="http://showmeword.com/definition/english_word/change" target='blank' >SMW</a>
+  </td>
+</tr>
+<tr class='word_row' >
+  <td>changing</td>
+  <td>ˈtʃeɪn.dʒɪŋ</td>
+  <td style='width: 2em;' >
+    <a class="play-sound" data-word='changing' id='play_sound_changing'><i class='glyphicon glyphicon-play-circle'></i></a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="exclude" data-word='changing' data-syllable-type='corrected_consonant_vowel_consonant' data-syllable='tʃeɪn' data-first-phoneme='tʃ' >Exclude</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='changing' data-source='macmillan' >MSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='changing' data-source='google' >GSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='changing' data-source='google_tts' >GTTSSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="https://www.google.com/search?q=define changing" target='blank' >Google</a>
+  </td>
+  <td class='for_development' style='width: 3em; display: none;' >
+    <a href="https://www.google.com/search?safe=active&tbm=isch&q=changing" target='blank' >Image</a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="http://showmeword.com/definition/english_word/changing" target='blank' >SMW</a>
+  </td>
+</tr>
+<tr class='word_row' >
+  <td>changed</td>
+  <td>tʃeɪndʒd</td>
+  <td style='width: 2em;' >
+    <a class="play-sound" data-word='changed' id='play_sound_changed'><i class='glyphicon glyphicon-play-circle'></i></a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="exclude" data-word='changed' data-syllable-type='corrected_consonant_vowel_consonant' data-syllable='tʃeɪn' data-first-phoneme='tʃ' >Exclude</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='changed' data-source='macmillan' >MSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='changed' data-source='google' >GSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='changed' data-source='google_tts' >GTTSSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="https://www.google.com/search?q=define changed" target='blank' >Google</a>
+  </td>
+  <td class='for_development' style='width: 3em; display: none;' >
+    <a href="https://www.google.com/search?safe=active&tbm=isch&q=changed" target='blank' >Image</a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="http://showmeword.com/definition/english_word/changed" target='blank' >SMW</a>
+  </td>
+</tr>
+<tr class='word_row' >
+  <td>chain</td>
+  <td>tʃeɪn</td>
+  <td style='width: 2em;' >
+    <a class="play-sound" data-word='chain' id='play_sound_chain'><i class='glyphicon glyphicon-play-circle'></i></a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="exclude" data-word='chain' data-syllable-type='corrected_consonant_vowel_consonant' data-syllable='tʃeɪn' data-first-phoneme='tʃ' >Exclude</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='chain' data-source='macmillan' >MSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='chain' data-source='google' >GSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='chain' data-source='google_tts' >GTTSSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="https://www.google.com/search?q=define chain" target='blank' >Google</a>
+  </td>
+  <td class='for_development' style='width: 3em; display: none;' >
+    <a href="https://www.google.com/search?safe=active&tbm=isch&q=chain" target='blank' >Image</a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="http://showmeword.com/definition/english_word/chain" target='blank' >SMW</a>
+  </td>
+</tr>
+
+            </tbody>
+          </table>
+        </td>
+      </tr>
+      <tr class='syllable_row' id='tʃek_toggler' data-syllable='tʃek' >
+        <td>
+          <div class='well'>
+            tʃek <a href='#'><span class="caret"></span></a>
+            <a class='for_development' href = '/syllables/list//tʃ/tʃek.html' target='_blank' >Solo</a>
+          </div>
+          <table class='table table-bordered words-table'  >
+            <tbody>
+              <tr class='word_row' >
+  <td>check</td>
+  <td>tʃek</td>
+  <td style='width: 2em;' >
+    <a class="play-sound" data-word='check' id='play_sound_check'><i class='glyphicon glyphicon-play-circle'></i></a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="exclude" data-word='check' data-syllable-type='corrected_consonant_vowel_consonant' data-syllable='tʃek' data-first-phoneme='tʃ' >Exclude</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='check' data-source='macmillan' >MSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='check' data-source='google' >GSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='check' data-source='google_tts' >GTTSSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="https://www.google.com/search?q=define check" target='blank' >Google</a>
+  </td>
+  <td class='for_development' style='width: 3em; display: none;' >
+    <a href="https://www.google.com/search?safe=active&tbm=isch&q=check" target='blank' >Image</a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="http://showmeword.com/definition/english_word/check" target='blank' >SMW</a>
+  </td>
+</tr>
+<tr class='word_row' >
+  <td>paycheck</td>
+  <td>ˈpeɪ.tʃek</td>
+  <td style='width: 2em;' >
+    <a class="play-sound" data-word='paycheck' id='play_sound_paycheck'><i class='glyphicon glyphicon-play-circle'></i></a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="exclude" data-word='paycheck' data-syllable-type='corrected_consonant_vowel_consonant' data-syllable='tʃek' data-first-phoneme='tʃ' >Exclude</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='paycheck' data-source='macmillan' >MSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='paycheck' data-source='google' >GSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='paycheck' data-source='google_tts' >GTTSSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="https://www.google.com/search?q=define paycheck" target='blank' >Google</a>
+  </td>
+  <td class='for_development' style='width: 3em; display: none;' >
+    <a href="https://www.google.com/search?safe=active&tbm=isch&q=paycheck" target='blank' >Image</a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="http://showmeword.com/definition/english_word/paycheck" target='blank' >SMW</a>
+  </td>
+</tr>
+<tr class='word_row' >
+  <td>checked</td>
+  <td>tʃekt</td>
+  <td style='width: 2em;' >
+    <a class="play-sound" data-word='checked' id='play_sound_checked'><i class='glyphicon glyphicon-play-circle'></i></a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="exclude" data-word='checked' data-syllable-type='corrected_consonant_vowel_consonant' data-syllable='tʃek' data-first-phoneme='tʃ' >Exclude</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='checked' data-source='macmillan' >MSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='checked' data-source='google' >GSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='checked' data-source='google_tts' >GTTSSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="https://www.google.com/search?q=define checked" target='blank' >Google</a>
+  </td>
+  <td class='for_development' style='width: 3em; display: none;' >
+    <a href="https://www.google.com/search?safe=active&tbm=isch&q=checked" target='blank' >Image</a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="http://showmeword.com/definition/english_word/checked" target='blank' >SMW</a>
+  </td>
+</tr>
+<tr class='word_row' >
+  <td>fact-checking</td>
+  <td>ˈfæktˌtʃek.ɪŋ</td>
+  <td style='width: 2em;' >
+    <a class="play-sound" data-word='fact-checking' id='play_sound_fact-checking'><i class='glyphicon glyphicon-play-circle'></i></a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="exclude" data-word='fact-checking' data-syllable-type='corrected_consonant_vowel_consonant' data-syllable='tʃek' data-first-phoneme='tʃ' >Exclude</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='fact-checking' data-source='macmillan' >MSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='fact-checking' data-source='google' >GSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='fact-checking' data-source='google_tts' >GTTSSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="https://www.google.com/search?q=define fact-checking" target='blank' >Google</a>
+  </td>
+  <td class='for_development' style='width: 3em; display: none;' >
+    <a href="https://www.google.com/search?safe=active&tbm=isch&q=fact-checking" target='blank' >Image</a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="http://showmeword.com/definition/english_word/fact-checking" target='blank' >SMW</a>
+  </td>
+</tr>
+
+            </tbody>
+          </table>
+        </td>
+      </tr>
+      <tr class='syllable_row' id='tʃæl_toggler' data-syllable='tʃæl' >
+        <td>
+          <div class='well'>
+            tʃæl <a href='#'><span class="caret"></span></a>
+            <a class='for_development' href = '/syllables/list//tʃ/tʃæl.html' target='_blank' >Solo</a>
+          </div>
+          <table class='table table-bordered words-table'  >
+            <tbody>
+              <tr class='word_row' >
+  <td>challenging</td>
+  <td>ˈtʃæl.ɪn.dʒɪŋ</td>
+  <td style='width: 2em;' >
+    <a class="play-sound" data-word='challenging' id='play_sound_challenging'><i class='glyphicon glyphicon-play-circle'></i></a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="exclude" data-word='challenging' data-syllable-type='corrected_consonant_vowel_consonant' data-syllable='tʃæl' data-first-phoneme='tʃ' >Exclude</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='challenging' data-source='macmillan' >MSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='challenging' data-source='google' >GSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='challenging' data-source='google_tts' >GTTSSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="https://www.google.com/search?q=define challenging" target='blank' >Google</a>
+  </td>
+  <td class='for_development' style='width: 3em; display: none;' >
+    <a href="https://www.google.com/search?safe=active&tbm=isch&q=challenging" target='blank' >Image</a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="http://showmeword.com/definition/english_word/challenging" target='blank' >SMW</a>
+  </td>
+</tr>
+<tr class='word_row' >
+  <td>challenge</td>
+  <td>ˈtʃæl.ɪndʒ</td>
+  <td style='width: 2em;' >
+    <a class="play-sound" data-word='challenge' id='play_sound_challenge'><i class='glyphicon glyphicon-play-circle'></i></a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="exclude" data-word='challenge' data-syllable-type='corrected_consonant_vowel_consonant' data-syllable='tʃæl' data-first-phoneme='tʃ' >Exclude</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='challenge' data-source='macmillan' >MSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='challenge' data-source='google' >GSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='challenge' data-source='google_tts' >GTTSSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="https://www.google.com/search?q=define challenge" target='blank' >Google</a>
+  </td>
+  <td class='for_development' style='width: 3em; display: none;' >
+    <a href="https://www.google.com/search?safe=active&tbm=isch&q=challenge" target='blank' >Image</a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="http://showmeword.com/definition/english_word/challenge" target='blank' >SMW</a>
+  </td>
+</tr>
+
+            </tbody>
+          </table>
+        </td>
+      </tr>
+      <tr class='syllable_row' id='tʃən_toggler' data-syllable='tʃən' >
+        <td>
+          <div class='well'>
+            tʃən <a href='#'><span class="caret"></span></a>
+            <a class='for_development' href = '/syllables/list//tʃ/tʃən.html' target='_blank' >Solo</a>
+          </div>
+          <table class='table table-bordered words-table'  >
+            <tbody>
+              <tr class='word_row' >
+  <td>question</td>
+  <td>ˈkwes.tʃən</td>
+  <td style='width: 2em;' >
+    <a class="play-sound" data-word='question' id='play_sound_question'><i class='glyphicon glyphicon-play-circle'></i></a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="exclude" data-word='question' data-syllable-type='corrected_consonant_vowel_consonant' data-syllable='tʃən' data-first-phoneme='tʃ' >Exclude</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='question' data-source='macmillan' >MSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='question' data-source='google' >GSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='question' data-source='google_tts' >GTTSSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="https://www.google.com/search?q=define question" target='blank' >Google</a>
+  </td>
+  <td class='for_development' style='width: 3em; display: none;' >
+    <a href="https://www.google.com/search?safe=active&tbm=isch&q=question" target='blank' >Image</a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="http://showmeword.com/definition/english_word/question" target='blank' >SMW</a>
+  </td>
+</tr>
+<tr class='word_row' >
+  <td>unfortunately</td>
+  <td>ʌnˈfɔː.tʃ(ə)n.ət.lɪ</td>
+  <td style='width: 2em;' >
+    <a class="play-sound" data-word='unfortunately' id='play_sound_unfortunately'><i class='glyphicon glyphicon-play-circle'></i></a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="exclude" data-word='unfortunately' data-syllable-type='corrected_consonant_vowel_consonant' data-syllable='tʃən' data-first-phoneme='tʃ' >Exclude</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='unfortunately' data-source='macmillan' >MSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='unfortunately' data-source='google' >GSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='unfortunately' data-source='google_tts' >GTTSSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="https://www.google.com/search?q=define unfortunately" target='blank' >Google</a>
+  </td>
+  <td class='for_development' style='width: 3em; display: none;' >
+    <a href="https://www.google.com/search?safe=active&tbm=isch&q=unfortunately" target='blank' >Image</a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="http://showmeword.com/definition/english_word/unfortunately" target='blank' >SMW</a>
+  </td>
+</tr>
+<tr class='word_row' >
+  <td>fortunately</td>
+  <td>ˈfɔː.tʃ(ə)n.ət.lɪ</td>
+  <td style='width: 2em;' >
+    <a class="play-sound" data-word='fortunately' id='play_sound_fortunately'><i class='glyphicon glyphicon-play-circle'></i></a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="exclude" data-word='fortunately' data-syllable-type='corrected_consonant_vowel_consonant' data-syllable='tʃən' data-first-phoneme='tʃ' >Exclude</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='fortunately' data-source='macmillan' >MSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='fortunately' data-source='google' >GSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='fortunately' data-source='google_tts' >GTTSSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="https://www.google.com/search?q=define fortunately" target='blank' >Google</a>
+  </td>
+  <td class='for_development' style='width: 3em; display: none;' >
+    <a href="https://www.google.com/search?safe=active&tbm=isch&q=fortunately" target='blank' >Image</a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="http://showmeword.com/definition/english_word/fortunately" target='blank' >SMW</a>
+  </td>
+</tr>
+<tr class='word_row' >
+  <td>fortunate</td>
+  <td>ˈfɔː.tʃ(ə)n.ət</td>
+  <td style='width: 2em;' >
+    <a class="play-sound" data-word='fortunate' id='play_sound_fortunate'><i class='glyphicon glyphicon-play-circle'></i></a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="exclude" data-word='fortunate' data-syllable-type='corrected_consonant_vowel_consonant' data-syllable='tʃən' data-first-phoneme='tʃ' >Exclude</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='fortunate' data-source='macmillan' >MSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='fortunate' data-source='google' >GSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='fortunate' data-source='google_tts' >GTTSSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="https://www.google.com/search?q=define fortunate" target='blank' >Google</a>
+  </td>
+  <td class='for_development' style='width: 3em; display: none;' >
+    <a href="https://www.google.com/search?safe=active&tbm=isch&q=fortunate" target='blank' >Image</a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="http://showmeword.com/definition/english_word/fortunate" target='blank' >SMW</a>
+  </td>
+</tr>
+<tr class='word_row' >
+  <td>digestion</td>
+  <td>daɪˈdʒes.tʃ(ə)n</td>
+  <td style='width: 2em;' >
+    <a class="play-sound" data-word='digestion' id='play_sound_digestion'><i class='glyphicon glyphicon-play-circle'></i></a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="exclude" data-word='digestion' data-syllable-type='corrected_consonant_vowel_consonant' data-syllable='tʃən' data-first-phoneme='tʃ' >Exclude</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='digestion' data-source='macmillan' >MSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='digestion' data-source='google' >GSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='digestion' data-source='google_tts' >GTTSSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="https://www.google.com/search?q=define digestion" target='blank' >Google</a>
+  </td>
+  <td class='for_development' style='width: 3em; display: none;' >
+    <a href="https://www.google.com/search?safe=active&tbm=isch&q=digestion" target='blank' >Image</a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="http://showmeword.com/definition/english_word/digestion" target='blank' >SMW</a>
+  </td>
+</tr>
+<tr class='word_row' >
+  <td>indigestion</td>
+  <td>ˌɪn.dɪˈdʒes.tʃ(ə)n</td>
+  <td style='width: 2em;' >
+    <a class="play-sound" data-word='indigestion' id='play_sound_indigestion'><i class='glyphicon glyphicon-play-circle'></i></a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="exclude" data-word='indigestion' data-syllable-type='corrected_consonant_vowel_consonant' data-syllable='tʃən' data-first-phoneme='tʃ' >Exclude</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='indigestion' data-source='macmillan' >MSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='indigestion' data-source='google' >GSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='indigestion' data-source='google_tts' >GTTSSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="https://www.google.com/search?q=define indigestion" target='blank' >Google</a>
+  </td>
+  <td class='for_development' style='width: 3em; display: none;' >
+    <a href="https://www.google.com/search?safe=active&tbm=isch&q=indigestion" target='blank' >Image</a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="http://showmeword.com/definition/english_word/indigestion" target='blank' >SMW</a>
+  </td>
+</tr>
+
+            </tbody>
+          </table>
+        </td>
+      </tr>
+      <tr class='syllable_row' id='tʃɪl_toggler' data-syllable='tʃɪl' >
+        <td>
+          <div class='well'>
+            tʃɪl <a href='#'><span class="caret"></span></a>
+            <a class='for_development' href = '/syllables/list//tʃ/tʃɪl.html' target='_blank' >Solo</a>
+          </div>
+          <table class='table table-bordered words-table'  >
+            <tbody>
+              <tr class='word_row' >
+  <td>children</td>
+  <td>ˈtʃɪl.drən</td>
+  <td style='width: 2em;' >
+    <a class="play-sound" data-word='children' id='play_sound_children'><i class='glyphicon glyphicon-play-circle'></i></a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="exclude" data-word='children' data-syllable-type='corrected_consonant_vowel_consonant' data-syllable='tʃɪl' data-first-phoneme='tʃ' >Exclude</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='children' data-source='macmillan' >MSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='children' data-source='google' >GSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='children' data-source='google_tts' >GTTSSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="https://www.google.com/search?q=define children" target='blank' >Google</a>
+  </td>
+  <td class='for_development' style='width: 3em; display: none;' >
+    <a href="https://www.google.com/search?safe=active&tbm=isch&q=children" target='blank' >Image</a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="http://showmeword.com/definition/english_word/children" target='blank' >SMW</a>
+  </td>
+</tr>
+<tr class='word_row' >
+  <td>chilled</td>
+  <td>tʃɪld</td>
+  <td style='width: 2em;' >
+    <a class="play-sound" data-word='chilled' id='play_sound_chilled'><i class='glyphicon glyphicon-play-circle'></i></a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="exclude" data-word='chilled' data-syllable-type='corrected_consonant_vowel_consonant' data-syllable='tʃɪl' data-first-phoneme='tʃ' >Exclude</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='chilled' data-source='macmillan' >MSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='chilled' data-source='google' >GSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='chilled' data-source='google_tts' >GTTSSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="https://www.google.com/search?q=define chilled" target='blank' >Google</a>
+  </td>
+  <td class='for_development' style='width: 3em; display: none;' >
+    <a href="https://www.google.com/search?safe=active&tbm=isch&q=chilled" target='blank' >Image</a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="http://showmeword.com/definition/english_word/chilled" target='blank' >SMW</a>
+  </td>
+</tr>
+<tr class='word_row' >
+  <td>chili</td>
+  <td>ˈtʃɪl.ɪ</td>
+  <td style='width: 2em;' >
+    <a class="play-sound" data-word='chili' id='play_sound_chili'><i class='glyphicon glyphicon-play-circle'></i></a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="exclude" data-word='chili' data-syllable-type='corrected_consonant_vowel_consonant' data-syllable='tʃɪl' data-first-phoneme='tʃ' >Exclude</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='chili' data-source='macmillan' >MSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='chili' data-source='google' >GSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='chili' data-source='google_tts' >GTTSSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="https://www.google.com/search?q=define chili" target='blank' >Google</a>
+  </td>
+  <td class='for_development' style='width: 3em; display: none;' >
+    <a href="https://www.google.com/search?safe=active&tbm=isch&q=chili" target='blank' >Image</a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="http://showmeword.com/definition/english_word/chili" target='blank' >SMW</a>
+  </td>
+</tr>
+<tr class='word_row' >
+  <td>chill</td>
+  <td>tʃɪl</td>
+  <td style='width: 2em;' >
+    <a class="play-sound" data-word='chill' id='play_sound_chill'><i class='glyphicon glyphicon-play-circle'></i></a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="exclude" data-word='chill' data-syllable-type='corrected_consonant_vowel_consonant' data-syllable='tʃɪl' data-first-phoneme='tʃ' >Exclude</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='chill' data-source='macmillan' >MSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='chill' data-source='google' >GSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='chill' data-source='google_tts' >GTTSSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="https://www.google.com/search?q=define chill" target='blank' >Google</a>
+  </td>
+  <td class='for_development' style='width: 3em; display: none;' >
+    <a href="https://www.google.com/search?safe=active&tbm=isch&q=chill" target='blank' >Image</a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="http://showmeword.com/definition/english_word/chill" target='blank' >SMW</a>
+  </td>
+</tr>
+<tr class='word_row' >
+  <td>chilling</td>
+  <td>ˈtʃɪl.ɪŋ</td>
+  <td style='width: 2em;' >
+    <a class="play-sound" data-word='chilling' id='play_sound_chilling'><i class='glyphicon glyphicon-play-circle'></i></a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="exclude" data-word='chilling' data-syllable-type='corrected_consonant_vowel_consonant' data-syllable='tʃɪl' data-first-phoneme='tʃ' >Exclude</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='chilling' data-source='macmillan' >MSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='chilling' data-source='google' >GSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='chilling' data-source='google_tts' >GTTSSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="https://www.google.com/search?q=define chilling" target='blank' >Google</a>
+  </td>
+  <td class='for_development' style='width: 3em; display: none;' >
+    <a href="https://www.google.com/search?safe=active&tbm=isch&q=chilling" target='blank' >Image</a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="http://showmeword.com/definition/english_word/chilling" target='blank' >SMW</a>
+  </td>
+</tr>
+
+            </tbody>
+          </table>
+        </td>
+      </tr>
+      <tr class='syllable_row' id='tʃər_toggler' data-syllable='tʃər' >
+        <td>
+          <div class='well'>
+            tʃər <a href='#'><span class="caret"></span></a>
+            <a class='for_development' href = '/syllables/list//tʃ/tʃər.html' target='_blank' >Solo</a>
+          </div>
+          <table class='table table-bordered words-table'  >
+            <tbody>
+              <tr class='word_row' >
+  <td>century</td>
+  <td>ˈsen.tʃ(ə)r.ɪ</td>
+  <td style='width: 2em;' >
+    <a class="play-sound" data-word='century' id='play_sound_century'><i class='glyphicon glyphicon-play-circle'></i></a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="exclude" data-word='century' data-syllable-type='corrected_consonant_vowel_consonant' data-syllable='tʃər' data-first-phoneme='tʃ' >Exclude</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='century' data-source='macmillan' >MSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='century' data-source='google' >GSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='century' data-source='google_tts' >GTTSSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="https://www.google.com/search?q=define century" target='blank' >Google</a>
+  </td>
+  <td class='for_development' style='width: 3em; display: none;' >
+    <a href="https://www.google.com/search?safe=active&tbm=isch&q=century" target='blank' >Image</a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="http://showmeword.com/definition/english_word/century" target='blank' >SMW</a>
+  </td>
+</tr>
+<tr class='word_row' >
+  <td>cultural</td>
+  <td>ˈkʌl.tʃ(ə)r.(ə)l</td>
+  <td style='width: 2em;' >
+    <a class="play-sound" data-word='cultural' id='play_sound_cultural'><i class='glyphicon glyphicon-play-circle'></i></a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="exclude" data-word='cultural' data-syllable-type='corrected_consonant_vowel_consonant' data-syllable='tʃər' data-first-phoneme='tʃ' >Exclude</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='cultural' data-source='macmillan' >MSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='cultural' data-source='google' >GSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='cultural' data-source='google_tts' >GTTSSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="https://www.google.com/search?q=define cultural" target='blank' >Google</a>
+  </td>
+  <td class='for_development' style='width: 3em; display: none;' >
+    <a href="https://www.google.com/search?safe=active&tbm=isch&q=cultural" target='blank' >Image</a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="http://showmeword.com/definition/english_word/cultural" target='blank' >SMW</a>
+  </td>
+</tr>
+<tr class='word_row' >
+  <td>moisturizer</td>
+  <td>ˈmɔɪs.tʃ(ə)r.aɪ.zə</td>
+  <td style='width: 2em;' >
+    <a class="play-sound" data-word='moisturizer' id='play_sound_moisturizer'><i class='glyphicon glyphicon-play-circle'></i></a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="exclude" data-word='moisturizer' data-syllable-type='corrected_consonant_vowel_consonant' data-syllable='tʃər' data-first-phoneme='tʃ' >Exclude</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='moisturizer' data-source='macmillan' >MSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='moisturizer' data-source='google' >GSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='moisturizer' data-source='google_tts' >GTTSSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="https://www.google.com/search?q=define moisturizer" target='blank' >Google</a>
+  </td>
+  <td class='for_development' style='width: 3em; display: none;' >
+    <a href="https://www.google.com/search?safe=active&tbm=isch&q=moisturizer" target='blank' >Image</a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="http://showmeword.com/definition/english_word/moisturizer" target='blank' >SMW</a>
+  </td>
+</tr>
+<tr class='word_row' >
+  <td>manufacturer</td>
+  <td>ˌmæn.jəˈfæk.tʃ(ə)r.ə</td>
+  <td style='width: 2em;' >
+    <a class="play-sound" data-word='manufacturer' id='play_sound_manufacturer'><i class='glyphicon glyphicon-play-circle'></i></a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="exclude" data-word='manufacturer' data-syllable-type='corrected_consonant_vowel_consonant' data-syllable='tʃər' data-first-phoneme='tʃ' >Exclude</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='manufacturer' data-source='macmillan' >MSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='manufacturer' data-source='google' >GSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='manufacturer' data-source='google_tts' >GTTSSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="https://www.google.com/search?q=define manufacturer" target='blank' >Google</a>
+  </td>
+  <td class='for_development' style='width: 3em; display: none;' >
+    <a href="https://www.google.com/search?safe=active&tbm=isch&q=manufacturer" target='blank' >Image</a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="http://showmeword.com/definition/english_word/manufacturer" target='blank' >SMW</a>
+  </td>
+</tr>
+<tr class='word_row' >
+  <td>saturation</td>
+  <td>ˌsætʃ(ə)rˈeɪʃ(ə)n</td>
+  <td style='width: 2em;' >
+    <a class="play-sound" data-word='saturation' id='play_sound_saturation'><i class='glyphicon glyphicon-play-circle'></i></a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="exclude" data-word='saturation' data-syllable-type='corrected_consonant_vowel_consonant' data-syllable='tʃər' data-first-phoneme='tʃ' >Exclude</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='saturation' data-source='macmillan' >MSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='saturation' data-source='google' >GSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='saturation' data-source='google_tts' >GTTSSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="https://www.google.com/search?q=define saturation" target='blank' >Google</a>
+  </td>
+  <td class='for_development' style='width: 3em; display: none;' >
+    <a href="https://www.google.com/search?safe=active&tbm=isch&q=saturation" target='blank' >Image</a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="http://showmeword.com/definition/english_word/saturation" target='blank' >SMW</a>
+  </td>
+</tr>
+
+            </tbody>
+          </table>
+        </td>
+      </tr>
+      <tr class='syllable_row' id='tʃɪk_toggler' data-syllable='tʃɪk' >
+        <td>
+          <div class='well'>
+            tʃɪk <a href='#'><span class="caret"></span></a>
+            <a class='for_development' href = '/syllables/list//tʃ/tʃɪk.html' target='_blank' >Solo</a>
+          </div>
+          <table class='table table-bordered words-table'  >
+            <tbody>
+              <tr class='word_row' >
+  <td>chicken</td>
+  <td>ˈtʃɪk.ɪn</td>
+  <td style='width: 2em;' >
+    <a class="play-sound" data-word='chicken' id='play_sound_chicken'><i class='glyphicon glyphicon-play-circle'></i></a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="exclude" data-word='chicken' data-syllable-type='corrected_consonant_vowel_consonant' data-syllable='tʃɪk' data-first-phoneme='tʃ' >Exclude</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='chicken' data-source='macmillan' >MSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='chicken' data-source='google' >GSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='chicken' data-source='google_tts' >GTTSSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="https://www.google.com/search?q=define chicken" target='blank' >Google</a>
+  </td>
+  <td class='for_development' style='width: 3em; display: none;' >
+    <a href="https://www.google.com/search?safe=active&tbm=isch&q=chicken" target='blank' >Image</a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="http://showmeword.com/definition/english_word/chicken" target='blank' >SMW</a>
+  </td>
+</tr>
+
+            </tbody>
+          </table>
+        </td>
+      </tr>
+      <tr class='syllable_row' id='tʃes_toggler' data-syllable='tʃes' >
+        <td>
+          <div class='well'>
+            tʃes <a href='#'><span class="caret"></span></a>
+            <a class='for_development' href = '/syllables/list//tʃ/tʃes.html' target='_blank' >Solo</a>
+          </div>
+          <table class='table table-bordered words-table'  >
+            <tbody>
+              <tr class='word_row' >
+  <td>chest</td>
+  <td>tʃest</td>
+  <td style='width: 2em;' >
+    <a class="play-sound" data-word='chest' id='play_sound_chest'><i class='glyphicon glyphicon-play-circle'></i></a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="exclude" data-word='chest' data-syllable-type='corrected_consonant_vowel_consonant' data-syllable='tʃes' data-first-phoneme='tʃ' >Exclude</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='chest' data-source='macmillan' >MSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='chest' data-source='google' >GSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='chest' data-source='google_tts' >GTTSSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="https://www.google.com/search?q=define chest" target='blank' >Google</a>
+  </td>
+  <td class='for_development' style='width: 3em; display: none;' >
+    <a href="https://www.google.com/search?safe=active&tbm=isch&q=chest" target='blank' >Image</a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="http://showmeword.com/definition/english_word/chest" target='blank' >SMW</a>
+  </td>
+</tr>
+<tr class='word_row' >
+  <td>chess</td>
+  <td>tʃes</td>
+  <td style='width: 2em;' >
+    <a class="play-sound" data-word='chess' id='play_sound_chess'><i class='glyphicon glyphicon-play-circle'></i></a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="exclude" data-word='chess' data-syllable-type='corrected_consonant_vowel_consonant' data-syllable='tʃes' data-first-phoneme='tʃ' >Exclude</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='chess' data-source='macmillan' >MSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='chess' data-source='google' >GSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='chess' data-source='google_tts' >GTTSSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="https://www.google.com/search?q=define chess" target='blank' >Google</a>
+  </td>
+  <td class='for_development' style='width: 3em; display: none;' >
+    <a href="https://www.google.com/search?safe=active&tbm=isch&q=chess" target='blank' >Image</a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="http://showmeword.com/definition/english_word/chess" target='blank' >SMW</a>
+  </td>
+</tr>
+
+            </tbody>
+          </table>
+        </td>
+      </tr>
+      <tr class='syllable_row' id='tʃuːt_toggler' data-syllable='tʃuːt' >
+        <td>
+          <div class='well'>
+            tʃuːt <a href='#'><span class="caret"></span></a>
+            <a class='for_development' href = '/syllables/list//tʃ/tʃuːt.html' target='_blank' >Solo</a>
+          </div>
+          <table class='table table-bordered words-table'  >
+            <tbody>
+              <tr class='word_row' >
+  <td>institute</td>
+  <td>ˈɪn.stɪ.tʃuːt</td>
+  <td style='width: 2em;' >
+    <a class="play-sound" data-word='institute' id='play_sound_institute'><i class='glyphicon glyphicon-play-circle'></i></a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="exclude" data-word='institute' data-syllable-type='corrected_consonant_vowel_consonant' data-syllable='tʃuːt' data-first-phoneme='tʃ' >Exclude</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='institute' data-source='macmillan' >MSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='institute' data-source='google' >GSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='institute' data-source='google_tts' >GTTSSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="https://www.google.com/search?q=define institute" target='blank' >Google</a>
+  </td>
+  <td class='for_development' style='width: 3em; display: none;' >
+    <a href="https://www.google.com/search?safe=active&tbm=isch&q=institute" target='blank' >Image</a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="http://showmeword.com/definition/english_word/institute" target='blank' >SMW</a>
+  </td>
+</tr>
+<tr class='word_row' >
+  <td>substitute</td>
+  <td>ˈsʌb.stɪ.tʃuːt</td>
+  <td style='width: 2em;' >
+    <a class="play-sound" data-word='substitute' id='play_sound_substitute'><i class='glyphicon glyphicon-play-circle'></i></a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="exclude" data-word='substitute' data-syllable-type='corrected_consonant_vowel_consonant' data-syllable='tʃuːt' data-first-phoneme='tʃ' >Exclude</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='substitute' data-source='macmillan' >MSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='substitute' data-source='google' >GSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='substitute' data-source='google_tts' >GTTSSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="https://www.google.com/search?q=define substitute" target='blank' >Google</a>
+  </td>
+  <td class='for_development' style='width: 3em; display: none;' >
+    <a href="https://www.google.com/search?safe=active&tbm=isch&q=substitute" target='blank' >Image</a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="http://showmeword.com/definition/english_word/substitute" target='blank' >SMW</a>
+  </td>
+</tr>
+<tr class='word_row' >
+  <td>constitute</td>
+  <td>ˈkɒn.stɪ.tʃuːt</td>
+  <td style='width: 2em;' >
+    <a class="play-sound" data-word='constitute' id='play_sound_constitute'><i class='glyphicon glyphicon-play-circle'></i></a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="exclude" data-word='constitute' data-syllable-type='corrected_consonant_vowel_consonant' data-syllable='tʃuːt' data-first-phoneme='tʃ' >Exclude</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='constitute' data-source='macmillan' >MSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='constitute' data-source='google' >GSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='constitute' data-source='google_tts' >GTTSSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="https://www.google.com/search?q=define constitute" target='blank' >Google</a>
+  </td>
+  <td class='for_development' style='width: 3em; display: none;' >
+    <a href="https://www.google.com/search?safe=active&tbm=isch&q=constitute" target='blank' >Image</a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="http://showmeword.com/definition/english_word/constitute" target='blank' >SMW</a>
+  </td>
+</tr>
+
+            </tbody>
+          </table>
+        </td>
+      </tr>
+      <tr class='syllable_row' id='tʃaɪl_toggler' data-syllable='tʃaɪl' >
+        <td>
+          <div class='well'>
+            tʃaɪl <a href='#'><span class="caret"></span></a>
+            <a class='for_development' href = '/syllables/list//tʃ/tʃaɪl.html' target='_blank' >Solo</a>
+          </div>
+          <table class='table table-bordered words-table'  >
+            <tbody>
+              <tr class='word_row' >
+  <td>child</td>
+  <td>tʃaɪld</td>
+  <td style='width: 2em;' >
+    <a class="play-sound" data-word='child' id='play_sound_child'><i class='glyphicon glyphicon-play-circle'></i></a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="exclude" data-word='child' data-syllable-type='corrected_consonant_vowel_consonant' data-syllable='tʃaɪl' data-first-phoneme='tʃ' >Exclude</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='child' data-source='macmillan' >MSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='child' data-source='google' >GSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='child' data-source='google_tts' >GTTSSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="https://www.google.com/search?q=define child" target='blank' >Google</a>
+  </td>
+  <td class='for_development' style='width: 3em; display: none;' >
+    <a href="https://www.google.com/search?safe=active&tbm=isch&q=child" target='blank' >Image</a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="http://showmeword.com/definition/english_word/child" target='blank' >SMW</a>
+  </td>
+</tr>
+<tr class='word_row' >
+  <td>childhood</td>
+  <td>ˈtʃaɪld.hʊd</td>
+  <td style='width: 2em;' >
+    <a class="play-sound" data-word='childhood' id='play_sound_childhood'><i class='glyphicon glyphicon-play-circle'></i></a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="exclude" data-word='childhood' data-syllable-type='corrected_consonant_vowel_consonant' data-syllable='tʃaɪl' data-first-phoneme='tʃ' >Exclude</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='childhood' data-source='macmillan' >MSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='childhood' data-source='google' >GSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='childhood' data-source='google_tts' >GTTSSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="https://www.google.com/search?q=define childhood" target='blank' >Google</a>
+  </td>
+  <td class='for_development' style='width: 3em; display: none;' >
+    <a href="https://www.google.com/search?safe=active&tbm=isch&q=childhood" target='blank' >Image</a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="http://showmeword.com/definition/english_word/childhood" target='blank' >SMW</a>
+  </td>
+</tr>
+<tr class='word_row' >
+  <td>childish</td>
+  <td>ˈtʃaɪl.dɪʃ</td>
+  <td style='width: 2em;' >
+    <a class="play-sound" data-word='childish' id='play_sound_childish'><i class='glyphicon glyphicon-play-circle'></i></a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="exclude" data-word='childish' data-syllable-type='corrected_consonant_vowel_consonant' data-syllable='tʃaɪl' data-first-phoneme='tʃ' >Exclude</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='childish' data-source='macmillan' >MSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='childish' data-source='google' >GSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='childish' data-source='google_tts' >GTTSSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="https://www.google.com/search?q=define childish" target='blank' >Google</a>
+  </td>
+  <td class='for_development' style='width: 3em; display: none;' >
+    <a href="https://www.google.com/search?safe=active&tbm=isch&q=childish" target='blank' >Image</a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="http://showmeword.com/definition/english_word/childish" target='blank' >SMW</a>
+  </td>
+</tr>
+
+            </tbody>
+          </table>
+        </td>
+      </tr>
+      <tr class='syllable_row' id='tʃəs_toggler' data-syllable='tʃəs' >
+        <td>
+          <div class='well'>
+            tʃəs <a href='#'><span class="caret"></span></a>
+            <a class='for_development' href = '/syllables/list//tʃ/tʃəs.html' target='_blank' >Solo</a>
+          </div>
+          <table class='table table-bordered words-table'  >
+            <tbody>
+              <tr class='word_row' >
+  <td>purchase</td>
+  <td>ˈpɜː.tʃəs</td>
+  <td style='width: 2em;' >
+    <a class="play-sound" data-word='purchase' id='play_sound_purchase'><i class='glyphicon glyphicon-play-circle'></i></a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="exclude" data-word='purchase' data-syllable-type='corrected_consonant_vowel_consonant' data-syllable='tʃəs' data-first-phoneme='tʃ' >Exclude</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='purchase' data-source='macmillan' >MSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='purchase' data-source='google' >GSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='purchase' data-source='google_tts' >GTTSSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="https://www.google.com/search?q=define purchase" target='blank' >Google</a>
+  </td>
+  <td class='for_development' style='width: 3em; display: none;' >
+    <a href="https://www.google.com/search?safe=active&tbm=isch&q=purchase" target='blank' >Image</a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="http://showmeword.com/definition/english_word/purchase" target='blank' >SMW</a>
+  </td>
+</tr>
+
+            </tbody>
+          </table>
+        </td>
+      </tr>
+      <tr class='syllable_row' id='tʃɑːdʒ_toggler' data-syllable='tʃɑːdʒ' >
+        <td>
+          <div class='well'>
+            tʃɑːdʒ <a href='#'><span class="caret"></span></a>
+            <a class='for_development' href = '/syllables/list//tʃ/tʃɑːdʒ.html' target='_blank' >Solo</a>
+          </div>
+          <table class='table table-bordered words-table'  >
+            <tbody>
+              <tr class='word_row' >
+  <td>charged</td>
+  <td>tʃɑːdʒd</td>
+  <td style='width: 2em;' >
+    <a class="play-sound" data-word='charged' id='play_sound_charged'><i class='glyphicon glyphicon-play-circle'></i></a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="exclude" data-word='charged' data-syllable-type='corrected_consonant_vowel_consonant' data-syllable='tʃɑːdʒ' data-first-phoneme='tʃ' >Exclude</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='charged' data-source='macmillan' >MSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='charged' data-source='google' >GSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='charged' data-source='google_tts' >GTTSSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="https://www.google.com/search?q=define charged" target='blank' >Google</a>
+  </td>
+  <td class='for_development' style='width: 3em; display: none;' >
+    <a href="https://www.google.com/search?safe=active&tbm=isch&q=charged" target='blank' >Image</a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="http://showmeword.com/definition/english_word/charged" target='blank' >SMW</a>
+  </td>
+</tr>
+<tr class='word_row' >
+  <td>charge</td>
+  <td>tʃɑːdʒ</td>
+  <td style='width: 2em;' >
+    <a class="play-sound" data-word='charge' id='play_sound_charge'><i class='glyphicon glyphicon-play-circle'></i></a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="exclude" data-word='charge' data-syllable-type='corrected_consonant_vowel_consonant' data-syllable='tʃɑːdʒ' data-first-phoneme='tʃ' >Exclude</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='charge' data-source='macmillan' >MSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='charge' data-source='google' >GSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='charge' data-source='google_tts' >GTTSSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="https://www.google.com/search?q=define charge" target='blank' >Google</a>
+  </td>
+  <td class='for_development' style='width: 3em; display: none;' >
+    <a href="https://www.google.com/search?safe=active&tbm=isch&q=charge" target='blank' >Image</a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="http://showmeword.com/definition/english_word/charge" target='blank' >SMW</a>
+  </td>
+</tr>
+<tr class='word_row' >
+  <td>discharge</td>
+  <td>dɪsˈtʃɑːdʒ</td>
+  <td style='width: 2em;' >
+    <a class="play-sound" data-word='discharge' id='play_sound_discharge'><i class='glyphicon glyphicon-play-circle'></i></a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="exclude" data-word='discharge' data-syllable-type='corrected_consonant_vowel_consonant' data-syllable='tʃɑːdʒ' data-first-phoneme='tʃ' >Exclude</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='discharge' data-source='macmillan' >MSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='discharge' data-source='google' >GSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='discharge' data-source='google_tts' >GTTSSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="https://www.google.com/search?q=define discharge" target='blank' >Google</a>
+  </td>
+  <td class='for_development' style='width: 3em; display: none;' >
+    <a href="https://www.google.com/search?safe=active&tbm=isch&q=discharge" target='blank' >Image</a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="http://showmeword.com/definition/english_word/discharge" target='blank' >SMW</a>
+  </td>
+</tr>
+<tr class='word_row' >
+  <td>recharge</td>
+  <td>ˌriːˈtʃɑːdʒ</td>
+  <td style='width: 2em;' >
+    <a class="play-sound" data-word='recharge' id='play_sound_recharge'><i class='glyphicon glyphicon-play-circle'></i></a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="exclude" data-word='recharge' data-syllable-type='corrected_consonant_vowel_consonant' data-syllable='tʃɑːdʒ' data-first-phoneme='tʃ' >Exclude</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='recharge' data-source='macmillan' >MSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='recharge' data-source='google' >GSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='recharge' data-source='google_tts' >GTTSSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="https://www.google.com/search?q=define recharge" target='blank' >Google</a>
+  </td>
+  <td class='for_development' style='width: 3em; display: none;' >
+    <a href="https://www.google.com/search?safe=active&tbm=isch&q=recharge" target='blank' >Image</a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="http://showmeword.com/definition/english_word/recharge" target='blank' >SMW</a>
+  </td>
+</tr>
+
+            </tbody>
+          </table>
+        </td>
+      </tr>
+      <tr class='syllable_row' id='tʃɑːn_toggler' data-syllable='tʃɑːn' >
+        <td>
+          <div class='well'>
+            tʃɑːn <a href='#'><span class="caret"></span></a>
+            <a class='for_development' href = '/syllables/list//tʃ/tʃɑːn.html' target='_blank' >Solo</a>
+          </div>
+          <table class='table table-bordered words-table'  >
+            <tbody>
+              <tr class='word_row' >
+  <td>chance</td>
+  <td>tʃɑːns</td>
+  <td style='width: 2em;' >
+    <a class="play-sound" data-word='chance' id='play_sound_chance'><i class='glyphicon glyphicon-play-circle'></i></a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="exclude" data-word='chance' data-syllable-type='corrected_consonant_vowel_consonant' data-syllable='tʃɑːn' data-first-phoneme='tʃ' >Exclude</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='chance' data-source='macmillan' >MSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='chance' data-source='google' >GSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='chance' data-source='google_tts' >GTTSSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="https://www.google.com/search?q=define chance" target='blank' >Google</a>
+  </td>
+  <td class='for_development' style='width: 3em; display: none;' >
+    <a href="https://www.google.com/search?safe=active&tbm=isch&q=chance" target='blank' >Image</a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="http://showmeword.com/definition/english_word/chance" target='blank' >SMW</a>
+  </td>
+</tr>
+
+            </tbody>
+          </table>
+        </td>
+      </tr>
+      <tr class='syllable_row' id='tʃiːz_toggler' data-syllable='tʃiːz' >
+        <td>
+          <div class='well'>
+            tʃiːz <a href='#'><span class="caret"></span></a>
+            <a class='for_development' href = '/syllables/list//tʃ/tʃiːz.html' target='_blank' >Solo</a>
+          </div>
+          <table class='table table-bordered words-table'  >
+            <tbody>
+              <tr class='word_row' >
+  <td>cheese</td>
+  <td>tʃiːz</td>
+  <td style='width: 2em;' >
+    <a class="play-sound" data-word='cheese' id='play_sound_cheese'><i class='glyphicon glyphicon-play-circle'></i></a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="exclude" data-word='cheese' data-syllable-type='corrected_consonant_vowel_consonant' data-syllable='tʃiːz' data-first-phoneme='tʃ' >Exclude</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='cheese' data-source='macmillan' >MSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='cheese' data-source='google' >GSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='cheese' data-source='google_tts' >GTTSSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="https://www.google.com/search?q=define cheese" target='blank' >Google</a>
+  </td>
+  <td class='for_development' style='width: 3em; display: none;' >
+    <a href="https://www.google.com/search?safe=active&tbm=isch&q=cheese" target='blank' >Image</a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="http://showmeword.com/definition/english_word/cheese" target='blank' >SMW</a>
+  </td>
+</tr>
+<tr class='word_row' >
+  <td>cheesecloth</td>
+  <td>ˈtʃiːz.klɒθ</td>
+  <td style='width: 2em;' >
+    <a class="play-sound" data-word='cheesecloth' id='play_sound_cheesecloth'><i class='glyphicon glyphicon-play-circle'></i></a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="exclude" data-word='cheesecloth' data-syllable-type='corrected_consonant_vowel_consonant' data-syllable='tʃiːz' data-first-phoneme='tʃ' >Exclude</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='cheesecloth' data-source='macmillan' >MSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='cheesecloth' data-source='google' >GSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='cheesecloth' data-source='google_tts' >GTTSSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="https://www.google.com/search?q=define cheesecloth" target='blank' >Google</a>
+  </td>
+  <td class='for_development' style='width: 3em; display: none;' >
+    <a href="https://www.google.com/search?safe=active&tbm=isch&q=cheesecloth" target='blank' >Image</a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="http://showmeword.com/definition/english_word/cheesecloth" target='blank' >SMW</a>
+  </td>
+</tr>
+
+            </tbody>
+          </table>
+        </td>
+      </tr>
+      <tr class='syllable_row' id='tʃɔɪs_toggler' data-syllable='tʃɔɪs' >
+        <td>
+          <div class='well'>
+            tʃɔɪs <a href='#'><span class="caret"></span></a>
+            <a class='for_development' href = '/syllables/list//tʃ/tʃɔɪs.html' target='_blank' >Solo</a>
+          </div>
+          <table class='table table-bordered words-table'  >
+            <tbody>
+              <tr class='word_row' >
+  <td>choice</td>
+  <td>tʃɔɪs</td>
+  <td style='width: 2em;' >
+    <a class="play-sound" data-word='choice' id='play_sound_choice'><i class='glyphicon glyphicon-play-circle'></i></a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="exclude" data-word='choice' data-syllable-type='corrected_consonant_vowel_consonant' data-syllable='tʃɔɪs' data-first-phoneme='tʃ' >Exclude</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='choice' data-source='macmillan' >MSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='choice' data-source='google' >GSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='choice' data-source='google_tts' >GTTSSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="https://www.google.com/search?q=define choice" target='blank' >Google</a>
+  </td>
+  <td class='for_development' style='width: 3em; display: none;' >
+    <a href="https://www.google.com/search?safe=active&tbm=isch&q=choice" target='blank' >Image</a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="http://showmeword.com/definition/english_word/choice" target='blank' >SMW</a>
+  </td>
+</tr>
+
+            </tbody>
+          </table>
+        </td>
+      </tr>
+      <tr class='syllable_row' id='tʃiːf_toggler' data-syllable='tʃiːf' >
+        <td>
+          <div class='well'>
+            tʃiːf <a href='#'><span class="caret"></span></a>
+            <a class='for_development' href = '/syllables/list//tʃ/tʃiːf.html' target='_blank' >Solo</a>
+          </div>
+          <table class='table table-bordered words-table'  >
+            <tbody>
+              <tr class='word_row' >
+  <td>chief</td>
+  <td>tʃiːf</td>
+  <td style='width: 2em;' >
+    <a class="play-sound" data-word='chief' id='play_sound_chief'><i class='glyphicon glyphicon-play-circle'></i></a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="exclude" data-word='chief' data-syllable-type='corrected_consonant_vowel_consonant' data-syllable='tʃiːf' data-first-phoneme='tʃ' >Exclude</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='chief' data-source='macmillan' >MSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='chief' data-source='google' >GSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='chief' data-source='google_tts' >GTTSSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="https://www.google.com/search?q=define chief" target='blank' >Google</a>
+  </td>
+  <td class='for_development' style='width: 3em; display: none;' >
+    <a href="https://www.google.com/search?safe=active&tbm=isch&q=chief" target='blank' >Image</a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="http://showmeword.com/definition/english_word/chief" target='blank' >SMW</a>
+  </td>
+</tr>
+
+            </tbody>
+          </table>
+        </td>
+      </tr>
+      <tr class='syllable_row' id='tʃiːv_toggler' data-syllable='tʃiːv' >
+        <td>
+          <div class='well'>
+            tʃiːv <a href='#'><span class="caret"></span></a>
+            <a class='for_development' href = '/syllables/list//tʃ/tʃiːv.html' target='_blank' >Solo</a>
+          </div>
+          <table class='table table-bordered words-table'  >
+            <tbody>
+              <tr class='word_row' >
+  <td>achieve</td>
+  <td>əˈtʃiːv</td>
+  <td style='width: 2em;' >
+    <a class="play-sound" data-word='achieve' id='play_sound_achieve'><i class='glyphicon glyphicon-play-circle'></i></a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="exclude" data-word='achieve' data-syllable-type='corrected_consonant_vowel_consonant' data-syllable='tʃiːv' data-first-phoneme='tʃ' >Exclude</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='achieve' data-source='macmillan' >MSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='achieve' data-source='google' >GSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='achieve' data-source='google_tts' >GTTSSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="https://www.google.com/search?q=define achieve" target='blank' >Google</a>
+  </td>
+  <td class='for_development' style='width: 3em; display: none;' >
+    <a href="https://www.google.com/search?safe=active&tbm=isch&q=achieve" target='blank' >Image</a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="http://showmeword.com/definition/english_word/achieve" target='blank' >SMW</a>
+  </td>
+</tr>
+
+            </tbody>
+          </table>
+        </td>
+      </tr>
+      <tr class='syllable_row' id='tʃɒk_toggler' data-syllable='tʃɒk' >
+        <td>
+          <div class='well'>
+            tʃɒk <a href='#'><span class="caret"></span></a>
+            <a class='for_development' href = '/syllables/list//tʃ/tʃɒk.html' target='_blank' >Solo</a>
+          </div>
+          <table class='table table-bordered words-table'  >
+            <tbody>
+              <tr class='word_row' >
+  <td>chocolate</td>
+  <td>ˈtʃɒk.lət</td>
+  <td style='width: 2em;' >
+    <a class="play-sound" data-word='chocolate' id='play_sound_chocolate'><i class='glyphicon glyphicon-play-circle'></i></a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="exclude" data-word='chocolate' data-syllable-type='corrected_consonant_vowel_consonant' data-syllable='tʃɒk' data-first-phoneme='tʃ' >Exclude</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='chocolate' data-source='macmillan' >MSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='chocolate' data-source='google' >GSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='chocolate' data-source='google_tts' >GTTSSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="https://www.google.com/search?q=define chocolate" target='blank' >Google</a>
+  </td>
+  <td class='for_development' style='width: 3em; display: none;' >
+    <a href="https://www.google.com/search?safe=active&tbm=isch&q=chocolate" target='blank' >Image</a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="http://showmeword.com/definition/english_word/chocolate" target='blank' >SMW</a>
+  </td>
+</tr>
+<tr class='word_row' >
+  <td>chock</td>
+  <td>tʃɒk</td>
+  <td style='width: 2em;' >
+    <a class="play-sound" data-word='chock' id='play_sound_chock'><i class='glyphicon glyphicon-play-circle'></i></a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="exclude" data-word='chock' data-syllable-type='corrected_consonant_vowel_consonant' data-syllable='tʃɒk' data-first-phoneme='tʃ' >Exclude</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='chock' data-source='macmillan' >MSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='chock' data-source='google' >GSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='chock' data-source='google_tts' >GTTSSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="https://www.google.com/search?q=define chock" target='blank' >Google</a>
+  </td>
+  <td class='for_development' style='width: 3em; display: none;' >
+    <a href="https://www.google.com/search?safe=active&tbm=isch&q=chock" target='blank' >Image</a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="http://showmeword.com/definition/english_word/chock" target='blank' >SMW</a>
+  </td>
+</tr>
+
+            </tbody>
+          </table>
+        </td>
+      </tr>
+      <tr class='syllable_row' id='tʃɒp_toggler' data-syllable='tʃɒp' >
+        <td>
+          <div class='well'>
+            tʃɒp <a href='#'><span class="caret"></span></a>
+            <a class='for_development' href = '/syllables/list//tʃ/tʃɒp.html' target='_blank' >Solo</a>
+          </div>
+          <table class='table table-bordered words-table'  >
+            <tbody>
+              <tr class='word_row' >
+  <td>chop</td>
+  <td>tʃɒp</td>
+  <td style='width: 2em;' >
+    <a class="play-sound" data-word='chop' id='play_sound_chop'><i class='glyphicon glyphicon-play-circle'></i></a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="exclude" data-word='chop' data-syllable-type='corrected_consonant_vowel_consonant' data-syllable='tʃɒp' data-first-phoneme='tʃ' >Exclude</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='chop' data-source='macmillan' >MSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='chop' data-source='google' >GSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='chop' data-source='google_tts' >GTTSSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="https://www.google.com/search?q=define chop" target='blank' >Google</a>
+  </td>
+  <td class='for_development' style='width: 3em; display: none;' >
+    <a href="https://www.google.com/search?safe=active&tbm=isch&q=chop" target='blank' >Image</a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="http://showmeword.com/definition/english_word/chop" target='blank' >SMW</a>
+  </td>
+</tr>
+<tr class='word_row' >
+  <td>chopstick</td>
+  <td>ˈtʃɒp.stɪk</td>
+  <td style='width: 2em;' >
+    <a class="play-sound" data-word='chopstick' id='play_sound_chopstick'><i class='glyphicon glyphicon-play-circle'></i></a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="exclude" data-word='chopstick' data-syllable-type='corrected_consonant_vowel_consonant' data-syllable='tʃɒp' data-first-phoneme='tʃ' >Exclude</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='chopstick' data-source='macmillan' >MSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='chopstick' data-source='google' >GSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='chopstick' data-source='google_tts' >GTTSSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="https://www.google.com/search?q=define chopstick" target='blank' >Google</a>
+  </td>
+  <td class='for_development' style='width: 3em; display: none;' >
+    <a href="https://www.google.com/search?safe=active&tbm=isch&q=chopstick" target='blank' >Image</a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="http://showmeword.com/definition/english_word/chopstick" target='blank' >SMW</a>
+  </td>
+</tr>
+
+            </tbody>
+          </table>
+        </td>
+      </tr>
+      <tr class='syllable_row' id='tʃæn_toggler' data-syllable='tʃæn' >
+        <td>
+          <div class='well'>
+            tʃæn <a href='#'><span class="caret"></span></a>
+            <a class='for_development' href = '/syllables/list//tʃ/tʃæn.html' target='_blank' >Solo</a>
+          </div>
+          <table class='table table-bordered words-table'  >
+            <tbody>
+              <tr class='word_row' >
+  <td>channel</td>
+  <td>ˈtʃæn.(ə)l</td>
+  <td style='width: 2em;' >
+    <a class="play-sound" data-word='channel' id='play_sound_channel'><i class='glyphicon glyphicon-play-circle'></i></a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="exclude" data-word='channel' data-syllable-type='corrected_consonant_vowel_consonant' data-syllable='tʃæn' data-first-phoneme='tʃ' >Exclude</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='channel' data-source='macmillan' >MSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='channel' data-source='google' >GSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='channel' data-source='google_tts' >GTTSSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="https://www.google.com/search?q=define channel" target='blank' >Google</a>
+  </td>
+  <td class='for_development' style='width: 3em; display: none;' >
+    <a href="https://www.google.com/search?safe=active&tbm=isch&q=channel" target='blank' >Image</a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="http://showmeword.com/definition/english_word/channel" target='blank' >SMW</a>
+  </td>
+</tr>
+
+            </tbody>
+          </table>
+        </td>
+      </tr>
+      <tr class='syllable_row' id='tʃɪn_toggler' data-syllable='tʃɪn' >
+        <td>
+          <div class='well'>
+            tʃɪn <a href='#'><span class="caret"></span></a>
+            <a class='for_development' href = '/syllables/list//tʃ/tʃɪn.html' target='_blank' >Solo</a>
+          </div>
+          <table class='table table-bordered words-table'  >
+            <tbody>
+              <tr class='word_row' >
+  <td>chin</td>
+  <td>tʃɪn</td>
+  <td style='width: 2em;' >
+    <a class="play-sound" data-word='chin' id='play_sound_chin'><i class='glyphicon glyphicon-play-circle'></i></a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="exclude" data-word='chin' data-syllable-type='corrected_consonant_vowel_consonant' data-syllable='tʃɪn' data-first-phoneme='tʃ' >Exclude</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='chin' data-source='macmillan' >MSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='chin' data-source='google' >GSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='chin' data-source='google_tts' >GTTSSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="https://www.google.com/search?q=define chin" target='blank' >Google</a>
+  </td>
+  <td class='for_development' style='width: 3em; display: none;' >
+    <a href="https://www.google.com/search?safe=active&tbm=isch&q=chin" target='blank' >Image</a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="http://showmeword.com/definition/english_word/chin" target='blank' >SMW</a>
+  </td>
+</tr>
+
+            </tbody>
+          </table>
+        </td>
+      </tr>
+      <tr class='syllable_row' id='tʃuːb_toggler' data-syllable='tʃuːb' >
+        <td>
+          <div class='well'>
+            tʃuːb <a href='#'><span class="caret"></span></a>
+            <a class='for_development' href = '/syllables/list//tʃ/tʃuːb.html' target='_blank' >Solo</a>
+          </div>
+          <table class='table table-bordered words-table'  >
+            <tbody>
+              <tr class='word_row' >
+  <td>tube</td>
+  <td>tʃuːb</td>
+  <td style='width: 2em;' >
+    <a class="play-sound" data-word='tube' id='play_sound_tube'><i class='glyphicon glyphicon-play-circle'></i></a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="exclude" data-word='tube' data-syllable-type='corrected_consonant_vowel_consonant' data-syllable='tʃuːb' data-first-phoneme='tʃ' >Exclude</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='tube' data-source='macmillan' >MSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='tube' data-source='google' >GSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='tube' data-source='google_tts' >GTTSSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="https://www.google.com/search?q=define tube" target='blank' >Google</a>
+  </td>
+  <td class='for_development' style='width: 3em; display: none;' >
+    <a href="https://www.google.com/search?safe=active&tbm=isch&q=tube" target='blank' >Image</a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="http://showmeword.com/definition/english_word/tube" target='blank' >SMW</a>
+  </td>
+</tr>
+
+            </tbody>
+          </table>
+        </td>
+      </tr>
+      <tr class='syllable_row' id='tʃɑːt_toggler' data-syllable='tʃɑːt' >
+        <td>
+          <div class='well'>
+            tʃɑːt <a href='#'><span class="caret"></span></a>
+            <a class='for_development' href = '/syllables/list//tʃ/tʃɑːt.html' target='_blank' >Solo</a>
+          </div>
+          <table class='table table-bordered words-table'  >
+            <tbody>
+              <tr class='word_row' >
+  <td>chart</td>
+  <td>tʃɑːt</td>
+  <td style='width: 2em;' >
+    <a class="play-sound" data-word='chart' id='play_sound_chart'><i class='glyphicon glyphicon-play-circle'></i></a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="exclude" data-word='chart' data-syllable-type='corrected_consonant_vowel_consonant' data-syllable='tʃɑːt' data-first-phoneme='tʃ' >Exclude</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='chart' data-source='macmillan' >MSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='chart' data-source='google' >GSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='chart' data-source='google_tts' >GTTSSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="https://www.google.com/search?q=define chart" target='blank' >Google</a>
+  </td>
+  <td class='for_development' style='width: 3em; display: none;' >
+    <a href="https://www.google.com/search?safe=active&tbm=isch&q=chart" target='blank' >Image</a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="http://showmeword.com/definition/english_word/chart" target='blank' >SMW</a>
+  </td>
+</tr>
+
+            </tbody>
+          </table>
+        </td>
+      </tr>
+      <tr class='syllable_row' id='tʃɪp_toggler' data-syllable='tʃɪp' >
+        <td>
+          <div class='well'>
+            tʃɪp <a href='#'><span class="caret"></span></a>
+            <a class='for_development' href = '/syllables/list//tʃ/tʃɪp.html' target='_blank' >Solo</a>
+          </div>
+          <table class='table table-bordered words-table'  >
+            <tbody>
+              <tr class='word_row' >
+  <td>chip</td>
+  <td>tʃɪp</td>
+  <td style='width: 2em;' >
+    <a class="play-sound" data-word='chip' id='play_sound_chip'><i class='glyphicon glyphicon-play-circle'></i></a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="exclude" data-word='chip' data-syllable-type='corrected_consonant_vowel_consonant' data-syllable='tʃɪp' data-first-phoneme='tʃ' >Exclude</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='chip' data-source='macmillan' >MSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='chip' data-source='google' >GSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='chip' data-source='google_tts' >GTTSSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="https://www.google.com/search?q=define chip" target='blank' >Google</a>
+  </td>
+  <td class='for_development' style='width: 3em; display: none;' >
+    <a href="https://www.google.com/search?safe=active&tbm=isch&q=chip" target='blank' >Image</a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="http://showmeword.com/definition/english_word/chip" target='blank' >SMW</a>
+  </td>
+</tr>
+<tr class='word_row' >
+  <td>microchip</td>
+  <td>ˈmaɪ.krəʊ.tʃɪp</td>
+  <td style='width: 2em;' >
+    <a class="play-sound" data-word='microchip' id='play_sound_microchip'><i class='glyphicon glyphicon-play-circle'></i></a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="exclude" data-word='microchip' data-syllable-type='corrected_consonant_vowel_consonant' data-syllable='tʃɪp' data-first-phoneme='tʃ' >Exclude</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='microchip' data-source='macmillan' >MSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='microchip' data-source='google' >GSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='microchip' data-source='google_tts' >GTTSSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="https://www.google.com/search?q=define microchip" target='blank' >Google</a>
+  </td>
+  <td class='for_development' style='width: 3em; display: none;' >
+    <a href="https://www.google.com/search?safe=active&tbm=isch&q=microchip" target='blank' >Image</a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="http://showmeword.com/definition/english_word/microchip" target='blank' >SMW</a>
+  </td>
+</tr>
+<tr class='word_row' >
+  <td>chipping</td>
+  <td>ˈtʃɪp.ɪŋ</td>
+  <td style='width: 2em;' >
+    <a class="play-sound" data-word='chipping' id='play_sound_chipping'><i class='glyphicon glyphicon-play-circle'></i></a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="exclude" data-word='chipping' data-syllable-type='corrected_consonant_vowel_consonant' data-syllable='tʃɪp' data-first-phoneme='tʃ' >Exclude</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='chipping' data-source='macmillan' >MSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='chipping' data-source='google' >GSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='chipping' data-source='google_tts' >GTTSSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="https://www.google.com/search?q=define chipping" target='blank' >Google</a>
+  </td>
+  <td class='for_development' style='width: 3em; display: none;' >
+    <a href="https://www.google.com/search?safe=active&tbm=isch&q=chipping" target='blank' >Image</a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="http://showmeword.com/definition/english_word/chipping" target='blank' >SMW</a>
+  </td>
+</tr>
+
+            </tbody>
+          </table>
+        </td>
+      </tr>
+      <tr class='syllable_row' id='tʃɪŋ_toggler' data-syllable='tʃɪŋ' >
+        <td>
+          <div class='well'>
+            tʃɪŋ <a href='#'><span class="caret"></span></a>
+            <a class='for_development' href = '/syllables/list//tʃ/tʃɪŋ.html' target='_blank' >Solo</a>
+          </div>
+          <table class='table table-bordered words-table'  >
+            <tbody>
+              <tr class='word_row' >
+  <td>searching</td>
+  <td>ˈsɜː.tʃɪŋ</td>
+  <td style='width: 2em;' >
+    <a class="play-sound" data-word='searching' id='play_sound_searching'><i class='glyphicon glyphicon-play-circle'></i></a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="exclude" data-word='searching' data-syllable-type='corrected_consonant_vowel_consonant' data-syllable='tʃɪŋ' data-first-phoneme='tʃ' >Exclude</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='searching' data-source='macmillan' >MSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='searching' data-source='google' >GSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='searching' data-source='google_tts' >GTTSSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="https://www.google.com/search?q=define searching" target='blank' >Google</a>
+  </td>
+  <td class='for_development' style='width: 3em; display: none;' >
+    <a href="https://www.google.com/search?safe=active&tbm=isch&q=searching" target='blank' >Image</a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="http://showmeword.com/definition/english_word/searching" target='blank' >SMW</a>
+  </td>
+</tr>
+<tr class='word_row' >
+  <td>teaching</td>
+  <td>ˈtiː.tʃɪŋ</td>
+  <td style='width: 2em;' >
+    <a class="play-sound" data-word='teaching' id='play_sound_teaching'><i class='glyphicon glyphicon-play-circle'></i></a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="exclude" data-word='teaching' data-syllable-type='corrected_consonant_vowel_consonant' data-syllable='tʃɪŋ' data-first-phoneme='tʃ' >Exclude</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='teaching' data-source='macmillan' >MSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='teaching' data-source='google' >GSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='teaching' data-source='google_tts' >GTTSSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="https://www.google.com/search?q=define teaching" target='blank' >Google</a>
+  </td>
+  <td class='for_development' style='width: 3em; display: none;' >
+    <a href="https://www.google.com/search?safe=active&tbm=isch&q=teaching" target='blank' >Image</a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="http://showmeword.com/definition/english_word/teaching" target='blank' >SMW</a>
+  </td>
+</tr>
+
+            </tbody>
+          </table>
+        </td>
+      </tr>
+      <tr class='syllable_row' id='tʃiːp_toggler' data-syllable='tʃiːp' >
+        <td>
+          <div class='well'>
+            tʃiːp <a href='#'><span class="caret"></span></a>
+            <a class='for_development' href = '/syllables/list//tʃ/tʃiːp.html' target='_blank' >Solo</a>
+          </div>
+          <table class='table table-bordered words-table'  >
+            <tbody>
+              <tr class='word_row' >
+  <td>cheap</td>
+  <td>tʃiːp</td>
+  <td style='width: 2em;' >
+    <a class="play-sound" data-word='cheap' id='play_sound_cheap'><i class='glyphicon glyphicon-play-circle'></i></a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="exclude" data-word='cheap' data-syllable-type='corrected_consonant_vowel_consonant' data-syllable='tʃiːp' data-first-phoneme='tʃ' >Exclude</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='cheap' data-source='macmillan' >MSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='cheap' data-source='google' >GSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='cheap' data-source='google_tts' >GTTSSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="https://www.google.com/search?q=define cheap" target='blank' >Google</a>
+  </td>
+  <td class='for_development' style='width: 3em; display: none;' >
+    <a href="https://www.google.com/search?safe=active&tbm=isch&q=cheap" target='blank' >Image</a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="http://showmeword.com/definition/english_word/cheap" target='blank' >SMW</a>
+  </td>
+</tr>
+
+            </tbody>
+          </table>
+        </td>
+      </tr>
+      <tr class='syllable_row' id='tʃaɪv_toggler' data-syllable='tʃaɪv' >
+        <td>
+          <div class='well'>
+            tʃaɪv <a href='#'><span class="caret"></span></a>
+            <a class='for_development' href = '/syllables/list//tʃ/tʃaɪv.html' target='_blank' >Solo</a>
+          </div>
+          <table class='table table-bordered words-table'  >
+            <tbody>
+              <tr class='word_row' >
+  <td>chives</td>
+  <td>tʃaɪvz</td>
+  <td style='width: 2em;' >
+    <a class="play-sound" data-word='chives' id='play_sound_chives'><i class='glyphicon glyphicon-play-circle'></i></a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="exclude" data-word='chives' data-syllable-type='corrected_consonant_vowel_consonant' data-syllable='tʃaɪv' data-first-phoneme='tʃ' >Exclude</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='chives' data-source='macmillan' >MSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='chives' data-source='google' >GSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='chives' data-source='google_tts' >GTTSSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="https://www.google.com/search?q=define chives" target='blank' >Google</a>
+  </td>
+  <td class='for_development' style='width: 3em; display: none;' >
+    <a href="https://www.google.com/search?safe=active&tbm=isch&q=chives" target='blank' >Image</a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="http://showmeword.com/definition/english_word/chives" target='blank' >SMW</a>
+  </td>
+</tr>
+
+            </tbody>
+          </table>
+        </td>
+      </tr>
+      <tr class='syllable_row' id='tʃer_toggler' data-syllable='tʃer' >
+        <td>
+          <div class='well'>
+            tʃer <a href='#'><span class="caret"></span></a>
+            <a class='for_development' href = '/syllables/list//tʃ/tʃer.html' target='_blank' >Solo</a>
+          </div>
+          <table class='table table-bordered words-table'  >
+            <tbody>
+              <tr class='word_row' >
+  <td>cherry</td>
+  <td>ˈtʃer.ɪ</td>
+  <td style='width: 2em;' >
+    <a class="play-sound" data-word='cherry' id='play_sound_cherry'><i class='glyphicon glyphicon-play-circle'></i></a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="exclude" data-word='cherry' data-syllable-type='corrected_consonant_vowel_consonant' data-syllable='tʃer' data-first-phoneme='tʃ' >Exclude</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='cherry' data-source='macmillan' >MSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='cherry' data-source='google' >GSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='cherry' data-source='google_tts' >GTTSSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="https://www.google.com/search?q=define cherry" target='blank' >Google</a>
+  </td>
+  <td class='for_development' style='width: 3em; display: none;' >
+    <a href="https://www.google.com/search?safe=active&tbm=isch&q=cherry" target='blank' >Image</a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="http://showmeword.com/definition/english_word/cherry" target='blank' >SMW</a>
+  </td>
+</tr>
+
+            </tbody>
+          </table>
+        </td>
+      </tr>
+      <tr class='syllable_row' id='tʃuːn_toggler' data-syllable='tʃuːn' >
+        <td>
+          <div class='well'>
+            tʃuːn <a href='#'><span class="caret"></span></a>
+            <a class='for_development' href = '/syllables/list//tʃ/tʃuːn.html' target='_blank' >Solo</a>
+          </div>
+          <table class='table table-bordered words-table'  >
+            <tbody>
+              <tr class='word_row' >
+  <td>fortune</td>
+  <td>ˈfɔː.tʃuːn</td>
+  <td style='width: 2em;' >
+    <a class="play-sound" data-word='fortune' id='play_sound_fortune'><i class='glyphicon glyphicon-play-circle'></i></a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="exclude" data-word='fortune' data-syllable-type='corrected_consonant_vowel_consonant' data-syllable='tʃuːn' data-first-phoneme='tʃ' >Exclude</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='fortune' data-source='macmillan' >MSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='fortune' data-source='google' >GSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='fortune' data-source='google_tts' >GTTSSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="https://www.google.com/search?q=define fortune" target='blank' >Google</a>
+  </td>
+  <td class='for_development' style='width: 3em; display: none;' >
+    <a href="https://www.google.com/search?safe=active&tbm=isch&q=fortune" target='blank' >Image</a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="http://showmeword.com/definition/english_word/fortune" target='blank' >SMW</a>
+  </td>
+</tr>
+<tr class='word_row' >
+  <td>tuned</td>
+  <td>tʃuːnd</td>
+  <td style='width: 2em;' >
+    <a class="play-sound" data-word='tuned' id='play_sound_tuned'><i class='glyphicon glyphicon-play-circle'></i></a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="exclude" data-word='tuned' data-syllable-type='corrected_consonant_vowel_consonant' data-syllable='tʃuːn' data-first-phoneme='tʃ' >Exclude</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='tuned' data-source='macmillan' >MSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='tuned' data-source='google' >GSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='tuned' data-source='google_tts' >GTTSSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="https://www.google.com/search?q=define tuned" target='blank' >Google</a>
+  </td>
+  <td class='for_development' style='width: 3em; display: none;' >
+    <a href="https://www.google.com/search?safe=active&tbm=isch&q=tuned" target='blank' >Image</a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="http://showmeword.com/definition/english_word/tuned" target='blank' >SMW</a>
+  </td>
+</tr>
+<tr class='word_row' >
+  <td>misfortune</td>
+  <td>ˌmɪsˈfɔː.tʃuːn</td>
+  <td style='width: 2em;' >
+    <a class="play-sound" data-word='misfortune' id='play_sound_misfortune'><i class='glyphicon glyphicon-play-circle'></i></a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="exclude" data-word='misfortune' data-syllable-type='corrected_consonant_vowel_consonant' data-syllable='tʃuːn' data-first-phoneme='tʃ' >Exclude</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='misfortune' data-source='macmillan' >MSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='misfortune' data-source='google' >GSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='misfortune' data-source='google_tts' >GTTSSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="https://www.google.com/search?q=define misfortune" target='blank' >Google</a>
+  </td>
+  <td class='for_development' style='width: 3em; display: none;' >
+    <a href="https://www.google.com/search?safe=active&tbm=isch&q=misfortune" target='blank' >Image</a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="http://showmeword.com/definition/english_word/misfortune" target='blank' >SMW</a>
+  </td>
+</tr>
+
+            </tbody>
+          </table>
+        </td>
+      </tr>
+      <tr class='syllable_row' id='tʃɜːtʃ_toggler' data-syllable='tʃɜːtʃ' >
+        <td>
+          <div class='well'>
+            tʃɜːtʃ <a href='#'><span class="caret"></span></a>
+            <a class='for_development' href = '/syllables/list//tʃ/tʃɜːtʃ.html' target='_blank' >Solo</a>
+          </div>
+          <table class='table table-bordered words-table'  >
+            <tbody>
+              <tr class='word_row' >
+  <td>church</td>
+  <td>tʃɜːtʃ</td>
+  <td style='width: 2em;' >
+    <a class="play-sound" data-word='church' id='play_sound_church'><i class='glyphicon glyphicon-play-circle'></i></a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="exclude" data-word='church' data-syllable-type='corrected_consonant_vowel_consonant' data-syllable='tʃɜːtʃ' data-first-phoneme='tʃ' >Exclude</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='church' data-source='macmillan' >MSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='church' data-source='google' >GSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='church' data-source='google_tts' >GTTSSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="https://www.google.com/search?q=define church" target='blank' >Google</a>
+  </td>
+  <td class='for_development' style='width: 3em; display: none;' >
+    <a href="https://www.google.com/search?safe=active&tbm=isch&q=church" target='blank' >Image</a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="http://showmeword.com/definition/english_word/church" target='blank' >SMW</a>
+  </td>
+</tr>
+
+            </tbody>
+          </table>
+        </td>
+      </tr>
+      <tr class='syllable_row' id='tʃɑːm_toggler' data-syllable='tʃɑːm' >
+        <td>
+          <div class='well'>
+            tʃɑːm <a href='#'><span class="caret"></span></a>
+            <a class='for_development' href = '/syllables/list//tʃ/tʃɑːm.html' target='_blank' >Solo</a>
+          </div>
+          <table class='table table-bordered words-table'  >
+            <tbody>
+              <tr class='word_row' >
+  <td>charm</td>
+  <td>tʃɑːm</td>
+  <td style='width: 2em;' >
+    <a class="play-sound" data-word='charm' id='play_sound_charm'><i class='glyphicon glyphicon-play-circle'></i></a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="exclude" data-word='charm' data-syllable-type='corrected_consonant_vowel_consonant' data-syllable='tʃɑːm' data-first-phoneme='tʃ' >Exclude</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='charm' data-source='macmillan' >MSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='charm' data-source='google' >GSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='charm' data-source='google_tts' >GTTSSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="https://www.google.com/search?q=define charm" target='blank' >Google</a>
+  </td>
+  <td class='for_development' style='width: 3em; display: none;' >
+    <a href="https://www.google.com/search?safe=active&tbm=isch&q=charm" target='blank' >Image</a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="http://showmeword.com/definition/english_word/charm" target='blank' >SMW</a>
+  </td>
+</tr>
+
+            </tbody>
+          </table>
+        </td>
+      </tr>
+      <tr class='syllable_row' id='tʃeɪs_toggler' data-syllable='tʃeɪs' >
+        <td>
+          <div class='well'>
+            tʃeɪs <a href='#'><span class="caret"></span></a>
+            <a class='for_development' href = '/syllables/list//tʃ/tʃeɪs.html' target='_blank' >Solo</a>
+          </div>
+          <table class='table table-bordered words-table'  >
+            <tbody>
+              <tr class='word_row' >
+  <td>chase</td>
+  <td>tʃeɪs</td>
+  <td style='width: 2em;' >
+    <a class="play-sound" data-word='chase' id='play_sound_chase'><i class='glyphicon glyphicon-play-circle'></i></a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="exclude" data-word='chase' data-syllable-type='corrected_consonant_vowel_consonant' data-syllable='tʃeɪs' data-first-phoneme='tʃ' >Exclude</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='chase' data-source='macmillan' >MSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='chase' data-source='google' >GSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='chase' data-source='google_tts' >GTTSSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="https://www.google.com/search?q=define chase" target='blank' >Google</a>
+  </td>
+  <td class='for_development' style='width: 3em; display: none;' >
+    <a href="https://www.google.com/search?safe=active&tbm=isch&q=chase" target='blank' >Image</a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="http://showmeword.com/definition/english_word/chase" target='blank' >SMW</a>
+  </td>
+</tr>
+
+            </tbody>
+          </table>
+        </td>
+      </tr>
+      <tr class='syllable_row' id='tʃeɪm_toggler' data-syllable='tʃeɪm' >
+        <td>
+          <div class='well'>
+            tʃeɪm <a href='#'><span class="caret"></span></a>
+            <a class='for_development' href = '/syllables/list//tʃ/tʃeɪm.html' target='_blank' >Solo</a>
+          </div>
+          <table class='table table-bordered words-table'  >
+            <tbody>
+              <tr class='word_row' >
+  <td>chamber</td>
+  <td>ˈtʃeɪm.bə</td>
+  <td style='width: 2em;' >
+    <a class="play-sound" data-word='chamber' id='play_sound_chamber'><i class='glyphicon glyphicon-play-circle'></i></a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="exclude" data-word='chamber' data-syllable-type='corrected_consonant_vowel_consonant' data-syllable='tʃeɪm' data-first-phoneme='tʃ' >Exclude</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='chamber' data-source='macmillan' >MSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='chamber' data-source='google' >GSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='chamber' data-source='google_tts' >GTTSSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="https://www.google.com/search?q=define chamber" target='blank' >Google</a>
+  </td>
+  <td class='for_development' style='width: 3em; display: none;' >
+    <a href="https://www.google.com/search?safe=active&tbm=isch&q=chamber" target='blank' >Image</a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="http://showmeword.com/definition/english_word/chamber" target='blank' >SMW</a>
+  </td>
+</tr>
+
+            </tbody>
+          </table>
+        </td>
+      </tr>
+      <tr class='syllable_row' id='tʃæp_toggler' data-syllable='tʃæp' >
+        <td>
+          <div class='well'>
+            tʃæp <a href='#'><span class="caret"></span></a>
+            <a class='for_development' href = '/syllables/list//tʃ/tʃæp.html' target='_blank' >Solo</a>
+          </div>
+          <table class='table table-bordered words-table'  >
+            <tbody>
+              <tr class='word_row' >
+  <td>chapter</td>
+  <td>ˈtʃæp.tə</td>
+  <td style='width: 2em;' >
+    <a class="play-sound" data-word='chapter' id='play_sound_chapter'><i class='glyphicon glyphicon-play-circle'></i></a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="exclude" data-word='chapter' data-syllable-type='corrected_consonant_vowel_consonant' data-syllable='tʃæp' data-first-phoneme='tʃ' >Exclude</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='chapter' data-source='macmillan' >MSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='chapter' data-source='google' >GSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='chapter' data-source='google_tts' >GTTSSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="https://www.google.com/search?q=define chapter" target='blank' >Google</a>
+  </td>
+  <td class='for_development' style='width: 3em; display: none;' >
+    <a href="https://www.google.com/search?safe=active&tbm=isch&q=chapter" target='blank' >Image</a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="http://showmeword.com/definition/english_word/chapter" target='blank' >SMW</a>
+  </td>
+</tr>
+
+            </tbody>
+          </table>
+        </td>
+      </tr>
+      <tr class='syllable_row' id='tʃiːk_toggler' data-syllable='tʃiːk' >
+        <td>
+          <div class='well'>
+            tʃiːk <a href='#'><span class="caret"></span></a>
+            <a class='for_development' href = '/syllables/list//tʃ/tʃiːk.html' target='_blank' >Solo</a>
+          </div>
+          <table class='table table-bordered words-table'  >
+            <tbody>
+              <tr class='word_row' >
+  <td>cheek</td>
+  <td>tʃiːk</td>
+  <td style='width: 2em;' >
+    <a class="play-sound" data-word='cheek' id='play_sound_cheek'><i class='glyphicon glyphicon-play-circle'></i></a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="exclude" data-word='cheek' data-syllable-type='corrected_consonant_vowel_consonant' data-syllable='tʃiːk' data-first-phoneme='tʃ' >Exclude</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='cheek' data-source='macmillan' >MSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='cheek' data-source='google' >GSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='cheek' data-source='google_tts' >GTTSSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="https://www.google.com/search?q=define cheek" target='blank' >Google</a>
+  </td>
+  <td class='for_development' style='width: 3em; display: none;' >
+    <a href="https://www.google.com/search?safe=active&tbm=isch&q=cheek" target='blank' >Image</a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="http://showmeword.com/definition/english_word/cheek" target='blank' >SMW</a>
+  </td>
+</tr>
+
+            </tbody>
+          </table>
+        </td>
+      </tr>
+      <tr class='syllable_row' id='tʃɑːd_toggler' data-syllable='tʃɑːd' >
+        <td>
+          <div class='well'>
+            tʃɑːd <a href='#'><span class="caret"></span></a>
+            <a class='for_development' href = '/syllables/list//tʃ/tʃɑːd.html' target='_blank' >Solo</a>
+          </div>
+          <table class='table table-bordered words-table'  >
+            <tbody>
+              <tr class='word_row' >
+  <td>charred</td>
+  <td>tʃɑːd</td>
+  <td style='width: 2em;' >
+    <a class="play-sound" data-word='charred' id='play_sound_charred'><i class='glyphicon glyphicon-play-circle'></i></a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="exclude" data-word='charred' data-syllable-type='corrected_consonant_vowel_consonant' data-syllable='tʃɑːd' data-first-phoneme='tʃ' >Exclude</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='charred' data-source='macmillan' >MSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='charred' data-source='google' >GSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='charred' data-source='google_tts' >GTTSSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="https://www.google.com/search?q=define charred" target='blank' >Google</a>
+  </td>
+  <td class='for_development' style='width: 3em; display: none;' >
+    <a href="https://www.google.com/search?safe=active&tbm=isch&q=charred" target='blank' >Image</a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="http://showmeword.com/definition/english_word/charred" target='blank' >SMW</a>
+  </td>
+</tr>
+
+            </tbody>
+          </table>
+        </td>
+      </tr>
+      <tr class='syllable_row' id='tʃær_toggler' data-syllable='tʃær' >
+        <td>
+          <div class='well'>
+            tʃær <a href='#'><span class="caret"></span></a>
+            <a class='for_development' href = '/syllables/list//tʃ/tʃær.html' target='_blank' >Solo</a>
+          </div>
+          <table class='table table-bordered words-table'  >
+            <tbody>
+              <tr class='word_row' >
+  <td>charity</td>
+  <td>ˈtʃær.ə.tɪ</td>
+  <td style='width: 2em;' >
+    <a class="play-sound" data-word='charity' id='play_sound_charity'><i class='glyphicon glyphicon-play-circle'></i></a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="exclude" data-word='charity' data-syllable-type='corrected_consonant_vowel_consonant' data-syllable='tʃær' data-first-phoneme='tʃ' >Exclude</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='charity' data-source='macmillan' >MSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='charity' data-source='google' >GSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='charity' data-source='google_tts' >GTTSSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="https://www.google.com/search?q=define charity" target='blank' >Google</a>
+  </td>
+  <td class='for_development' style='width: 3em; display: none;' >
+    <a href="https://www.google.com/search?safe=active&tbm=isch&q=charity" target='blank' >Image</a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="http://showmeword.com/definition/english_word/charity" target='blank' >SMW</a>
+  </td>
+</tr>
+
+            </tbody>
+          </table>
+        </td>
+      </tr>
+      <tr class='syllable_row' id='tʃæt_toggler' data-syllable='tʃæt' >
+        <td>
+          <div class='well'>
+            tʃæt <a href='#'><span class="caret"></span></a>
+            <a class='for_development' href = '/syllables/list//tʃ/tʃæt.html' target='_blank' >Solo</a>
+          </div>
+          <table class='table table-bordered words-table'  >
+            <tbody>
+              <tr class='word_row' >
+  <td>chat</td>
+  <td>tʃæt</td>
+  <td style='width: 2em;' >
+    <a class="play-sound" data-word='chat' id='play_sound_chat'><i class='glyphicon glyphicon-play-circle'></i></a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="exclude" data-word='chat' data-syllable-type='corrected_consonant_vowel_consonant' data-syllable='tʃæt' data-first-phoneme='tʃ' >Exclude</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='chat' data-source='macmillan' >MSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='chat' data-source='google' >GSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='chat' data-source='google_tts' >GTTSSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="https://www.google.com/search?q=define chat" target='blank' >Google</a>
+  </td>
+  <td class='for_development' style='width: 3em; display: none;' >
+    <a href="https://www.google.com/search?safe=active&tbm=isch&q=chat" target='blank' >Image</a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="http://showmeword.com/definition/english_word/chat" target='blank' >SMW</a>
+  </td>
+</tr>
+<tr class='word_row' >
+  <td>chatbot</td>
+  <td>ˈtʃæt.bɒt</td>
+  <td style='width: 2em;' >
+    <a class="play-sound" data-word='chatbot' id='play_sound_chatbot'><i class='glyphicon glyphicon-play-circle'></i></a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="exclude" data-word='chatbot' data-syllable-type='corrected_consonant_vowel_consonant' data-syllable='tʃæt' data-first-phoneme='tʃ' >Exclude</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='chatbot' data-source='macmillan' >MSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='chatbot' data-source='google' >GSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='chatbot' data-source='google_tts' >GTTSSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="https://www.google.com/search?q=define chatbot" target='blank' >Google</a>
+  </td>
+  <td class='for_development' style='width: 3em; display: none;' >
+    <a href="https://www.google.com/search?safe=active&tbm=isch&q=chatbot" target='blank' >Image</a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="http://showmeword.com/definition/english_word/chatbot" target='blank' >SMW</a>
+  </td>
+</tr>
+
+            </tbody>
+          </table>
+        </td>
+      </tr>
+      <tr class='syllable_row' id='tʃɔːk_toggler' data-syllable='tʃɔːk' >
+        <td>
+          <div class='well'>
+            tʃɔːk <a href='#'><span class="caret"></span></a>
+            <a class='for_development' href = '/syllables/list//tʃ/tʃɔːk.html' target='_blank' >Solo</a>
+          </div>
+          <table class='table table-bordered words-table'  >
+            <tbody>
+              <tr class='word_row' >
+  <td>chalk</td>
+  <td>tʃɔːk</td>
+  <td style='width: 2em;' >
+    <a class="play-sound" data-word='chalk' id='play_sound_chalk'><i class='glyphicon glyphicon-play-circle'></i></a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="exclude" data-word='chalk' data-syllable-type='corrected_consonant_vowel_consonant' data-syllable='tʃɔːk' data-first-phoneme='tʃ' >Exclude</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='chalk' data-source='macmillan' >MSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='chalk' data-source='google' >GSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='chalk' data-source='google_tts' >GTTSSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="https://www.google.com/search?q=define chalk" target='blank' >Google</a>
+  </td>
+  <td class='for_development' style='width: 3em; display: none;' >
+    <a href="https://www.google.com/search?safe=active&tbm=isch&q=chalk" target='blank' >Image</a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="http://showmeword.com/definition/english_word/chalk" target='blank' >SMW</a>
+  </td>
+</tr>
+<tr class='word_row' >
+  <td>chalkboard</td>
+  <td>ˈtʃɔːk.bɔːd</td>
+  <td style='width: 2em;' >
+    <a class="play-sound" data-word='chalkboard' id='play_sound_chalkboard'><i class='glyphicon glyphicon-play-circle'></i></a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="exclude" data-word='chalkboard' data-syllable-type='corrected_consonant_vowel_consonant' data-syllable='tʃɔːk' data-first-phoneme='tʃ' >Exclude</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='chalkboard' data-source='macmillan' >MSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='chalkboard' data-source='google' >GSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='chalkboard' data-source='google_tts' >GTTSSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="https://www.google.com/search?q=define chalkboard" target='blank' >Google</a>
+  </td>
+  <td class='for_development' style='width: 3em; display: none;' >
+    <a href="https://www.google.com/search?safe=active&tbm=isch&q=chalkboard" target='blank' >Image</a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="http://showmeword.com/definition/english_word/chalkboard" target='blank' >SMW</a>
+  </td>
+</tr>
+
+            </tbody>
+          </table>
+        </td>
+      </tr>
+      <tr class='syllable_row' id='tʃʌŋ_toggler' data-syllable='tʃʌŋ' >
+        <td>
+          <div class='well'>
+            tʃʌŋ <a href='#'><span class="caret"></span></a>
+            <a class='for_development' href = '/syllables/list//tʃ/tʃʌŋ.html' target='_blank' >Solo</a>
+          </div>
+          <table class='table table-bordered words-table'  >
+            <tbody>
+              <tr class='word_row' >
+  <td>chunky</td>
+  <td>ˈtʃʌŋ.kɪ</td>
+  <td style='width: 2em;' >
+    <a class="play-sound" data-word='chunky' id='play_sound_chunky'><i class='glyphicon glyphicon-play-circle'></i></a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="exclude" data-word='chunky' data-syllable-type='corrected_consonant_vowel_consonant' data-syllable='tʃʌŋ' data-first-phoneme='tʃ' >Exclude</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='chunky' data-source='macmillan' >MSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='chunky' data-source='google' >GSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='chunky' data-source='google_tts' >GTTSSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="https://www.google.com/search?q=define chunky" target='blank' >Google</a>
+  </td>
+  <td class='for_development' style='width: 3em; display: none;' >
+    <a href="https://www.google.com/search?safe=active&tbm=isch&q=chunky" target='blank' >Image</a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="http://showmeword.com/definition/english_word/chunky" target='blank' >SMW</a>
+  </td>
+</tr>
+
+            </tbody>
+          </table>
+        </td>
+      </tr>
+      <tr class='syllable_row' id='tʃəd_toggler' data-syllable='tʃəd' >
+        <td>
+          <div class='well'>
+            tʃəd <a href='#'><span class="caret"></span></a>
+            <a class='for_development' href = '/syllables/list//tʃ/tʃəd.html' target='_blank' >Solo</a>
+          </div>
+          <table class='table table-bordered words-table'  >
+            <tbody>
+              <tr class='word_row' >
+  <td>textured</td>
+  <td>ˈteks.tʃəd</td>
+  <td style='width: 2em;' >
+    <a class="play-sound" data-word='textured' id='play_sound_textured'><i class='glyphicon glyphicon-play-circle'></i></a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="exclude" data-word='textured' data-syllable-type='corrected_consonant_vowel_consonant' data-syllable='tʃəd' data-first-phoneme='tʃ' >Exclude</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='textured' data-source='macmillan' >MSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='textured' data-source='google' >GSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='textured' data-source='google_tts' >GTTSSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="https://www.google.com/search?q=define textured" target='blank' >Google</a>
+  </td>
+  <td class='for_development' style='width: 3em; display: none;' >
+    <a href="https://www.google.com/search?safe=active&tbm=isch&q=textured" target='blank' >Image</a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="http://showmeword.com/definition/english_word/textured" target='blank' >SMW</a>
+  </td>
+</tr>
+
+            </tbody>
+          </table>
+        </td>
+      </tr>
+      <tr class='syllable_row' id='tʃəʊz_toggler' data-syllable='tʃəʊz' >
+        <td>
+          <div class='well'>
+            tʃəʊz <a href='#'><span class="caret"></span></a>
+            <a class='for_development' href = '/syllables/list//tʃ/tʃəʊz.html' target='_blank' >Solo</a>
+          </div>
+          <table class='table table-bordered words-table'  >
+            <tbody>
+              <tr class='word_row' >
+  <td>chose</td>
+  <td>tʃəʊz</td>
+  <td style='width: 2em;' >
+    <a class="play-sound" data-word='chose' id='play_sound_chose'><i class='glyphicon glyphicon-play-circle'></i></a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="exclude" data-word='chose' data-syllable-type='corrected_consonant_vowel_consonant' data-syllable='tʃəʊz' data-first-phoneme='tʃ' >Exclude</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='chose' data-source='macmillan' >MSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='chose' data-source='google' >GSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='chose' data-source='google_tts' >GTTSSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="https://www.google.com/search?q=define chose" target='blank' >Google</a>
+  </td>
+  <td class='for_development' style='width: 3em; display: none;' >
+    <a href="https://www.google.com/search?safe=active&tbm=isch&q=chose" target='blank' >Image</a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="http://showmeword.com/definition/english_word/chose" target='blank' >SMW</a>
+  </td>
+</tr>
+
+            </tbody>
+          </table>
+        </td>
+      </tr>
+      <tr class='syllable_row' id='tʃəʊk_toggler' data-syllable='tʃəʊk' >
+        <td>
+          <div class='well'>
+            tʃəʊk <a href='#'><span class="caret"></span></a>
+            <a class='for_development' href = '/syllables/list//tʃ/tʃəʊk.html' target='_blank' >Solo</a>
+          </div>
+          <table class='table table-bordered words-table'  >
+            <tbody>
+              <tr class='word_row' >
+  <td>choke</td>
+  <td>tʃəʊk</td>
+  <td style='width: 2em;' >
+    <a class="play-sound" data-word='choke' id='play_sound_choke'><i class='glyphicon glyphicon-play-circle'></i></a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="exclude" data-word='choke' data-syllable-type='corrected_consonant_vowel_consonant' data-syllable='tʃəʊk' data-first-phoneme='tʃ' >Exclude</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='choke' data-source='macmillan' >MSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='choke' data-source='google' >GSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='choke' data-source='google_tts' >GTTSSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="https://www.google.com/search?q=define choke" target='blank' >Google</a>
+  </td>
+  <td class='for_development' style='width: 3em; display: none;' >
+    <a href="https://www.google.com/search?safe=active&tbm=isch&q=choke" target='blank' >Image</a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="http://showmeword.com/definition/english_word/choke" target='blank' >SMW</a>
+  </td>
+</tr>
+
+            </tbody>
+          </table>
+        </td>
+      </tr>
+      <tr class='syllable_row' id='tʃiːt_toggler' data-syllable='tʃiːt' >
+        <td>
+          <div class='well'>
+            tʃiːt <a href='#'><span class="caret"></span></a>
+            <a class='for_development' href = '/syllables/list//tʃ/tʃiːt.html' target='_blank' >Solo</a>
+          </div>
+          <table class='table table-bordered words-table'  >
+            <tbody>
+              <tr class='word_row' >
+  <td>cheat</td>
+  <td>tʃiːt</td>
+  <td style='width: 2em;' >
+    <a class="play-sound" data-word='cheat' id='play_sound_cheat'><i class='glyphicon glyphicon-play-circle'></i></a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="exclude" data-word='cheat' data-syllable-type='corrected_consonant_vowel_consonant' data-syllable='tʃiːt' data-first-phoneme='tʃ' >Exclude</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='cheat' data-source='macmillan' >MSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='cheat' data-source='google' >GSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='cheat' data-source='google_tts' >GTTSSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="https://www.google.com/search?q=define cheat" target='blank' >Google</a>
+  </td>
+  <td class='for_development' style='width: 3em; display: none;' >
+    <a href="https://www.google.com/search?safe=active&tbm=isch&q=cheat" target='blank' >Image</a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="http://showmeword.com/definition/english_word/cheat" target='blank' >SMW</a>
+  </td>
+</tr>
+
+            </tbody>
+          </table>
+        </td>
+      </tr>
+      <tr class='syllable_row' id='tʃʌb_toggler' data-syllable='tʃʌb' >
+        <td>
+          <div class='well'>
+            tʃʌb <a href='#'><span class="caret"></span></a>
+            <a class='for_development' href = '/syllables/list//tʃ/tʃʌb.html' target='_blank' >Solo</a>
+          </div>
+          <table class='table table-bordered words-table'  >
+            <tbody>
+              <tr class='word_row' >
+  <td>chubby</td>
+  <td>ˈtʃʌb.ɪ</td>
+  <td style='width: 2em;' >
+    <a class="play-sound" data-word='chubby' id='play_sound_chubby'><i class='glyphicon glyphicon-play-circle'></i></a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="exclude" data-word='chubby' data-syllable-type='corrected_consonant_vowel_consonant' data-syllable='tʃʌb' data-first-phoneme='tʃ' >Exclude</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='chubby' data-source='macmillan' >MSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='chubby' data-source='google' >GSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='chubby' data-source='google_tts' >GTTSSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="https://www.google.com/search?q=define chubby" target='blank' >Google</a>
+  </td>
+  <td class='for_development' style='width: 3em; display: none;' >
+    <a href="https://www.google.com/search?safe=active&tbm=isch&q=chubby" target='blank' >Image</a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="http://showmeword.com/definition/english_word/chubby" target='blank' >SMW</a>
+  </td>
+</tr>
+
+            </tbody>
+          </table>
+        </td>
+      </tr>
+      <tr class='syllable_row' id='tʃuːm_toggler' data-syllable='tʃuːm' >
+        <td>
+          <div class='well'>
+            tʃuːm <a href='#'><span class="caret"></span></a>
+            <a class='for_development' href = '/syllables/list//tʃ/tʃuːm.html' target='_blank' >Solo</a>
+          </div>
+          <table class='table table-bordered words-table'  >
+            <tbody>
+              <tr class='word_row' >
+  <td>costume</td>
+  <td>ˈkɒs.tʃuːm</td>
+  <td style='width: 2em;' >
+    <a class="play-sound" data-word='costume' id='play_sound_costume'><i class='glyphicon glyphicon-play-circle'></i></a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="exclude" data-word='costume' data-syllable-type='corrected_consonant_vowel_consonant' data-syllable='tʃuːm' data-first-phoneme='tʃ' >Exclude</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='costume' data-source='macmillan' >MSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='costume' data-source='google' >GSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='costume' data-source='google_tts' >GTTSSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="https://www.google.com/search?q=define costume" target='blank' >Google</a>
+  </td>
+  <td class='for_development' style='width: 3em; display: none;' >
+    <a href="https://www.google.com/search?safe=active&tbm=isch&q=costume" target='blank' >Image</a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="http://showmeword.com/definition/english_word/costume" target='blank' >SMW</a>
+  </td>
+</tr>
+
+            </tbody>
+          </table>
+        </td>
+      </tr>
+      <tr class='syllable_row' id='tʃʌm_toggler' data-syllable='tʃʌm' >
+        <td>
+          <div class='well'>
+            tʃʌm <a href='#'><span class="caret"></span></a>
+            <a class='for_development' href = '/syllables/list//tʃ/tʃʌm.html' target='_blank' >Solo</a>
+          </div>
+          <table class='table table-bordered words-table'  >
+            <tbody>
+              <tr class='word_row' >
+  <td>chum</td>
+  <td>tʃʌm</td>
+  <td style='width: 2em;' >
+    <a class="play-sound" data-word='chum' id='play_sound_chum'><i class='glyphicon glyphicon-play-circle'></i></a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="exclude" data-word='chum' data-syllable-type='corrected_consonant_vowel_consonant' data-syllable='tʃʌm' data-first-phoneme='tʃ' >Exclude</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='chum' data-source='macmillan' >MSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='chum' data-source='google' >GSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <button class="find-sound btn btn-default" data-word='chum' data-source='google_tts' >GTTSSound</button>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="https://www.google.com/search?q=define chum" target='blank' >Google</a>
+  </td>
+  <td class='for_development' style='width: 3em; display: none;' >
+    <a href="https://www.google.com/search?safe=active&tbm=isch&q=chum" target='blank' >Image</a>
+  </td>
+  <td class='for_development' style='width: 3em;' >
+    <a href="http://showmeword.com/definition/english_word/chum" target='blank' >SMW</a>
+  </td>
+</tr>
+
+            </tbody>
+          </table>
+        </td>
+      </tr>
+  </tbody>
+</table>
+
+          </div>
+        </div>
+    </div>
+    
+  </body>
+</html>
