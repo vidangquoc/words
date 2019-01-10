@@ -22,7 +22,6 @@ class << Url
   private
   
   def scraw_next_url()
-    
     url = nil
     min_count = 0
     
@@ -117,7 +116,7 @@ class << Url
   end
 
   def get_domain_from_url(url)
-    URI.parse(url).host
+    URI.parse(url).host rescue ''
   end
 
 end
