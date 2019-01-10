@@ -50,15 +50,15 @@ namespace :app_proccess do
     Syllable.where(is_parsed: true).update_all(is_parsed: false)
   end
   
-  desc "Reset processed data"
-  task reset_processed_data: :environment do
+  desc "Reset processed words"
+  task reset_processed_words: :environment do
     Word.where(is_pronunciation_corrected: true).update_all(is_pronunciation_corrected: false, corrected_pronunciation: nil)
     Word.where(is_pronunciation_parsed: true).update_all(is_pronunciation_parsed: false)
     ActiveRecord::Base.connection.execute("TRUNCATE syllables")
   end
   
-  desc "Process all data"
-  task process_all: :environment do
+  desc "Process words"
+  task process_words: :environment do
     Word.correct_pronunciations
     Syllable.extract_syllables_from_pronunciations
     Syllable.parse_syllables

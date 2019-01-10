@@ -53,7 +53,7 @@ namespace :app_tasks do
   
   end
   
-  desc "Collect syllable extraction exceptions from tests and dump to a file"
+  desc "Sandbox"
   task sandbox: :environment do
     Sandbox::play
   end
