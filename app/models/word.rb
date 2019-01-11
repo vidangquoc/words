@@ -28,13 +28,13 @@ class << Word
                                pronunciation_fetched_times: word.pronunciation_fetched_times + 1
                             })
       
-      puts word.content.to_s + ": " + word.pronunciation.to_s
-    
-      sleep [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 1, 1, 1, 1, 2, 2, 3].sample
+      puts word.content.to_s + ": " + word.pronunciation.to_s if word.pronunciation
+     
+      #sleep [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 1, 1, 1, 1, 2, 2, 3].sample
       
-      if(rand(1..100) < 5)
-        sleep(10)
-      end
+      #if(rand(1..100) < 5)
+      #  sleep(10)
+      #end
       
       word = Word.find_by(pronunciation_fetched: false)
       
