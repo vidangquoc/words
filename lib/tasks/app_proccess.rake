@@ -10,6 +10,11 @@ namespace :app_proccess do
     Word.insert_words_from_urls
   end
   
+  desc "Get words from test/files/english_text and insert into database"
+  task get_words_from_file: :environment do
+    Word.insert_words_from_file
+  end
+  
   desc "Get pronunciations for words and insert into database"
   task fetch_pronunciations_for_words: :environment do
     Word.fetch_pronunciation_for_words

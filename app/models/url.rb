@@ -3,7 +3,6 @@ class Url < ApplicationRecord
     'washingtonpost.com', 'www.washingtonpost.com',
     'nationalgeographic.com', 'www.nationalgeographic.com',
     'wikihow.com', 'www.wikihow.com',
-    'quora.com', 'www.quora.com'
   ]
 end
 
@@ -38,8 +37,8 @@ class << Url
         url = query.order('processed_order asc').first
       end
       
-    end  
-    
+    end
+        
     if(! url.nil?)
       get_and_save_urls_from_url(url.url)
       url.update_attributes is_url_scrawled: true
@@ -68,9 +67,7 @@ class << Url
     
     if ! text.valid_encoding?
       return []
-      #text = text.encode("UTF-16be", :invalid=>:replace, :replace=>"?").encode('UTF-8')
     end
-    
     
     text.scan(URI.regexp).map do |url_parts|
       
@@ -92,7 +89,6 @@ class << Url
     end.compact
   
   end
-  
   
   def valid_url?(url)
     

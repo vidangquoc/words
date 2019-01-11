@@ -33,6 +33,8 @@ class WordPronunciation
       
     end
     
+    
+    
     private
     
     def fetch_from_cambridge_dictionary(word)
@@ -89,6 +91,17 @@ class WordPronunciation
       pronunciations
       
     end
+    
+    #def contract_cambridge_html_page(html)
+    #  in_doc = Nokogiri::HTML.parse(html)
+    #  out_doc = Nokogiri::HTML.parse("<html><body></body></html>");
+    #  in_doc.css(".pos-header").each do |header_node|
+    #    new_header_node = book = Nokogiri::XML::Node.new('div', out_doc)
+    #    new_header_node << header_node.css('.headword')
+    #    out_doc.at_css('body') << new_header_node
+    #  end
+    #  puts out_doc.to_html
+    #end
     
     def fetch_from_thefreedictionary(word)
               
