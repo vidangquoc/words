@@ -16,16 +16,18 @@ class << Word
   
   def fetch_pronunciation_for_words
     
-    word = Word.find_by(pronunciation_fetched: false)
+    word = Word.find_by(pronunciation_fetched: false, pronunciation_fetching: false)
     
     while !word.nil?
+      word.update_attributes pronunciation_fetching: true
       pros = WordPronunciation.fetch_for(word.content)
       word.update_attributes({
                                pronunciation: pros[:valid_pronunciations].first,
                                possible_pronunciations: pros[:possible_pronunciations].join(', ') ,
                                pronunciation_source: pros[:source],
                                pronunciation_fetched: true,
-                               pronunciation_fetched_times: word.pronunciation_fetched_times + 1
+                               pronunciation_fetched_times: word.pronunciation_fetched_times + 1,
+                               pronunciation_fetching: false
                             })
       
       puts word.content.to_s + ": " + word.pronunciation.to_s if word.pronunciation
@@ -36,7 +38,7 @@ class << Word
       #  sleep(10)
       #end
       
-      word = Word.find_by(pronunciation_fetched: false)
+      word = Word.find_by(pronunciation_fetched: false, pronunciation_fetching: false)
       
     end
     
