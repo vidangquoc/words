@@ -23,6 +23,32 @@
 <br/>
 <br/>
 
+<button class="btn" data-toggle="collapse" data-target="#triple_syllables">Triple Syllables</button>
+<div id="triple_syllables" class="collapse">
+  <ul class="list-group" >
+    <% Syllable::VALID_CONSONANTS.each do |consonant| %>
+      <% next if consonant == 'ŋ' %>
+      <li class='list-group-item' ><a href="<%= @url_prefix %>/triple_syllables/<%= consonant %>.html" ><%= consonant %></a></li>
+    <% end %>    
+  </ul>
+</div>
+
+<br/>
+<br/>
+
+<button class="btn" data-toggle="collapse" data-target="#consonant_last_syllables">Consonant Last Syllables</button>
+<div id="consonant_last_syllables" class="collapse">
+  <ul class="list-group" >
+    <% Syllable::VALID_CONSONANTS.each do |consonant| %>
+      <% next if consonant == 'ŋ' %>
+      <li class='list-group-item' ><a href="<%= @url_prefix %>/consonant_last_syllables/<%= consonant %>.html" ><%= consonant %></a></li>
+    <% end %>    
+  </ul>
+</div>
+
+<br/>
+<br/>
+
 <a href="<%= @url_prefix %>/leading_consonants.html" >Leading Consonant Groups</a>
 
 <br/>

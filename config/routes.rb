@@ -10,5 +10,6 @@ Rails.application.routes.draw do
   get 'syllables/list/:syllable_type/:first_phoneme/:syllable.html' => 'syllables#list'
   get 'syllables/create_lists' => 'syllables#create_lists'
   get 'syllables' => 'syllables#index'
+  get 'syllables/list' => 'syllables#index'
   
 end

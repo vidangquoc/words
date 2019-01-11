@@ -34,7 +34,7 @@ class << Word
       
       if(rand(1..100) < 5)
         sleep(10)
-      send
+      end
       
       word = Word.find_by(pronunciation_fetched: false)
       
