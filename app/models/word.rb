@@ -30,11 +30,11 @@ class << Word
       
       puts word.content.to_s + ": " + word.pronunciation.to_s
     
-      #sleep [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 1, 1, 1, 1, 2, 2, 3].sample
+      sleep [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 1, 1, 1, 1, 2, 2, 3].sample
       
-      #if(rand(1..100) < 5)
-      #  sleep(10)
-      #end
+      if(rand(1..100) < 5)
+        sleep(10)
+      send
       
       word = Word.find_by(pronunciation_fetched: false)
       
