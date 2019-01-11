@@ -16,7 +16,7 @@ class << Word
   
   def fetch_pronunciation_for_words
     
-    word = Word.find_by(pronunciation_fetched: false, pronunciation_fetching: false)
+    word = Word.where(pronunciation_fetched: false, pronunciation_fetching: false).lock(true).first
     
     while !word.nil?
       word.update_attributes pronunciation_fetching: true
@@ -38,7 +38,7 @@ class << Word
       #  sleep(10)
       #end
       
-      word = Word.find_by(pronunciation_fetched: false, pronunciation_fetching: false)
+      word = Word.where(pronunciation_fetched: false, pronunciation_fetching: false).lock(true).first
       
     end
     
