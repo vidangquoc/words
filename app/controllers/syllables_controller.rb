@@ -9,6 +9,7 @@ class SyllablesController < ApplicationController
     @url_prefix = "/syllables/list"
     @syllable_type = params[:syllable_type]
     @first_phoneme = params[:first_phoneme]
+    @syllable_column = @syllable_type if @syllable_type == 'leading_consonants' || @syllable_type == 'ending_consonants'
     @syllable_column = 'corrected_single_consonant' if @syllable_type == 'consonant_first_syllables' 
     @syllable_column = 'corrected_single_vowel' if @syllable_type == 'vowel_first_syllables'
     @syllable_column = 'corrected_consonant_vowel_consonant' if @syllable_type == 'triple_syllables'
