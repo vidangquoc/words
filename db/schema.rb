@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2019_01_09_070131) do
+ActiveRecord::Schema.define(version: 2019_01_11_015947) do
 
   create_table "excluded_syllables", id: :integer, options: "ENGINE=InnoDB DEFAULT CHARSET=utf8", force: :cascade do |t|
     t.string "syllable_type"
@@ -57,6 +57,7 @@ ActiveRecord::Schema.define(version: 2019_01_09_070131) do
     t.boolean "is_pronunciation_corrected", default: false
     t.string "possible_pronunciations"
     t.string "pronunciation_source"
+    t.index ["content"], name: "index_words_on_content"
   end
 
 end
