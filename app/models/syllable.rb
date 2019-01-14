@@ -260,7 +260,7 @@ class << Syllable
     
     syllables = find_syllables('corrected_single_consonant_last', consonant, false)
 
-    valid_syllables = syllables[:valid].select { |syl, count| ! (  (consonant == 'd' && syl.include?('ʒ') ) || (consonant == 't' && syl.include?('ʃ') ) || syl=='d'  )}
+    valid_syllables = syllables[:valid].select { |syl, count| ! (  (consonant == 'd' && syl.include?('ʒ') ) || (consonant == 'ʒ' && syl.include?('d') ) || (consonant == 't' && syl.include?('ʃ') ) || (consonant == 'ʃ' && syl.include?('t') ) || syl=='d'  )}
     
     valid_syllables
   
