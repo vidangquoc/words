@@ -24,7 +24,11 @@ class << Sandbox
     #html = File.read(Rails.root.join('test', 'files', 'sample_htmls', "cambridge_dictionary_lovely.html"))
     #WordPronunciation.send(:contract_cambridge_html_page, html);
     
-    Url.send(:scraw_next_url)
+    #Url.send(:scraw_next_url)
+
+    Gambler.play
+    #Gambler.play_series
     
   end
+  
 end
