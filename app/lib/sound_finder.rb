@@ -7,6 +7,8 @@ class << SoundFinder
     
     if source == :macmillan
       sound = fetch_sound_from_macmillandictionary(word)
+    elsif source == :cambridge
+      sound = fetch_sound_from_cambridge_dictionary(word)
     elsif source == :google
       sound = fetch_sound_from_google(word)
     else
@@ -25,6 +27,7 @@ class << SoundFinder
   
   private
   
+  
   def fetch_sound_from_macmillandictionary(word)
     
     sound_url = fetch_sound_source_from_macmillandictionary(word)
@@ -41,6 +44,35 @@ class << SoundFinder
     url = "http://www.macmillandictionary.com/pronunciation/british/#{CGI.escape(word)}" 
     web_content = open(url, allow_redirections: :safe).read rescue nil
     Nokogiri::HTML.parse(web_content).at("img.audio_play_button").attr('data-src-mp3') rescue nil
+  end
+  
+  def fetch_sound_from_cambridge_dictionary(word)
+    
+    sound_url = fetch_sound_source_from_cambridge_dictionary(word)
+    
+    if !sound_url.nil?
+      return get_url_content( sound_url )
+    end
+    
+    nil    
+    
+  end
+  
+  def fetch_sound_source_from_cambridge_dictionary(word)
+    url = "https://dictionary.cambridge.org/dictionary/english/#{CGI.escape(word)}"
+    pronunciation = Word.find_by(content: word)
+    web_content = open(url, allow_redirections: :safe).read rescue nil
+    doc = Nokogiri::HTML.parse(web_content)
+    audio_node = doc.css('span.uk')
+    audio_node = audio_node.detect do |node|
+      puts "->" + node.at('span.ipa').text().strip + "<-"
+      puts pronunciation.pronunciation
+      node.at('span.ipa').text() == pronunciation.pronunciation
+    end
+    #.detect{|node| node.at('span.ipa').text() == pronunciation.pronunciation }
+    #puts audio_node.text();
+    #selector = "span.uk:has(span.pron>span.ipa)" #[text()=\"" + pronunciation.pronunciation + "\"]
+    #Nokogiri::HTML.parse(web_content).at(selector).at("span.audio_play_button").attr('data-src-mp3');
   end
   
   def fetch_sound_from_google_tts(word)

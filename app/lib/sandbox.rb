@@ -26,8 +26,13 @@ class << Sandbox
     
     #Url.send(:scraw_next_url)
 
-    Gambler.play
+    #Gambler.play
     #Gambler.play_series
+    
+    #SoundFinder.send(:fetch_sound_source_from_cambridge_dictionary, 'directory')
+    Syllable.select_words('corrected_consonant', 'dʌ').each do |word|
+      puts "#{word.content}, #{word.frequency}"
+    end
     
   end
   

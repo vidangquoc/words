@@ -199,7 +199,6 @@ class << Syllable
     match = match_first ? "#{start_symbol}%" : "%#{start_symbol}"
     
     sql = "SELECT #{type}, sum(words.frequency) AS count FROM syllables INNER JOIN words ON syllables.word_id = words.id WHERE #{type} like '#{match}' GROUP BY #{type} ORDER BY count desc"
-    
     select_valid_sylables(Hash[ActiveRecord::Base.connection.execute(sql).to_a])
     
   end
@@ -312,7 +311,7 @@ class << Syllable
   end
   
   def select_words(field, field_value, offset = 0, limit = Syllable::NUMBER_OF_EXAMPLES)
-    
+
     sql = "
       SELECT DISTINCT words.* FROM words
       INNER JOIN syllables

@@ -44,12 +44,15 @@ class WordPronunciation
       
       file_path = Rails.root.join('test', 'files', 'sample_htmls', "cambridge_dictionary_#{word}.html")
       web_content = File.read(file_path) rescue nil;
-      
+ 
+ 
       if web_content.blank?
         #raise("No cached left for #{word}")
         url = "https://dictionary.cambridge.org/dictionary/english/#{CGI.escape(word)}" 
         web_content = open(url, allow_redirections: :safe).read rescue nil
         File.write(file_path, web_content) if !web_content.blank?
+      else
+        puts('from cache')
       end
       
       if !web_content.blank?
