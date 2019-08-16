@@ -64,6 +64,7 @@
       }).done(function(response){
         $this.closest('tr').remove();
         $tbody.append(response);
+        $('.for_development').show();
       }).fail(function(error){
         alert('error!');
         console.log(error);
