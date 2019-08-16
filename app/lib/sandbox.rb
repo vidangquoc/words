@@ -30,9 +30,10 @@ class << Sandbox
     #Gambler.play_series
     
     #SoundFinder.send(:fetch_sound_source_from_cambridge_dictionary, 'directory')
-    Syllable.select_words('corrected_consonant', 'dʌ').each do |word|
-      puts "#{word.content}, #{word.frequency}"
-    end
+    SoundFinder.find_sound_and_save('duckweed', :cambridge);
+    #Syllable.select_words('corrected_consonant', 'dʌ').each do |word|
+    #  puts "#{word.content}, #{word.frequency}"
+    #end
     
   end
   

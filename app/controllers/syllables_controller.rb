@@ -118,7 +118,7 @@ class SyllablesController < ApplicationController
     if !word.nil?
       render :partial => 'word', :locals => {syllable_type: syllable_type, first_phoneme: first_phoneme, syl: syllable, word: word}
     else
-      render text: ''
+      render plain: ''
     end
   
   end

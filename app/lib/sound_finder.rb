@@ -59,20 +59,23 @@ class << SoundFinder
   end
   
   def fetch_sound_source_from_cambridge_dictionary(word)
+
     url = "https://dictionary.cambridge.org/dictionary/english/#{CGI.escape(word)}"
     pronunciation = Word.find_by(content: word)
     web_content = open(url, allow_redirections: :safe).read rescue nil
     doc = Nokogiri::HTML.parse(web_content)
     audio_node = doc.css('span.uk')
     audio_node = audio_node.detect do |node|
-      puts "->" + node.at('span.ipa').text().strip + "<-"
-      puts pronunciation.pronunciation
-      node.at('span.ipa').text() == pronunciation.pronunciation
+      #puts "->" + node.at('span.ipa').text().strip + "<-"
+      #puts pronunciation.pronunciation
+      node.at('span.ipa').text() == pronunciation.pronunciation.gsub('(ə)', 'ə')
     end
-    #.detect{|node| node.at('span.ipa').text() == pronunciation.pronunciation }
-    #puts audio_node.text();
-    #selector = "span.uk:has(span.pron>span.ipa)" #[text()=\"" + pronunciation.pronunciation + "\"]
-    #Nokogiri::HTML.parse(web_content).at(selector).at("span.audio_play_button").attr('data-src-mp3');
+    
+    src = audio_node.at('span[data-src-mp3]').attr('data-src-mp3') rescue nil
+    if src
+      return "https://dictionary.cambridge.org" + src 
+    end
+
   end
   
   def fetch_sound_from_google_tts(word)
