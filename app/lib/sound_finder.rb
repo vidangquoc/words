@@ -65,10 +65,11 @@ class << SoundFinder
     web_content = open(url, allow_redirections: :safe).read rescue nil
     doc = Nokogiri::HTML.parse(web_content)
     audio_node = doc.css('span.uk')
+    puts audio_node.count
     audio_node = audio_node.detect do |node|
       #puts "->" + node.at('span.ipa').text().strip + "<-"
       #puts pronunciation.pronunciation
-      node.at('span.ipa').text() == pronunciation.pronunciation.gsub('(ə)', 'ə')
+      node.at('span.ipa').text() == pronunciation.pronunciation.gsub('(ə)', 'ə').gsub('ʳ','r')
     end
     
     src = audio_node.at('span[data-src-mp3]').attr('data-src-mp3') rescue nil
